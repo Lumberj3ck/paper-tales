@@ -7,7 +7,15 @@ Built for **Big Berlin Hack 2026** (**F13 — Interactive Graphics** track) on t
 ![Paper Tales — Live 3D Paper Theatre Frontispiece](docs/screenshots/01-landing-hero.png)
 
 > **The problem:** Screen stories are passive. A child taps "next", the story ends, and the screen goes dark with nothing left in their hands.
-> **Our answer:** **Paper Tales** is a **self-hostable, local-first paper-theatre storybook engine** built on **F13 Espresso**'s structured, named-part SVGs (`<!--head-->`, `<!--ear-->`, `<!--scarf-->`, `<!--wing membrane-->`, `<!--tail tip-->`). Parents, teachers, and libraries can run it privately on any laptop or home server (`127.0.0.1:5190`, zero cloud database, zero account lock-in, 12 built-in offline books, BYO API keys). Because every character is real vector geometry rather than flat pixels, kids can poke any limb to hear it speak aloud via Gradium Realtime, repaint any garment across all five spreads in one tap, watch the exact same character pose by mood with zero visual drift, and print either a **1:1 A4 stand-up cast sheet**, an **articulated brass-brad movable paper puppet**, or a **hairline Cricut / laser SVG cut file** to hold and play with off-screen.
+> **Our answer:** **Paper Tales** is a **100% self-hostable, local-first paper-theatre storybook engine** built on **F13 Espresso**'s structured, named-part SVGs (`<!--head-->`, `<!--ear-->`, `<!--scarf-->`, `<!--wing membrane-->`, `<!--tail tip-->`). Because every character is real vector geometry rather than flat pixels, kids can poke any limb to hear it speak aloud via Gradium Realtime, repaint any garment across all five spreads in one tap, watch the exact same character pose by mood with zero visual drift, and print either a **1:1 A4 stand-up cast sheet**, an **articulated brass-brad movable paper puppet**, or a **hairline Cricut / laser SVG cut file** to hold and play with off-screen.
+
+## Self-Hostable & Private by Design
+
+Paper Tales is built to be **self-hosted by families, classrooms, and libraries**—not a cloud SaaS:
+- **Runs locally on your own hardware** (`127.0.0.1:5190` loopback by default, zero public exposure).
+- **Zero runtime npm dependencies** (`node pipeline/server.mjs` uses Node.js ≥ 22 built-ins only).
+- **Zero accounts, zero cloud database, zero external telemetry** — all reading insights stay on-device in embedded ClickHouse (`chDB`).
+- **Offline-ready out of the box** — 12 illustrated starter books and 260+ vector SVGs are cached locally; bring your own API keys (`.env`) only when creating brand-new stories or live Gradium voice.
 
 ---
 
@@ -61,10 +69,10 @@ Switch to **Movable Puppet** to split a multi-part F13 character (*Ember the Dra
 |---|---|
 | ![Ember 4-Piece Movable Paper Puppet](docs/screenshots/07-movable-puppet-sheet.png) | ![1:1 Hairline Vector Cut File](docs/screenshots/08-cricut-cutfile.png) |
 
-### 7. Embedded ClickHouse (`chDB`) Live SQL Event Ledger
-Every book open, vector part recolor, part-tap dialogue event, F13 draw latency (cached vs. fresh), narration, and cut-out print logs to local embedded **ClickHouse 26.11 (`chDB` MergeTree)** and powers a real-time SQL inspection screen at `/events/`.
+### 7. On-Device Storybook Insights (Embedded ClickHouse `chDB`)
+Every book open, vector part repaint, part-tap dialogue, F13 draw speed (cached vs. fresh), narration, and cut-out print stays 100% on-device in embedded **ClickHouse 26.11 (`chDB` MergeTree)** and powers a parent-friendly **Storybook Insights** view at `/events/` (with an optional **`</> Inspect ClickHouse SQL`** toggle to reveal the live MergeTree queries underneath).
 
-![ClickHouse chDB Live Query Screen](docs/screenshots/09-clickhouse-events.png)
+![Paper Tales — Storybook Insights powered by Embedded ClickHouse](docs/screenshots/09-clickhouse-events.png)
 
 ---
 
@@ -183,18 +191,18 @@ npm run verify           # Headless end-to-end check against running :5190 serve
 │   ├── aikido.md                          # Aikido Security setup & local pre-scan runbook
 │   └── screenshots/                       # Compressed showcase captures (01..09)
 └──                             # Zero-dependency Paper Tales web app & Node server
-├── index.html & landing/              # Live 3D open-book landing frontispiece & 12-book library
-├── book/                              # 3D paper theatre reader, semantic dialogue & vector magic
-├── src/                               # Paper style engine (CIE-Lab harmonise) & 7 world themes
-├── poses/                             # Pure-JS SVG outline joint finder, mood poses & wiggles
-├── night/                             # Reversible Lab moonlight engine & contour-fitted dress-up
-├── polish/                            # 3D cloth hardcover, "The End" spread, WebAudio paper SFX
-├── castsheet/                         # 2D EDT + Marching Squares A4 cut-out, Cricut SVG & puppet engine
-├── take-home/                         # In-book print overlay & puppet/stand-up export bridge
-├── pipeline/                          # Loopback Node server, F13 Espresso client, Gemini planner, 12 starters & SVG cache
-├── voice/                             # Gradium Realtime WS TTS/ASR & mood-tuned storyteller client
-├── events/                            # Embedded ClickHouse (chDB) MergeTree store & /events/ SQL view
-└── submission/                        # Hackathon form copy, stage demo script & submission checklist
+    ├── index.html & landing/              # Live 3D open-book landing frontispiece & 12-book library
+    ├── book/                              # 3D paper theatre reader, semantic dialogue & vector magic
+    ├── src/                               # Paper style engine (CIE-Lab harmonise) & 7 world themes
+    ├── poses/                             # Pure-JS SVG outline joint finder, mood poses & wiggles
+    ├── night/                             # Reversible Lab moonlight engine & contour-fitted dress-up
+    ├── polish/                            # 3D cloth hardcover, "The End" spread, WebAudio paper SFX
+    ├── castsheet/                         # 2D EDT + Marching Squares A4 cut-out, Cricut SVG & puppet engine
+    ├── take-home/                         # In-book print overlay & puppet/stand-up export bridge
+    ├── pipeline/                          # Loopback Node server, F13 Espresso client, Gemini planner, 12 starters & SVG cache
+    ├── voice/                             # Gradium Realtime WS TTS/ASR & mood-tuned storyteller client
+    ├── events/                            # Embedded ClickHouse (chDB) MergeTree store & /events/ SQL view
+    └── submission/                        # Hackathon form copy, stage demo script & submission checklist
 ```
 
 ---
