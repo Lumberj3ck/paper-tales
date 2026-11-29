@@ -2,7 +2,7 @@
 
 **Bedtime stories you can repaint, pose, hear react, and cut out into real paper puppets.**
 
-**Live Zero-Token Preview:** **[https://paper-tales.vercel.app](https://paper-tales.vercel.app)** *(all 12 interactive books, vector repainting, mood posing, dress-up, cached voice, 1:1 A4 puppets & Storybook Insights — zero API keys required)*
+> **Hosted Preview Only (Read-Only):** **[https://paper-tales.vercel.app](https://paper-tales.vercel.app)** — try all 12 pre-built interactive books (vector repainting, mood posing, dress-up, cached voice, 1:1 A4 puppets & Storybook Insights snapshot) right in your browser. **Creating brand-new AI stories, live F13 vector drawing, live Gradium voice, and live ClickHouse event writes are disabled on this hosted preview** — self-host locally (`node pipeline/server.mjs`) with your own API keys for full live generation.
 
 Built for **Big Berlin Hack 2026** (**F13 — Interactive Graphics** track) on top of **F13 Espresso**'s native named-part vector graphics, **Gradium Realtime Voice API**, **ClickHouse (`chDB`)**, **Aikido Security**, and **Google Gemini**.
 

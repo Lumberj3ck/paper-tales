@@ -7,8 +7,8 @@
 ## Title
 Paper Tales
 
-## Live Preview URL
-https://paper-tales.vercel.app *(zero-token public preview with all 12 interactive books, cached vectors & audio, A4 puppet export, and Storybook Insights)*
+## Live Preview URL *(Read-Only Demo)*
+https://paper-tales.vercel.app *(preview only — includes all 12 pre-built interactive books, repainting, posing, cached voice, A4 puppets & Insights snapshot; live AI generation requires self-hosting locally with your own API keys)*
 
 ## Tagline *(57 / 60 chars)*
 Bedtime stories you repaint, pose, and cut into puppets.
