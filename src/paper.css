@@ -1,94 +1,593 @@
-/* Paper Tales shared look: table, book, pages, pop-up cards, swatch picker. Extracted from style-test. */
-  :root {
-    --ink: #3b2a22; --paper: #faf2e0; --paper-2: #f4e8cd; --gutter: #dccaa3;
-    --cloth: #7b2f2b; --cloth-2: #5d221f; --table-1: #34494a; --table-2: #172120;
-    --spread-w: 1240px; --spread-h: 820px;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; }
-  body {
-    background: radial-gradient(120% 90% at 50% 40%, var(--table-1), var(--table-2));
-    font-family: "Fraunces", Georgia, serif; color: var(--ink);
-  }
-  .scene { position: fixed; inset: 0; perspective: 2100px; perspective-origin: 50% 8%; }
-  .book {
-    position: absolute; left: 50%; top: 61%;
-    width: var(--spread-w); height: var(--spread-h);
-    margin-left: calc(var(--spread-w) / -2); margin-top: calc(var(--spread-h) / -2);
-    transform-style: preserve-3d;
-    transform: scale(var(--fit, 1)) rotateX(var(--rx, 56deg)) rotateZ(var(--rz, 0deg));
-  }
-  .cover {
-    position: absolute; inset: -20px -26px; border-radius: 8px;
-    background:
-      radial-gradient(140% 120% at 30% 20%, rgba(255,255,255,.08), transparent 60%),
-      repeating-linear-gradient(45deg, rgba(0,0,0,.05) 0 2px, transparent 2px 5px),
-      linear-gradient(var(--cloth), var(--cloth-2));
-    box-shadow: 0 40px 80px rgba(0,0,0,.55), 0 8px 18px rgba(0,0,0,.4);
-  }
-  .stack { position: absolute; inset: -2px -6px; transform: translateZ(3px); border-radius: 3px; background: #dccbaa; }
-  .page {
-    position: absolute; top: 0; width: 50%; height: 100%; transform: translateZ(7px);
-    background-color: var(--paper); background-blend-mode: normal, multiply, normal; background-size: auto, 256px 256px, auto;
-  }
-  .page.left { left: 0; border-radius: 3px 0 0 3px; background-image: linear-gradient(rgba(255,251,240,.5), rgba(255,251,240,.5)), var(--grain), linear-gradient(to right, #efe2c6 0%, var(--paper) 8%, var(--paper-2) 82%, var(--gutter) 100%); }
-  .page.right { right: 0; border-radius: 0 3px 3px 0; background-image: linear-gradient(rgba(255,251,240,.5), rgba(255,251,240,.5)), var(--grain), linear-gradient(to left, #efe2c6 0%, var(--paper) 8%, var(--paper-2) 82%, var(--gutter) 100%); }
-  .edge { /* page-block thickness seen at the front */
-    position: absolute; left: -6px; right: -6px; bottom: 0; height: 7px; transform-origin: 50% 100%;
-    transform: translateZ(7px) rotateX(-90deg);
-    background: repeating-linear-gradient(to bottom, #efe3c8 0 1px, #cdb990 1px 2px);
-  }
-  .text {
-    position: absolute; left: 70px; top: 575px; width: 470px; transform: translateZ(8px);
-    font-size: 25px; line-height: 1.38; font-weight: 400; letter-spacing: .005em; text-wrap: pretty;
-  }
-  .text::first-letter { float: left; font-size: 74px; line-height: .82; font-weight: 600; color: #a3412c; padding: 6px 8px 0 0; }
-  .plate {
-    position: absolute; right: 70px; bottom: 54px; transform: translateZ(8px); text-align: right;
-    font-variant-caps: all-small-caps; letter-spacing: .18em; font-size: 22px; color: #8d6e50;
-  }
-  .plate b { display: block; font-size: 15px; font-weight: 400; letter-spacing: .3em; color: #a88c6c; }
-  .folio { position: absolute; bottom: 30px; transform: translateZ(8px); font-size: 15px; color: #a88c6c; font-style: italic; }
+/* Paper Tales heirloom storybook stage: cozy reading desk, cloth-bound book, 3D pop-up theatre, living motion, swatch picker. */
 
-  /* pop-up cards */
-  .slot { position: absolute; width: 0; height: 0; transform-style: preserve-3d; transform: translateZ(10px); }
-  .slot.flat { transform: translateZ(8px); opacity: 0; transition: opacity .32s ease; } /* the printed ground fades in first */
-  .up .slot.flat { opacity: 1; }
-  .slot.flat svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  /* a pop-up rises out of the fold: invisible while flat (no squashed stickers), soft ease-out with only a hint of settle */
-  .card {
-    position: absolute; bottom: 0; transform-origin: 50% 100%; opacity: 0;
-    transform: rotateX(var(--lean, 0deg)) rotateZ(var(--jit, 0deg));
-    transition: transform .95s cubic-bezier(.22, .86, .3, 1.05) var(--delay, 0s), opacity .14s linear var(--delay, 0s); /* opaque by ~20° up: never see-through */
-    will-change: transform, opacity;
-  }
-  .up .card { --lean: -82deg; opacity: 1; }
-  .card svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  .shadow {
-    position: absolute; bottom: 0; transform-origin: 50% 100%; pointer-events: none;
-    filter: blur(6px); opacity: 0; transform: scaleY(1);
-    transition: transform .95s cubic-bezier(.22, .86, .3, 1) var(--delay, 0s), opacity .9s ease var(--delay, 0s);
-  }
-  .up .shadow { opacity: .2; transform: skewX(-24deg) scaleY(.46); }
-  .contact { position: absolute; height: 16px; bottom: -8px; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(closest-side, rgba(60,35,20,.35), transparent); opacity: 0; transition: opacity .6s ease calc(var(--delay, 0s) + .5s); }
-  .up .contact { opacity: 1; }
+:root {
+  --ink: #36251d;
+  --paper: #faf2e0;
+  --paper-2: #f4e7cb;
+  --paper-edge: #eee0c2;
+  --paper-veil: rgba(255, 251, 240, 0.48);
+  --gutter: #d8c399;
+  --drop-cap: #a3412c;
+  --meta-ink: #846548;
+  --meta-ink-2: #a58867;
+  --stack-col: #d8c5a1;
 
-  .part { cursor: pointer; transform-box: fill-box; transform-origin: 50% 85%; }
-  .part:hover { filter: brightness(1.12) saturate(1.05); }
-  .part.wiggle { animation: wiggle .8s cubic-bezier(.3, 1.6, .5, 1); }
-  @keyframes wiggle { 0% { transform: rotate(0) } 20% { transform: rotate(7deg) scale(1.03) } 45% { transform: rotate(-5deg) } 70% { transform: rotate(2.5deg) } 100% { transform: rotate(0) } }
+  --world-table-1: #4d3629;
+  --world-table-2: #1b120d;
+  --world-lamp-glow: rgba(255, 206, 134, 0.27);
+  --world-cloth: #7b2f2b;
+  --world-cloth-2: #541d1a;
+  --world-cloth-hi: #9a423b;
+  --world-foil: #e9c57e;
+  --world-accent: #c8632f;
 
-  /* swatch picker: a torn paper tag */
-  .picker {
-    position: fixed; z-index: 10; padding: 12px 14px 14px; border-radius: 4px; display: none;
-    background: #fbf4e2 var(--grain); background-blend-mode: multiply; box-shadow: 0 10px 30px rgba(0,0,0,.4);
-    transform: rotate(-1.2deg); width: 236px;
-  }
-  .picker.open { display: block; animation: pop .35s cubic-bezier(.3, 1.6, .5, 1); }
-  @keyframes pop { from { transform: rotate(-1.2deg) scale(.6); opacity: 0 } }
-  .picker h4 { margin: 0 0 9px; font-weight: 600; font-size: 16px; font-variant-caps: all-small-caps; letter-spacing: .12em; color: #7a5c42; }
-  .picker .sw { display: inline-block; width: 30px; height: 30px; margin: 3px; border-radius: 50% 46% 52% 48%; cursor: pointer;
-    box-shadow: inset 0 -3px 0 rgba(0,0,0,.15), 0 1px 2px rgba(0,0,0,.25); border: 2px solid #fbf4e2; }
-  .picker .sw:hover { transform: scale(1.15) rotate(8deg); }
+  --table-1: var(--world-table-1);
+  --table-2: var(--world-table-2);
+  --lamp-glow: var(--world-lamp-glow);
+  --cloth: var(--world-cloth);
+  --cloth-2: var(--world-cloth-2);
+  --cloth-hi: var(--world-cloth-hi);
+  --foil: var(--world-foil);
 
+  --spread-w: 1240px;
+  --spread-h: 820px;
+}
+
+:root.dusk-theme:not(.night-theme) {
+  --paper: #f7ebd3;
+  --paper-2: #eedbb8;
+  --paper-edge: #e7d1aa;
+  --gutter: #cca97c;
+  --drop-cap: #b3482e;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+
+/* Cozy storyteller's bedside walnut desk with warm reading-lamp pool & ambient vignette */
+body {
+  background:
+    radial-gradient(58% 46% at 50% 24%, var(--lamp-glow), transparent 72%),
+    radial-gradient(125% 96% at 50% 42%, var(--table-1), var(--table-2) 92%);
+  font-family: "Fraunces", Georgia, serif;
+  color: var(--ink);
+  transition: background 1.2s ease-in-out;
+}
+
+/* Subtle warm walnut wood-grain sheen & quiet room edge vignette */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 224, 178, 0.016) 0px,
+      rgba(255, 224, 178, 0.016) 2px,
+      transparent 2px,
+      transparent 16px,
+      rgba(0, 0, 0, 0.03) 16px,
+      rgba(0, 0, 0, 0.03) 19px
+    ),
+    radial-gradient(110% 95% at 50% 46%, transparent 56%, rgba(8, 5, 4, 0.44) 100%);
+}
+
+/* Soft overhead bedside reading-lamp glow */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(46% 32% at 50% 10%, var(--lamp-glow), transparent 78%);
+  opacity: 0.9;
+  transition: opacity 1.2s ease-in-out;
+}
+:root.night-theme body::after {
+  opacity: 0.35;
+}
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  perspective: 2150px;
+  perspective-origin: 50% 9%;
+}
+
+.book {
+  position: absolute;
+  left: 50%;
+  top: 59.5%;
+  width: var(--spread-w);
+  height: var(--spread-h);
+  margin-left: calc(var(--spread-w) / -2);
+  margin-top: calc(var(--spread-h) / -2);
+  transform-style: preserve-3d;
+  transform: scale(var(--fit, 1)) rotateX(var(--rx, 55deg)) rotateZ(var(--rz, 0deg));
+}
+
+/* Heirloom linen cloth hardcover board with bevelled rim & subtle brass corner guards */
+.cover {
+  position: absolute;
+  inset: -22px -28px;
+  border-radius: 10px;
+  background:
+    /* Subtle antique brass corner protectors */
+    linear-gradient(135deg, rgba(235, 200, 128, 0.42) 0 18px, transparent 19px) top left / 36px 36px no-repeat,
+    linear-gradient(225deg, rgba(235, 200, 128, 0.42) 0 18px, transparent 19px) top right / 36px 36px no-repeat,
+    linear-gradient(45deg, rgba(235, 200, 128, 0.34) 0 18px, transparent 19px) bottom left / 36px 36px no-repeat,
+    linear-gradient(315deg, rgba(235, 200, 128, 0.34) 0 18px, transparent 19px) bottom right / 36px 36px no-repeat,
+    /* Woven bookcloth lighting & texture */
+    radial-gradient(135% 115% at 32% 18%, rgba(255, 238, 204, 0.11), transparent 58%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.055) 0 1px, transparent 1px 4px),
+    linear-gradient(165deg, var(--cloth-hi), var(--cloth) 44%, var(--cloth-2) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 188, 0.24),
+    inset 0 -3px 8px rgba(12, 4, 4, 0.45),
+    0 46px 96px rgba(0, 0, 0, 0.62),
+    0 14px 30px rgba(0, 0, 0, 0.42),
+    0 2px 6px rgba(0, 0, 0, 0.38);
+  transition: background 0.9s ease;
+}
+
+/* Subtle gold inner board rule */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(235, 200, 128, 0.22);
+  pointer-events: none;
+}
+
+/* Silk bookmark ribbon peeking gracefully from the top of the central spine */
+.pt-ribbon {
+  position: absolute;
+  left: 50%;
+  top: -34px;
+  width: 24px;
+  height: 54px;
+  margin-left: -12px;
+  transform: translateZ(6px) rotateZ(-2deg);
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(255, 235, 190, 0.22) 0 2px, transparent 2px 22px, rgba(255, 235, 190, 0.22) 22px 24px),
+    linear-gradient(180deg, #b53a32 0%, #8f2620 65%, #691915 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.38));
+  transition: opacity 0.45s ease;
+}
+.book.pt-closed .pt-ribbon,
+.book.pt-opening:not(.pt-halfway) .pt-ribbon {
+  opacity: 0;
+}
+
+/* Layered page-block stack visible along left, right, and bottom margins */
+.stack {
+  position: absolute;
+  inset: -3px -8px;
+  transform: translateZ(3px);
+  border-radius: 4px;
+  background:
+    linear-gradient(to right, #cab48d 0px, #efe3c8 4px, transparent 9px),
+    linear-gradient(to left, #cab48d 0px, #efe3c8 4px, transparent 9px),
+    var(--stack-col);
+  box-shadow: 0 3px 10px rgba(24, 12, 8, 0.35);
+}
+
+.page {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transform: translateZ(7px);
+  background-color: var(--paper);
+  background-blend-mode: normal, multiply, normal;
+  background-size: auto, 256px 256px, auto;
+}
+
+.page.left {
+  left: 0;
+  border-radius: 3px 0 0 3px;
+  background-image:
+    linear-gradient(var(--paper-veil), var(--paper-veil)),
+    var(--grain),
+    linear-gradient(to right, var(--paper-edge) 0%, var(--paper) 7%, var(--paper-2) 84%, var(--gutter) 100%);
+}
+.page.right {
+  right: 0;
+  border-radius: 0 3px 3px 0;
+  background-image:
+    linear-gradient(var(--paper-veil), var(--paper-veil)),
+    var(--grain),
+    linear-gradient(to left, var(--paper-edge) 0%, var(--paper) 7%, var(--paper-2) 84%, var(--gutter) 100%);
+}
+
+/* Deep curved central spine valley shadow & fine vintage hairline page border */
+.page.left::before,
+.page.right::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 54px;
+  pointer-events: none;
+}
+.page.left::before {
+  right: 0;
+  background: linear-gradient(to left, rgba(46, 28, 16, 0.24) 0%, rgba(46, 28, 16, 0.09) 24%, transparent 100%);
+}
+.page.right::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(46, 28, 16, 0.26) 0%, rgba(46, 28, 16, 0.1) 24%, transparent 100%);
+}
+
+/* Delicate antique double-hairline bookplate margin frame on lower spread */
+.page.left::after,
+.page.right::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  pointer-events: none;
+  border: 1px solid rgba(141, 110, 80, 0.2);
+}
+.page.left::after {
+  left: 24px;
+  right: 12px;
+  border-right: none;
+  border-radius: 2px 0 0 2px;
+}
+.page.right::after {
+  right: 24px;
+  left: 12px;
+  border-left: none;
+  border-radius: 0 2px 2px 0;
+}
+
+.edge {
+  /* page-block thickness seen at the front */
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  bottom: 0;
+  height: 9px;
+  transform-origin: 50% 100%;
+  transform: translateZ(7px) rotateX(-90deg);
+  background: repeating-linear-gradient(to bottom, #f2e7ce 0 1px, #cbb58a 1px 2px);
+  box-shadow: inset 0 2px 4px rgba(59, 42, 34, 0.2);
+}
+
+/* Typography & vintage storybook folio details */
+.title-line {
+  position: absolute;
+  left: 70px;
+  top: 520px;
+  transform: translateZ(8px);
+  font-size: 13.5px;
+  letter-spacing: 0.3em;
+  font-variant-caps: all-small-caps;
+  color: var(--meta-ink-2);
+}
+.title-line:not(:empty)::before {
+  content: "✦ ";
+  opacity: 0.7;
+}
+
+.text {
+  position: absolute;
+  left: 68px;
+  top: 546px;
+  width: 504px;
+  margin: 0;
+  transform: translateZ(8px);
+  font-size: 21.5px;
+  line-height: 1.38;
+  font-weight: 400;
+  letter-spacing: 0.006em;
+  text-wrap: pretty;
+  color: var(--ink);
+}
+.text.long {
+  font-size: 19.5px;
+  line-height: 1.35;
+  top: 542px;
+}
+.text.very-long {
+  font-size: 18px;
+  line-height: 1.33;
+  top: 540px;
+}
+.text::first-letter {
+  float: left;
+  font-size: 64px;
+  line-height: 0.82;
+  font-weight: 600;
+  color: var(--drop-cap);
+  padding: 4px 8px 0 0;
+  text-shadow: 0 2px 0 rgba(255, 248, 232, 0.45);
+}
+
+.plate {
+  position: absolute;
+  right: 68px;
+  bottom: 48px;
+  transform: translateZ(8px);
+  text-align: right;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
+  font-size: 21px;
+  color: var(--meta-ink);
+}
+.plate b {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  color: var(--meta-ink-2);
+  margin-bottom: 3px;
+}
+.plate::before {
+  content: "❦";
+  display: block;
+  font-size: 18px;
+  line-height: 1;
+  margin-bottom: 6px;
+  opacity: 0.48;
+  color: var(--drop-cap);
+}
+
+.folio {
+  position: absolute;
+  bottom: 22px;
+  transform: translateZ(8px);
+  font-size: 15px;
+  color: var(--meta-ink-2);
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- pop-up cards ---------- */
+.slot {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(10px);
+}
+.slot.flat {
+  transform: translateZ(8px);
+  opacity: 0;
+  transition: opacity 0.34s ease;
+}
+.up .slot.flat { opacity: 1; }
+.slot.flat svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* A pop-up rises out of the fold: invisible while flat, smooth spring-like settle upright */
+.card {
+  position: absolute;
+  bottom: 0;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transform: rotateX(var(--lean, 0deg)) rotateZ(var(--jit, 0deg));
+  transition:
+    transform 0.96s cubic-bezier(0.22, 0.86, 0.3, 1.05) var(--delay, 0s),
+    opacity 0.14s linear var(--delay, 0s);
+  will-change: transform, opacity;
+}
+.up .card {
+  --lean: -82deg;
+  opacity: 1;
+}
+.pt-life {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+.card svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.shadow {
+  position: absolute;
+  bottom: 0;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  filter: blur(6px);
+  opacity: 0;
+  transform: scaleY(1);
+  transition:
+    transform 0.96s cubic-bezier(0.22, 0.86, 0.3, 1) var(--delay, 0s),
+    opacity 0.9s ease var(--delay, 0s);
+}
+.up .shadow {
+  opacity: 0.21;
+  transform: skewX(-24deg) scaleY(0.46);
+}
+.contact {
+  position: absolute;
+  height: 16px;
+  bottom: -8px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(48, 28, 16, 0.36), transparent);
+  opacity: 0;
+  transition: opacity 0.6s ease calc(var(--delay, 0s) + 0.5s);
+}
+.up .contact { opacity: 1; }
+
+.part {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  transition: filter 0.16s ease;
+}
+.part:hover { filter: brightness(1.11) saturate(1.06); }
+.part.wiggle { animation: wiggle 0.8s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes wiggle {
+  0%   { transform: rotate(0); }
+  20%  { transform: rotate(7deg) scale(1.03); }
+  45%  { transform: rotate(-5deg); }
+  70%  { transform: rotate(2.5deg); }
+  100% { transform: rotate(0); }
+}
+
+/* ---------- Lightweight 3D ambient world particles ---------- */
+.pt-world-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transition: opacity 0.95s ease;
+}
+.book.up:not(.pt-closed):not(.pt-at-end):not(.folding) .pt-world-particles {
+  opacity: 1;
+}
+.book.pt-closed .pt-world-particles,
+.book.pt-at-end .pt-world-particles,
+.book.pt-closed .pt-particles,
+.book.pt-at-end .pt-particles {
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+.pt-p-slot {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--pz, 70px));
+}
+.pt-p {
+  position: absolute;
+  left: calc(var(--ps, 6px) / -2);
+  top: calc(var(--ps, 6px) / -2);
+  width: var(--ps, 6px);
+  height: var(--ps, 6px);
+  display: block;
+  transform: rotateX(-82deg);
+  will-change: transform, opacity;
+}
+.pt-p-pollen,
+.pt-p-dandelion {
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--pc) 0%, rgba(255, 250, 224, 0.25) 60%, transparent 100%);
+  animation: pt-p-drift var(--pdur, 5s) ease-in-out infinite alternate var(--pdel, 0s);
+}
+.pt-p-stardust {
+  background: var(--pc);
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  animation: pt-p-twinkle var(--pdur, 4.4s) ease-in-out infinite alternate var(--pdel, 0s);
+}
+.pt-p-petals {
+  border-radius: 65% 35% 70% 30% / 55% 45% 55% 45%;
+  background: var(--pc);
+  opacity: 0.84;
+  animation: pt-p-petal var(--pdur, 5.6s) ease-in-out infinite var(--pdel, 0s);
+}
+.pt-p-snow {
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 15%, var(--pc) 62%, transparent 100%);
+  animation: pt-p-snow var(--pdur, 6.2s) linear infinite var(--pdel, 0s);
+}
+.pt-p-spray {
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, var(--pc) 55%, transparent 100%);
+  animation: pt-p-twinkle var(--pdur, 4.8s) ease-in-out infinite alternate var(--pdel, 0s);
+}
+.pt-p-fireflies {
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe2 0%, var(--pc) 30%, rgba(255, 206, 76, 0.22) 60%, transparent 82%);
+  animation: pt-p-drift var(--pdur, 4.8s) ease-in-out infinite alternate var(--pdel, 0s);
+}
+
+@keyframes pt-p-drift {
+  0%   { transform: rotateX(-82deg) translate3d(0, 0, 0) scale(0.75); opacity: 0.32; }
+  50%  { opacity: 0.92; }
+  100% { transform: rotateX(-82deg) translate3d(var(--pdx, 12px), var(--pdy, -18px), 0) scale(1.15); opacity: 0.55; }
+}
+@keyframes pt-p-twinkle {
+  0%   { transform: rotateX(-82deg) translate3d(0, 0, 0) scale(0.65) rotate(0deg); opacity: 0.25; }
+  50%  { opacity: 0.95; }
+  100% { transform: rotateX(-82deg) translate3d(var(--pdx, 10px), var(--pdy, -14px), 0) scale(1.18) rotate(35deg); opacity: 0.65; }
+}
+@keyframes pt-p-petal {
+  0%   { transform: rotateX(-82deg) translate3d(0, -18px, 0) rotate(0deg); opacity: 0; }
+  18%  { opacity: 0.85; }
+  80%  { opacity: 0.8; }
+  100% { transform: rotateX(-82deg) translate3d(var(--pdx, 18px), var(--pdy, 36px), 0) rotate(140deg); opacity: 0; }
+}
+@keyframes pt-p-snow {
+  0%   { transform: rotateX(-82deg) translate3d(0, -24px, 0) scale(0.8); opacity: 0; }
+  15%  { opacity: 0.9; }
+  82%  { opacity: 0.85; }
+  100% { transform: rotateX(-82deg) translate3d(var(--pdx, 14px), var(--pdy, 48px), 0) scale(1); opacity: 0; }
+}
+
+/* ---------- swatch picker: heirloom torn paper paint tag ---------- */
+.picker {
+  position: fixed;
+  z-index: 16;
+  padding: 13px 15px 15px;
+  border-radius: 6px;
+  display: none;
+  background-color: #fcf5e5;
+  background-image:
+    linear-gradient(rgba(255, 251, 240, 0.55), rgba(255, 251, 240, 0.55)),
+    var(--grain);
+  background-blend-mode: normal, multiply;
+  background-size: auto, 256px 256px;
+  box-shadow:
+    0 14px 36px rgba(10, 6, 4, 0.48),
+    0 0 0 1px rgba(176, 125, 82, 0.45),
+    inset 0 0 0 5px rgba(220, 202, 163, 0.18);
+  transform: rotate(-1.1deg);
+  width: 244px;
+}
+.picker.open {
+  display: block;
+  animation: pop 0.34s cubic-bezier(0.3, 1.55, 0.5, 1);
+}
+@keyframes pop {
+  from { transform: rotate(-1.1deg) scale(0.66); opacity: 0; }
+}
+.picker h4 {
+  margin: 0 0 10px;
+  font-weight: 600;
+  font-size: 15px;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+  color: #74553b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.picker h4 small {
+  font-size: 11px;
+  font-style: italic;
+  font-variant-caps: normal;
+  letter-spacing: 0.02em;
+  opacity: 0.68;
+}
+.picker .sw {
+  display: inline-block;
+  width: 31px;
+  height: 31px;
+  margin: 3.5px;
+  border-radius: 50% 46% 52% 48%;
+  cursor: pointer;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.28);
+  border: 2px solid #fcf5e5;
+  transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.picker .sw:hover {
+  transform: scale(1.16) rotate(8deg);
+}

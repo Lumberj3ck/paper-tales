@@ -1,4 +1,4 @@
-// Paper Tales cloth cover (closed -> 3D spine swing -> open spread) + "The End" cut-out CTA spread.
+// Paper Tales cloth cover (world-matched embossed cloth, closed -> 3D spine swing -> open spread) + "The End" cut-out CTA spread.
 // Drop-in module: call attachCover(bookEl, opts) without editing book/index.html.
 import { paperize, PALETTES } from "../src/paperize.js";
 
@@ -20,9 +20,15 @@ function ensureCss(doc = document) {
   doc.head.append(link);
 }
 
-function renderPaperArt(svgText, displaySize = 240, doc = document) {
+function resolvePalette(palette) {
+  if (Array.isArray(palette)) return palette;
+  if (typeof palette === "string" && PALETTES[palette]) return PALETTES[palette];
+  return PALETTES.forest;
+}
+
+function renderPaperArt(svgText, displaySize = 240, palette = "forest", doc = document) {
   try {
-    const card = paperize(svgText, { displaySize, palette: PALETTES.forest, blend: 0.5, borderPx: 6 });
+    const card = paperize(svgText, { displaySize, palette: resolvePalette(palette), blend: 0.5, borderPx: 6 });
     return doc !== document ? doc.adoptNode(card.svg) : card.svg;
   } catch {
     const wrap = doc.createElement("div");
@@ -39,6 +45,12 @@ function renderPaperArt(svgText, displaySize = 240, doc = document) {
  * @param {string} [opts.title="Pip and the Wobbly Bridge"] - embossed story title
  * @param {string} [opts.subtitle="A Hand-Cut Paper Theatre"] - cover subtitle
  * @param {string} [opts.imprint="Paper Tales"] - top small-caps imprint
+ * @param {string} [opts.category] - optional edition label on pasted bookplate
+ * @param {string|string[]} [opts.palette="forest"] - palette key or Lab swatch array for cover hero art
+ * @param {string} [opts.cloth] - custom cover cloth color
+ * @param {string} [opts.cloth2] - custom cover shadow cloth color
+ * @param {string} [opts.clothHighlight] - custom cover highlight cloth color
+ * @param {string} [opts.foil] - custom gold foil tint
  * @param {string} [opts.heroSvg] - raw SVG string for the pasted paper label
  * @param {string} [opts.heroUrl] - URL to fetch SVG if heroSvg is omitted (defaults to fox-a.svg)
  * @param {boolean} [opts.startClosed=true] - start closed on the cloth cover
@@ -49,6 +61,7 @@ function renderPaperArt(svgText, displaySize = 240, doc = document) {
  * @param {function} [opts.onTakeHome] - default callback for the "Take the cast home" button on The End
  * @param {function} [opts.onReadAgain] - default callback for "Read again" on The End
  * @param {function} [opts.onBack] - default callback for "Last page" on The End
+ * @param {function} [opts.onLibrary] - default callback for "Story Library" on The End
  */
 export function attachCover(bookEl, opts = {}) {
   if (!bookEl) throw new Error("attachCover requires the .book element");
@@ -62,6 +75,8 @@ export function attachCover(bookEl, opts = {}) {
     title: opts.title || "Pip and the Wobbly Bridge",
     subtitle: opts.subtitle || "A Hand-Cut Paper Theatre",
     imprint: opts.imprint || "Paper Tales",
+    category: opts.category || "Paper Cut-Out Edition",
+    palette: opts.palette || "forest",
     startClosed: opts.startClosed ?? true,
     autoOpenDelay: opts.autoOpenDelay ?? null,
     autoRise: opts.autoRise ?? true,
@@ -70,6 +85,7 @@ export function attachCover(bookEl, opts = {}) {
     onTakeHome: opts.onTakeHome || null,
     onReadAgain: opts.onReadAgain || null,
     onBack: opts.onBack || null,
+    onLibrary: opts.onLibrary || null,
   };
 
   let state = cfg.startClosed ? "closed" : "open"; // "closed" | "opening" | "open"
@@ -111,7 +127,7 @@ export function attachCover(bookEl, opts = {}) {
       <div class="pt-cover-imprint">✦ <span class="pt-imprint-txt"></span> ✦</div>
       <div class="pt-cover-label">
         <div class="pt-cover-art"></div>
-        <div class="pt-cover-label-cap">Paper Cut-Out Edition</div>
+        <div class="pt-cover-label-cap"></div>
       </div>
       <div class="pt-cover-title-wrap">
         <h1 class="pt-cover-title"></h1>
@@ -122,12 +138,14 @@ export function attachCover(bookEl, opts = {}) {
     </div>
     <div class="pt-cover-face pt-cover-back">
       <div class="pt-exlibris">
+        <div class="pt-exlibris-orn" aria-hidden="true">❦</div>
         <small>Ex Libris</small>
         <strong>Paper Tales</strong>
       </div>
     </div>`;
 
   frontCover.querySelector(".pt-imprint-txt").textContent = cfg.imprint;
+  frontCover.querySelector(".pt-cover-label-cap").textContent = cfg.category;
   frontCover.querySelector(".pt-cover-title").textContent = cfg.title;
   frontCover.querySelector(".pt-cover-subtitle").textContent = cfg.subtitle;
 
@@ -146,6 +164,7 @@ export function attachCover(bookEl, opts = {}) {
       <div class="pt-end-links">
         <button type="button" class="pt-end-ghost pt-btn-back">← Last page</button>
         <button type="button" class="pt-end-ghost pt-btn-again">↺ Read again</button>
+        <button type="button" class="pt-end-ghost pt-btn-library">✦ Story Library</button>
       </div>
     </div>
     <div class="pt-end-page pt-end-right">
@@ -177,20 +196,48 @@ export function attachCover(bookEl, opts = {}) {
   const coverArt = frontCover.querySelector(".pt-cover-art");
   const endMedallion = endSpread.querySelector(".pt-end-medallion");
 
-  function setHero(svgText) {
+  function setTheme(theme = {}) {
+    if (!theme || typeof theme !== "object") return;
+    if (theme.cloth) bookEl.style.setProperty("--pt-cover-cloth", theme.cloth);
+    if (theme.cloth2) bookEl.style.setProperty("--pt-cover-cloth-2", theme.cloth2);
+    if (theme.clothHighlight) bookEl.style.setProperty("--pt-cover-cloth-hi", theme.clothHighlight);
+    if (theme.foil) bookEl.style.setProperty("--pt-cover-foil", theme.foil);
+    if (theme.palette) cfg.palette = theme.palette;
+    if (theme.subtitle) {
+      cfg.subtitle = theme.subtitle;
+      frontCover.querySelector(".pt-cover-subtitle").textContent = theme.subtitle;
+    }
+    if (theme.category) {
+      cfg.category = theme.category;
+      frontCover.querySelector(".pt-cover-label-cap").textContent = theme.category;
+    }
+    if (theme.imprint) {
+      cfg.imprint = theme.imprint;
+      frontCover.querySelector(".pt-imprint-txt").textContent = theme.imprint;
+    }
+    if (theme.palette && heroSvgCache) {
+      coverArt.replaceChildren(renderPaperArt(heroSvgCache, 240, cfg.palette, doc));
+    }
+  }
+
+  // Apply initial custom theme if passed to attachCover
+  setTheme(opts);
+
+  function setHero(svgText, palette = cfg.palette) {
     if (!svgText) return;
+    if (palette) cfg.palette = palette;
     heroSvgCache = svgText;
-    coverArt.replaceChildren(renderPaperArt(svgText, 240, doc));
+    coverArt.replaceChildren(renderPaperArt(svgText, 240, cfg.palette, doc));
     if (!endMedallion.childElementCount) {
-      endMedallion.replaceChildren(renderPaperArt(svgText, 200, doc));
+      endMedallion.replaceChildren(renderPaperArt(svgText, 200, cfg.palette, doc));
     }
   }
 
   if (opts.heroSvg) {
-    setHero(opts.heroSvg);
+    setHero(opts.heroSvg, cfg.palette);
   } else {
     const url = opts.heroUrl || DEFAULT_HERO_URL;
-    fetch(url).then(r => (r.ok ? r.text() : null)).then(txt => txt && setHero(txt)).catch(() => {});
+    fetch(url).then(r => (r.ok ? r.text() : null)).then(txt => txt && setHero(txt, cfg.palette)).catch(() => {});
   }
 
   function applyClosedClasses() {
@@ -290,9 +337,9 @@ export function attachCover(bookEl, opts = {}) {
       clone.style.transform = "";
       endMedallion.replaceChildren(doc !== clone.ownerDocument ? doc.adoptNode(clone) : clone);
     } else if (endOpts.heroSvg) {
-      endMedallion.replaceChildren(renderPaperArt(endOpts.heroSvg, 200, doc));
+      endMedallion.replaceChildren(renderPaperArt(endOpts.heroSvg, 200, endOpts.palette || cfg.palette, doc));
     } else if (heroSvgCache && !endMedallion.childElementCount) {
-      endMedallion.replaceChildren(renderPaperArt(heroSvgCache, 200, doc));
+      endMedallion.replaceChildren(renderPaperArt(heroSvgCache, 200, cfg.palette, doc));
     }
 
     atEnd = true;
@@ -345,6 +392,12 @@ export function attachCover(bookEl, opts = {}) {
     const fn = activeEndOpts.onBack || cfg.onBack;
     fn?.();
   });
+  endSpread.querySelector(".pt-btn-library").addEventListener("click", e => {
+    e.stopPropagation();
+    const fn = activeEndOpts.onLibrary || cfg.onLibrary;
+    if (fn) fn();
+    else if (typeof window !== "undefined") window.location.href = "/";
+  });
 
   if (cfg.startClosed && typeof cfg.autoOpenDelay === "number" && cfg.autoOpenDelay > 0) {
     later(() => {
@@ -359,6 +412,7 @@ export function attachCover(bookEl, opts = {}) {
     isClosed: () => state === "closed",
     isAtEnd: () => atEnd,
     setTitle,
+    setTheme,
     setHero,
     showEnd,
     hideEnd,

@@ -5,13 +5,15 @@ import { hexToLab, labToHex } from "../src/paperize.js";
 const SVGNS = "http://www.w3.org/2000/svg";
 const LIGHT_RE = /\b(lamp|lantern|window|windows|star|stars|moon|firefly|fireflies|glow|candle|light|lights|beacon|flame|ember|spark|torch)\b/i;
 const SUN_RE = /\bsun\b/i;
+const GROUND_RE = /\b(sand|dune|dunes|meadow|moss|lawn|ground|footpath|trail|lane|ripple|ripples|pebble|pebbles|sky|canopy|horizon|ridge|hill|hills|mesa|mesas|snowdrift|snow blanket|snow shadows|glade|mist|arch|sunset|band)\b/i;
+const GROUND_KEEP_RE = /\b(river|water|lake|lagoon|wave|swell|foam|blossom|flower|rose|shell|berry|berries|star|sun|moon|firefly|lantern|cloud|bird|windmill|sailboat)\b/i;
 
-// Curated moonlit palette (Lab targets for gentle harmonic pull without flattening)
+// Curated moonlit palette anchored in rich starlit midnight indigo (#1c2b4a–#2c416b)
 const NIGHT_PALETTE = [
-  "#0e1729", "#172640", "#223759", "#314d73", "#496992", "#6e8eb5", "#9fb8d4", "#cfdceb", // midnight → silver moonlight
-  "#132c33", "#1d3f47", "#2b555c", "#3e6d6e", // moonlit pine & meadow teal
-  "#5a332b", "#7a4434", "#9e5e3f", // warm moonlit fox russet / wood
-  "#3e335c", "#58487a", "#786699", // moonlit twilight plum / violet
+  "#0f1a33", "#1c2b4a", "#233559", "#2c416b", "#3c5687", "#5a78ab", "#89a6cf", "#ccdcf0", // starlit midnight indigo → silver moonlight
+  "#132b38", "#1d3e4d", "#295463", "#3b6e78", // moonlit pine & velvet teal
+  "#68352e", "#8a4836", "#b26a43", // warm moonlit fox russet / rose / wood
+  "#382e5c", "#50427a", "#72619e", // twilight plum / violet
 ].map(hexToLab);
 
 const BORDER_DAY = "#fbf3df";
@@ -28,8 +30,8 @@ function isHexColor(v) {
 
 /**
  * Compute the moonlit version of a daylight hex colour in CIE Lab.
- * Keeps highlights luminous (silver moonlight), deepens midtones into indigo-teal,
- * and preserves warm character accents (like fox orange) so Pip stays vibrant at night.
+ * Preserves warm skin, golden blond hair, roses, and foxes under moonlight,
+ * while shifting cool/neutral and ground fills into rich starlit midnight indigo (#1c2b4a–#2c416b).
  */
 export function moonlitColor(hex, kind = "normal") {
   if (!isHexColor(hex)) return hex;
@@ -41,46 +43,64 @@ export function moonlitColor(hex, kind = "normal") {
   }
 
   const [L, a, b] = hexToLab(hex);
-  const isWarm = a > 12 && b > 10;      // fox fur, mushrooms, warm wood, gold
-  const isGreen = a < -4 && b > 4;      // hills, meadow, pines, grass
-  const isNearWhite = L > 76 && Math.hypot(a, b) < 24;
 
-  // Compress lightness with a moonlit curve that keeps contrast & silvery highlights
+  if (kind === "ground") {
+    // Rich starlit midnight indigo (#1c2b4a–#2c416b) with preserved sculpting & path contrast
+    const tL = Math.max(0, Math.min(1, (L - 18) / 78)) ** 1.45;
+    const nL = 16 + tL * 15; // ~#1a2847 → #2c416b → #324a78 on sunlit trails
+    const na = lerp(2.2, 4.2, tL);
+    const nb = lerp(-21, -28, tL);
+    return labToHex([nL, na, nb]);
+  }
+
+  const chroma = Math.hypot(a, b);
+  const isWarmSkinGold = L > 55 && a > -4 && b > 8;              // warm peach skin, golden blond hair, amber scarves, honey gold
+  const isWarmRich = (a > 12 && b > 6) || (a > 20 && b > -10);   // fox russet, crimson roses, warm terracotta
+  const isGreen = a < -4 && b > 4;                               // foliage, pines, emerald coats, grass
+  const isNearWhite = !isWarmSkinGold && L > 76 && chroma < 16;
+
+  // Keep warm skin, golden blond hair & amber accents luminous and alive under moonlight
+  if (isWarmSkinGold) {
+    const nL = Math.max(46, L * 0.78);
+    const na = a * 0.86;
+    const nb = b * 0.76 - 2;
+    return labToHex([nL, na, nb]);
+  }
+
   let nL;
   if (isNearWhite) {
-    nL = 64 + (L - 76) * 0.72; // creams/whites → luminous silver-blue moonlight
-  } else if (isWarm) {
-    nL = 18 + (L / 100) ** 1.06 * 60; // keep warm hero tones (fox, crown, mushrooms) glowing
+    nL = 65 + (L - 76) * 0.72; // creams/whites → luminous silver-blue moonlight
+  } else if (isWarmRich) {
+    nL = Math.max(28, 18 + (L / 100) ** 1.04 * 62); // warm reds/oranges (fox, roses, cloak) stay enchanting
   } else if (isGreen) {
-    nL = 10 + (L / 100) ** 1.48 * 44; // meadow & foliage settle into rich velvet moonlit teal
+    nL = 12 + (L / 100) ** 1.42 * 42; // foliage settles into rich velvet moonlit pine-teal
   } else {
-    nL = 11 + (L / 100) ** 1.28 * 50; // woods, river, shadows deepen cleanly
+    nL = 15 + (L / 100) ** 1.24 * 34; // cool/neutral fills deepen into starlit midnight indigo
   }
 
   let na, nb;
   if (isGreen) {
-    // Greens shift toward rich moonlit pine-teal / deep slate-indigo
-    na = a * 0.42 - 3;
-    nb = b * 0.08 - 20;
-  } else if (isWarm) {
-    // Warm oranges/reds/golds cool gently while keeping storybook warmth
-    na = a * 0.80 - 1;
-    nb = b * 0.70 - 6;
+    na = a * 0.46 - 3;
+    nb = b * 0.08 - 21;
+  } else if (isWarmRich) {
+    na = a * 0.84;
+    nb = b * 0.76 - 3;
   } else if (isNearWhite) {
-    na = a * 0.25 - 2;
+    na = a * 0.25 - 1.5;
     nb = b * 0.2 - 11;
   } else {
-    na = a * 0.50 - 1;
-    nb = b * 0.40 - 17;
+    // Pull cool/neutral fills toward starlit midnight indigo rather than flat slate grey
+    na = a * 0.45 + 2.4;
+    nb = Math.min(-18, b * 0.35 - 23);
   }
 
-  // Gentle 22% harmonic pull toward nearest moonlit palette swatch so everything shares one night air
+  // Gentle harmonic pull toward nearest midnight-indigo night swatch
   let best = NIGHT_PALETTE[0], bd = Infinity;
   for (const q of NIGHT_PALETTE) {
     const d = (nL - q[0]) ** 2 + (na - q[1]) ** 2 + (nb - q[2]) ** 2;
     if (d < bd) { bd = d; best = q; }
   }
-  const pull = isWarm ? 0.14 : 0.24;
+  const pull = isWarmRich ? 0.08 : isNearWhite ? 0.16 : 0.28;
   return labToHex([lerp(nL, best[0], pull), lerp(na, best[1], pull), lerp(nb, best[2], pull)]);
 }
 
@@ -91,9 +111,10 @@ function mixLab(hexA, hexB, t) {
   return labToHex([lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]);
 }
 
-function partKind(name = "") {
+function partKind(name = "", isFlatGround = false) {
   if (SUN_RE.test(name)) return "sun";
   if (LIGHT_RE.test(name)) return "light";
+  if (!GROUND_KEEP_RE.test(name) && (isFlatGround || GROUND_RE.test(name))) return "ground";
   return "normal";
 }
 
@@ -164,7 +185,10 @@ function ensureGlowLayers(card) {
 
 function rebuildGlows(card) {
   const svg = card.svg;
-  const lightParts = [...svg.querySelectorAll(".art .part")].filter(g => partKind(g.dataset.part) !== "normal");
+  const lightParts = [...svg.querySelectorAll(".art .part")].filter(g => {
+    const k = partKind(g.dataset.part);
+    return k === "sun" || k === "light";
+  });
   if (!lightParts.length) return null;
 
   const { back, front } = ensureGlowLayers(card);
@@ -203,9 +227,10 @@ function rebuildGlows(card) {
 /** Snapshot daylight fills (respecting any custom recolours made before nightifying). */
 function syncDaySnapshot(card) {
   const svg = card.svg;
+  const isFlatGround = Boolean(svg.closest(".slot.flat"));
   for (const g of svg.querySelectorAll(".art .part")) {
     // accessories (crown, hat, flower) keep their day colours at night, like a light — but get no glow halo
-    const kind = g.closest("[data-accessory]") ? "light" : partKind(g.dataset.part);
+    const kind = g.closest("[data-accessory]") ? "light" : partKind(g.dataset.part, isFlatGround);
     for (const el of g.children) {
       const cur = el.getAttribute("fill");
       if (!isHexColor(cur)) continue;
@@ -411,7 +436,9 @@ const NIGHT_CSS = `
   position: absolute; inset: 0; pointer-events: none; transform-style: preserve-3d;
   opacity: 0; transition: opacity 1.2s ease-in-out;
 }
-.book.night .night-fireflies { opacity: 1; }
+.book.night:not(.pt-closed):not(.pt-at-end) .night-fireflies { opacity: 1; }
+.book.pt-closed .night-fireflies,
+.book.pt-at-end .night-fireflies { opacity: 0 !important; visibility: hidden; pointer-events: none; }
 .night-firefly-slot {
   position: absolute; width: 0; height: 0; transform-style: preserve-3d;
   transform: translateZ(var(--fz, 42px));
