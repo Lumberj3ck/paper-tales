@@ -19,6 +19,7 @@ import { parts, stripScenery, summarize } from "./parts.mjs";
 import { mentionAccessory } from "../night/mention.mjs";
 import { handleVoice } from "../voice/routes.mjs";
 import { handleEvents, recordEvent } from "../events/routes.mjs"; // ClickHouse (chDB) event log + /events/ query screen // /api/narrate, /api/voice-edit, /api/asr, /api/voices
+import { handleSettings } from "./settings.mjs";
 
 loadEnv();
 const HOST = process.env.HOST || "127.0.0.1";
@@ -267,6 +268,7 @@ async function route(req, res) {
   if (req.method === "POST" && !isLocalOrigin(req.headers.origin)) {
     return send(res, 403, { error: "cross-origin POST blocked" });
   }
+  if (await handleSettings(req, res, url, send, readJson)) return;
   if (await handleVoice(req, res, url)) return;
   if (await handleEvents(req, res, url)) return;
   if (req.method === "OPTIONS") return send(res, 204, "", "text/plain", { "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type" });

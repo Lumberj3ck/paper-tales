@@ -82,9 +82,35 @@ img, svg { display: block; }
   letter-spacing: -0.01em;
 }
 .brand-mark { width: 30px; height: 23px; color: var(--ink); }
-.nav-links { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; }
+.nav-links { display: flex; align-items: center; gap: 22px; font-size: 15px; font-weight: 500; }
 .nav-links a { text-decoration: none; color: var(--ink-2); transition: color 0.15s; }
 .nav-links a:hover { color: var(--ink); }
+.nav-keys-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 14px/1 inherit;
+  color: var(--ink-2);
+  background: rgba(255, 251, 240, 0.75);
+  border: 1px solid rgba(92, 68, 49, 0.24);
+  border-radius: 999px;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.nav-keys-btn:hover {
+  color: var(--ink);
+  background: rgba(123, 47, 43, 0.08);
+  border-color: rgba(123, 47, 43, 0.35);
+}
+.keys-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c5913b;
+  flex: none;
+}
+.keys-dot.ready { background: #5a8a3d; }
 .nav-links .nav-cta {
   color: var(--cream);
   background: var(--ink);

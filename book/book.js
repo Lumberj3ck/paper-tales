@@ -13,6 +13,7 @@ import { showFolding, updateFolding, hideFolding } from "../polish/loading.js";
 import { playNarration, stopNarration } from "../voice/client.js";
 import { initVectorMagic, formatAssetName, formatPartName, getPartDisplayColor } from "./vector-magic.js";
 import { initPartDialogue, getPartLine, getRecolorLine } from "./dialogue.js";
+import { openKeysModal } from "../src/settings-modal.js";
 
 const q = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
@@ -1675,6 +1676,7 @@ function closeStudio() {
 
 $("openStudio").onclick = openStudio;
 $("closeStudio").onclick = closeStudio;
+if ($("studioKeysBtn")) $("studioKeysBtn").onclick = () => { closeStudio(); openKeysModal(); };
 $("studioModal").addEventListener("click", e => {
   if (e.target === $("studioModal")) closeStudio();
 });

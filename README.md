@@ -115,9 +115,9 @@ events/.venv/bin/pip install chdb
 
 Without `.venv`, the app runs normally and simply skips event persistence.
 
-### Optional Setup: Live Generation & Voice (`.env`)
+### Optional Setup: Live Generation & Voice (In-App UI or `.env`)
 
-Copy [`.env.example`](.env.example) to `.env` (or `.env`) to unlock live custom prompt folding and Gradium Realtime voice:
+Click **API Keys** in the top bar (or inside the Book Studio modal) to paste keys directly in the browser—saved strictly on `127.0.0.1` to your local gitignored `.env` (`chmod 600`) and activated immediately with zero restart. Or copy [`.env.example`](.env.example) to `.env` manually:
 
 | Variable | File | Unlocks |
 |---|---|---|

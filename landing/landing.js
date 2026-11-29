@@ -1,4 +1,5 @@
 // Paper Tales — landing page: live reader hero, story composer, library, read/paint/print strip.
+import { openKeysModal, fetchKeysStatus, onKeysStatus } from "../src/settings-modal.js";
 
 const WORLD_META = {
   forest:     { label: "Forest",     dot: "#6c8d4d", foil: "#ecd08c" },
@@ -1097,6 +1098,24 @@ function initSteps(books) {
 }
 
 // ---------- Boot ----------
+function initKeysButton() {
+  const btn = document.getElementById("openKeysBtn");
+  const dot = document.getElementById("navKeysDot");
+  if (!btn) return;
+  btn.addEventListener("click", () => openKeysModal());
+  onKeysStatus((data) => {
+    const p = data?.providers;
+    if (!p || !dot) return;
+    const allReady = p.f13?.ready && p.gemini?.ready && p.gradium?.ready;
+    dot.classList.toggle("ready", Boolean(allReady));
+    btn.title = allReady
+      ? "Local API keys connected (F13, Gemini, Gradium)"
+      : "Configure local API keys for live custom tales & voice";
+  });
+  fetchKeysStatus();
+}
+
+initKeysButton();
 initComposer();
 (async () => {
   const grid = document.getElementById("libraryGrid");
