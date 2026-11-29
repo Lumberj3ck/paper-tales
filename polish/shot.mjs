@@ -51,15 +51,15 @@ try {
   });
   await page.mouse.click(coverCenter.x, coverCenter.y);
 
-  await sleep(340);
+  await sleep(310);
   await page.screenshot({ path: `${OUT}cover-swing-1.png` });
   console.log("shot cover-swing-1.png");
 
-  await sleep(360);
+  await sleep(390);
   await page.screenshot({ path: `${OUT}cover-swing-2.png` });
   console.log("shot cover-swing-2.png");
 
-  await sleep(1700); // cover finishes + pop-up cards rise completely
+  await sleep(1750); // cover finishes + pop-up cards rise completely
   await page.screenshot({ path: `${OUT}cover-open.png` });
   const isOpen = await page.evaluate(() => window.__polish.cover.isOpen());
   console.log("shot cover-open.png | isOpen =", isOpen);
@@ -102,9 +102,13 @@ try {
     }
     window.__polish.showEnd();
   });
-  await sleep(600);
+  await sleep(950);
+  const endOpacity = await page.evaluate(() => {
+    const doc = window.__polish.targetDoc();
+    return doc.defaultView.getComputedStyle(doc.querySelector(".pt-end-spread")).opacity;
+  });
   await page.screenshot({ path: `${OUT}the-end.png` });
-  console.log("shot the-end.png");
+  console.log("shot the-end.png | endOpacity =", endOpacity);
 
   // Click "✂ Take the cast home" button via real mouse click and verify callback ran
   const btnPos = await page.evaluate(() => {

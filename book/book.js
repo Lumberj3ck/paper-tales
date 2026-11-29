@@ -223,6 +223,7 @@ async function open(req) {
   updateStatus();
   window.__ready = true;
 }
+fetch("/api/voices").catch(() => {}); // pre-warm Gradium Realtime sockets so the first read starts fast
 const starters = await (await fetch("/api/starters")).json();
 $("starter").innerHTML = starters.map(s => `<option value="${s.id}">${s.title}</option>`).join("");
 $("starter").value = q.get("starter") || "pip";
@@ -276,6 +277,10 @@ async function voiceEdit(utterance) {
 }
 window.voiceEdit = voiceEdit;
 let mic = null;
-$("mic").onpointerdown = () => { $("mic").classList.add("on"); mic = startListening(t => voiceEdit(t), { onState: st => st === "transcribing" && ($("status").textContent = "listening…") }); };
+$("mic").onpointerdown = () => { $("mic").classList.add("on"); mic = startListening(t => voiceEdit(t), {
+  keywords: [...Object.keys(sources), ...Object.values(partsByAsset()).flat(), "crown", "hat", "flower", "night", "day"], // Gradium ASR keyword boost
+  onPartial: t => { $("status").textContent = `“${t}”…`; },  // words appear as the child speaks (Gradium Realtime)
+  onState: st => st === "transcribing" && ($("status").textContent = "finishing…"),
+});  };
 for (const ev of ["pointerup", "pointerleave"]) $("mic").addEventListener(ev, () => { if (!mic) return; $("mic").classList.remove("on"); mic.stop?.(); mic = null; });
 open(q.has("twist") ? { twist: q.get("twist") } : { starter: $("starter").value });

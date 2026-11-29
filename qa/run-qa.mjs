@@ -9,12 +9,20 @@ const puppeteer = require("puppeteer-core");
 const BASE = "http://localhost:5190";
 const SHOTS = new URL("./shots/", import.meta.url).pathname;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const wantedSuites = new Set(process.argv.slice(2).map(s => s.toUpperCase()));
+const runSuite = id => wantedSuites.size === 0 || wantedSuites.has(id);
+const RESULTS_PATH = new URL("./results.json", import.meta.url);
 
-const report = {
-  timestamp: new Date().toISOString(),
-  suites: {},
-  anomalies: [],
-};
+let report = { timestamp: new Date().toISOString(), suites: {}, anomalies: [] };
+try {
+  const { readFile } = await import("node:fs/promises");
+  if (wantedSuites.size > 0) {
+    const prev = JSON.parse(await readFile(RESULTS_PATH, "utf8"));
+    report = { ...prev, timestamp: new Date().toISOString() };
+    report.anomalies = (report.anomalies || []).filter(a => !wantedSuites.has(a.suite));
+  }
+} catch {}
+const saveReport = () => writeFile(RESULTS_PATH, JSON.stringify(report, null, 2));
 
 function note(suite, msg, data = null) {
   const entry = { suite, msg, ...(data ? { data } : {}) };

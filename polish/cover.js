@@ -211,8 +211,13 @@ export function attachCover(bookEl, opts = {}) {
     clearTimers();
     if (instant) {
       state = "open";
+      frontCover.style.transition = "none";
+      bookEl.style.transition = "none";
       applyOpenClasses();
-      if (cfg.autoRise) requestAnimationFrame(() => bookEl.classList.add("up"));
+      void frontCover.offsetWidth;
+      frontCover.style.transition = "";
+      bookEl.style.transition = "";
+      if (cfg.autoRise) bookEl.classList.add("up");
       cfg.onOpen?.();
       return Promise.resolve();
     }
@@ -226,18 +231,19 @@ export function attachCover(bookEl, opts = {}) {
       // Mid-swing: as the front board passes vertical (~90deg), reveal the open left spread underneath
       later(() => {
         bookEl.classList.add("pt-halfway");
-      }, 540);
+      }, 610);
 
       // Swing complete: settle flat, then trigger pop-up cards to rise
       later(() => {
         state = "open";
         applyOpenClasses();
         if (cfg.autoRise) {
-          requestAnimationFrame(() => requestAnimationFrame(() => bookEl.classList.add("up")));
+          void bookEl.offsetWidth;
+          bookEl.classList.add("up");
         }
         cfg.onOpen?.();
         resolve();
-      }, 1260);
+      }, 1360);
     });
   }
 
@@ -292,7 +298,8 @@ export function attachCover(bookEl, opts = {}) {
     atEnd = true;
     bookEl.classList.add("pt-at-end");
     endSpread.classList.add("visible");
-    requestAnimationFrame(() => requestAnimationFrame(() => endSpread.classList.add("shown")));
+    void endSpread.offsetWidth;
+    endSpread.classList.add("shown");
   }
 
   function hideEnd() {

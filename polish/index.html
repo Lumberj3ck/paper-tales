@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>Paper Tales — Polish Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -306,7 +307,8 @@ async function initStandalone() {
 }
 
 // Probe whether we are served by the pipeline server (:5190) or static http.server (:5186)
-const hasApi = await fetch("/api/starters").then(r => r.ok).catch(() => false);
+const forceStandalone = location.port === "5186" || q.get("standalone") === "1";
+const hasApi = forceStandalone ? false : await fetch("/api/starters").then(r => r.ok).catch(() => false);
 if (hasApi) await initViaIframe();
 else await initStandalone();
 

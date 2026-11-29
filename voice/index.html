@@ -118,6 +118,14 @@
   button.mic { background: #3b6978; box-shadow: 0 2px 0 #264854; display: inline-flex; align-items: center; gap: 6px; }
   button.mic.live { background: #c43428; box-shadow: 0 0 0 4px rgba(196,52,40,.25); }
   .status { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); }
+  .live-transcript {
+    font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--ink);
+    background: #fffcf4; border: 1px dashed #cbb489; border-radius: 6px; padding: 7px 11px;
+    min-height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .live-transcript .partial { color: #3b6978; font-style: italic; }
+  .live-transcript .tag { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; padding: 2px 7px; border-radius: 99px; background: #e8d9b8; color: var(--ink); }
+  .live-transcript .tag.rt { background: #3b6978; color: #fffaf0; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 7px; }
   .chip {
@@ -152,17 +160,17 @@
   <section class="right">
     <div>
       <h1>Paper Tales <span>Voice &amp; Narration</span></h1>
-      <p class="sub">Gradium TTS narration, Gradium ASR push-to-talk, and Gemini voice-to-ops validated against real SVG parts.</p>
+      <p class="sub">Gradium Realtime WebSocket TTS (chunked WebAudio) &amp; Realtime ASR (live partial transcripts), with REST fallback and Gemini voice-to-ops.</p>
     </div>
 
     <div class="panel">
       <div class="panel-head">
-        <span class="panel-title">1. Page III Narration (Gradium TTS)</span>
+        <span class="panel-title">1. Page III Narration (Gradium Realtime TTS)</span>
         <span class="status" id="ttsStatus">ready</span>
       </div>
       <p class="quote" id="pageText">But the only way across was the wobbly bridge. It creaked and it swayed, and Pip's little paws froze.</p>
       <div class="controls">
-        <button id="playBtn">Play Narration</button>
+        <button id="playBtn">Play Realtime</button>
         <button id="stopBtn" class="secondary">Stop</button>
         <select id="voiceSel" title="Narrator voice">
           <option value="abigail" selected>Abigail (warm storyteller)</option>
@@ -182,13 +190,18 @@
 
     <div class="panel">
       <div class="panel-head">
-        <span class="panel-title">2. Voice Edit (Gradium ASR &rarr; Gemini Ops)</span>
+        <span class="panel-title">2. Voice Edit (Gradium Realtime ASR &rarr; Gemini Ops)</span>
         <span class="status" id="editStatus">ready</span>
       </div>
       <div class="controls">
         <input id="utterance" type="text" placeholder='Try "make her scarf red" or "give her a crown"' value="make her scarf red and give her a crown">
-        <button id="micBtn" class="mic" title="Click to talk, click again to transcribe">Mic</button>
+        <button id="micBtn" class="mic" title="Click to stream live mic audio, click again to finish">Mic (Live)</button>
+        <button id="simMicBtn" class="secondary" title="Stream a real spoken command through Gradium Realtime ASR">Stream Sample</button>
         <button id="editBtn">Run Edit</button>
+      </div>
+      <div class="live-transcript" id="liveBox">
+        <span id="liveText" class="partial">Live transcript appears word-by-word here as you speak…</span>
+        <span id="liveTag" class="tag">idle</span>
       </div>
       <div class="chips">
         <button class="chip" data-u="make her scarf red">make her scarf red</button>
@@ -213,7 +226,10 @@
 
 <script type="module">
 import { paperize, hexToLab, labToHex, PALETTES } from "../src/paperize.js";
-import { playNarration, stopNarration, startListening, requestVoiceEdit, applyOps } from "./client.js";
+import { playNarration, stopNarration, startListening, streamAudioToASR, requestVoiceEdit, applyOps } from "./client.js";
+
+// Pre-warm server Gradium WebSocket pools on page load
+fetch("/api/voices").catch(() => {});
 
 const $ = id => document.getElementById(id);
 const sameThing = (part, name) => part === name || part.startsWith(name + " ");
@@ -290,15 +306,19 @@ const hooks = {
   },
 };
 
-// Narration controls
+// Narration controls (Realtime streaming WebAudio + cache)
 $("playBtn").onclick = async () => {
   $("playBtn").disabled = true;
   const ctrl = await playNarration($("pageText").textContent, $("moodSel").value, {
     voice: $("voiceSel").value,
     onState: (st, info) => {
-      $("ttsStatus").textContent = st === "playing"
-        ? `playing (${info?.source}${info?.cached ? ", cached" : ""})`
-        : st;
+      if (st === "playing") {
+        const mode = info?.transport || (info?.cached ? "cache" : "realtime");
+        const ttfa = Number.isFinite(info?.ttfaMs) ? `, TTFA ${info.ttfaMs}ms` : "";
+        $("ttsStatus").textContent = `playing (${info?.source}/${mode}${ttfa})`;
+      } else {
+        $("ttsStatus").textContent = st;
+      }
     },
   });
   $("playBtn").disabled = false;
@@ -331,38 +351,87 @@ $("editBtn").onclick = () => runEdit();
 $("utterance").onkeydown = e => e.key === "Enter" && runEdit();
 document.querySelectorAll(".chip").forEach(btn => { btn.onclick = () => runEdit(btn.dataset.u); });
 
-// Push-to-talk mic button (click to start, click again to stop & transcribe)
+const STORY_KEYWORDS = ["Pip", "scarf", "crown", "hat", "flower", "night", "daytime", "bridge", "owl", "mushrooms", "tail", "bag"];
+
+// Live microphone streaming (Gradium Realtime ASR → partial words live → final → Gemini edit)
 let listener = null;
 $("micBtn").onclick = () => {
   if (listener) {
     const l = listener; listener = null;
     $("micBtn").classList.remove("live");
-    $("micBtn").textContent = "Mic";
+    $("micBtn").textContent = "Mic (Live)";
     l.stop();
     return;
   }
+  $("liveText").textContent = "Listening…";
+  $("liveTag").textContent = "realtime";
+  $("liveTag").classList.add("rt");
   listener = startListening(
-    text => { $("utterance").value = text; runEdit(text); },
+    text => {
+      $("liveText").textContent = `“${text}”`;
+      $("liveTag").textContent = "final";
+      $("utterance").value = text;
+      runEdit(text);
+    },
     {
+      keywords: STORY_KEYWORDS,
+      onPartial: partial => {
+        $("liveText").textContent = `“${partial}”…`;
+        $("liveTag").textContent = "partial";
+        $("utterance").value = partial;
+      },
       onState: (st, info) => {
         if (st === "listening") {
           $("micBtn").classList.add("live");
           $("micBtn").textContent = "Stop";
-          $("editStatus").textContent = `listening (${info?.backend})…`;
+          $("editStatus").textContent = `streaming (${info?.backend})…`;
         } else if (st === "transcribing") {
-          $("editStatus").textContent = "transcribing (Gradium ASR)…";
+          $("editStatus").textContent = `finalizing (${info?.backend})…`;
         } else if (st === "error") {
           listener = null;
           $("micBtn").classList.remove("live");
-          $("micBtn").textContent = "Mic";
+          $("micBtn").textContent = "Mic (Live)";
+          $("liveTag").textContent = "error";
+          $("liveTag").classList.remove("rt");
           $("editStatus").textContent = `mic: ${info}`;
         } else if (st === "idle") {
           $("micBtn").classList.remove("live");
-          $("micBtn").textContent = "Mic";
+          $("micBtn").textContent = "Mic (Live)";
         }
       },
     }
   );
+};
+
+// Stream a real spoken sample WAV through /api/asr/stream (demonstrates live partials without a physical mic)
+$("simMicBtn").onclick = async () => {
+  $("simMicBtn").disabled = true;
+  $("liveText").textContent = "Streaming audio to Gradium Realtime ASR…";
+  $("liveTag").textContent = "realtime";
+  $("liveTag").classList.add("rt");
+  try {
+    const res = await fetch("./out/command-scarf.wav");
+    if (!res.ok) throw new Error(`sample WAV HTTP ${res.status}`);
+    const wavBuf = await res.arrayBuffer();
+    const out = await streamAudioToASR(wavBuf, {
+      keywords: STORY_KEYWORDS,
+      onPartial: partial => {
+        $("liveText").textContent = `“${partial}”…`;
+        $("liveTag").textContent = "partial";
+        $("utterance").value = partial;
+      },
+      onState: st => { $("editStatus").textContent = `realtime ASR: ${st}`; },
+    });
+    $("liveText").textContent = `“${out.text}” (${out.partials.length} partial updates, first word ${out.tFirstPartialMs}ms)`;
+    $("liveTag").textContent = "final";
+    if (out.text) await runEdit(out.text);
+  } catch (e) {
+    $("liveText").textContent = `error: ${e.message}`;
+    $("liveTag").textContent = "error";
+    $("liveTag").classList.remove("rt");
+  } finally {
+    $("simMicBtn").disabled = false;
+  }
 };
 
 window.__ready = true;

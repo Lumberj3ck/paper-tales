@@ -185,6 +185,26 @@ async function buildSheets(prefix, only) {
   }
 }
 
+async function previewHashes(specs, outName, port) {
+  const items = specs.map(s => {
+    const [label, isCastStr, prompt] = s;
+    return { label, size: "cand", prompt, hash: hashPrompt(prompt), isCast: isCastStr === "cast" };
+  });
+  const browser = await launch();
+  try {
+    const pg = await browser.newPage();
+    await pg.setViewport({ width: 1680, height: 1000, deviceScaleFactor: 1 });
+    await pg.goto(`http://127.0.0.1:${port}/starters-qa/inspect.html`, { waitUntil: "networkidle0" });
+    await pg.evaluate(list => window.renderAssets(list), items);
+    const outPath = `${OUT}${outName}.png`;
+    await pg.screenshot({ path: outPath, fullPage: true });
+    console.log(`preview ${outPath}`);
+    await pg.close();
+  } finally {
+    await browser.close();
+  }
+}
+
 const opts = parseArgs(process.argv.slice(2));
 const cmd = opts.pos[0];
 if (cmd === "audit") await audit();
@@ -192,4 +212,8 @@ else if (cmd === "shoot") await shoot(opts.pos[1] || "before", opts.port, opts.o
 else if (cmd === "sheets") await buildSheets(opts.pos[1] || "before", opts.only);
 else if (cmd === "assets") await shootAssets(opts.pos[1] || "before", opts.port);
 else if (cmd === "draw") await drawOne(opts.pos[1], opts.pos[2], opts.pos[3] !== "prop", opts.port);
+else if (cmd === "preview") {
+  const specs = JSON.parse(readFileSync(opts.pos[1], "utf8"));
+  await previewHashes(specs, opts.pos[2] || "candidates", opts.port);
+}
 else console.log("Usage: node starters-qa/qa.mjs [audit | shoot before|after | sheets before|after | assets before|after | draw <prompt> <label> [cast|prop]] [--port 5190]");
