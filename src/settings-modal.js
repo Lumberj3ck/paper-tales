@@ -189,24 +189,43 @@ export function mountKeysModal() {
   function applySnapshot(data) {
     if (!data?.providers) return;
     const { f13, gemini, gradium } = data.providers;
+    const isDemo = Boolean(data.readOnlyDemo);
 
-    badges.f13.className = `pt-keys-badge${f13.ready ? " ok" : ""}`;
-    badges.f13.textContent = f13.ready
-      ? `Connected · ${f13.keyHint}`
-      : (f13.keyConfigured ? "Endpoint URL needed" : "Offline cache only");
-    clearBtns.ESPRESSO_API_KEY.hidden = !f13.keyConfigured;
-    clearBtns.ESPRESSO_BASE_URL.hidden = !f13.baseUrl;
-    if (f13.baseUrl && !inputs.ESPRESSO_BASE_URL.value) {
-      inputs.ESPRESSO_BASE_URL.placeholder = f13.baseUrl;
+    if (isDemo) {
+      banner.textContent = "Public Live Preview (0 tokens spent): explore all 12 interactive books, repaint, pose, dress up, hear cached voice & print A4 puppets right here. Clone & run node pipeline/server.mjs locally on 127.0.0.1 to add your own API keys for custom stories.";
+      saveBtn.hidden = true;
+      for (const inp of Object.values(inputs)) {
+        inp.disabled = true;
+        inp.placeholder = "Available when self-hosted on localhost (127.0.0.1)";
+      }
+      for (const clr of Object.values(clearBtns)) clr.hidden = true;
     }
 
-    badges.gemini.className = `pt-keys-badge${gemini.ready ? " ok" : ""}`;
-    badges.gemini.textContent = gemini.ready ? `Connected · ${gemini.keyHint}` : "Not set";
-    clearBtns.GOOGLE_AI_STUDIO.hidden = !gemini.keyConfigured;
+    badges.f13.className = `pt-keys-badge${f13.ready || isDemo ? " ok" : ""}`;
+    badges.f13.textContent = isDemo
+      ? "Cached vectors active"
+      : f13.ready
+        ? `Connected · ${f13.keyHint}`
+        : (f13.keyConfigured ? "Endpoint URL needed" : "Offline cache only");
+    if (!isDemo) {
+      clearBtns.ESPRESSO_API_KEY.hidden = !f13.keyConfigured;
+      clearBtns.ESPRESSO_BASE_URL.hidden = !f13.baseUrl;
+      if (f13.baseUrl && !inputs.ESPRESSO_BASE_URL.value) {
+        inputs.ESPRESSO_BASE_URL.placeholder = f13.baseUrl;
+      }
+    }
 
-    badges.gradium.className = `pt-keys-badge${gradium.ready ? " ok" : ""}`;
-    badges.gradium.textContent = gradium.ready ? `Connected · ${gradium.keyHint}` : "Not set";
-    clearBtns.GRADIUM_API_TOKEN.hidden = !gradium.keyConfigured;
+    badges.gemini.className = `pt-keys-badge${gemini.ready || isDemo ? " ok" : ""}`;
+    badges.gemini.textContent = isDemo
+      ? "12 books pre-built"
+      : (gemini.ready ? `Connected · ${gemini.keyHint}` : "Not set");
+    if (!isDemo) clearBtns.GOOGLE_AI_STUDIO.hidden = !gemini.keyConfigured;
+
+    badges.gradium.className = `pt-keys-badge${gradium.ready || isDemo ? " ok" : ""}`;
+    badges.gradium.textContent = isDemo
+      ? "Cached WAV + Web Speech"
+      : (gradium.ready ? `Connected · ${gradium.keyHint}` : "Not set");
+    if (!isDemo) clearBtns.GRADIUM_API_TOKEN.hidden = !gradium.keyConfigured;
   }
 
   async function savePayload(payload, okText) {

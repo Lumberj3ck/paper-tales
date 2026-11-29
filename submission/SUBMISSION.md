@@ -7,6 +7,9 @@
 ## Title
 Paper Tales
 
+## Live Preview URL
+https://paper-tales.vercel.app *(zero-token public preview with all 12 interactive books, cached vectors & audio, A4 puppet export, and Storybook Insights)*
+
 ## Tagline *(57 / 60 chars)*
 Bedtime stories you repaint, pose, and cut into puppets.
 
