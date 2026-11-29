@@ -288,8 +288,8 @@ const hooks = {
     badge.dataset.accessory = accessory;
     const accMarkup = Object.prototype.hasOwnProperty.call(ACCESSORY_SVG, accessory) ? ACCESSORY_SVG[accessory] : "";
     if (accMarkup) {
-      const parsed = new DOMParser().parseFromString(accMarkup, "image/svg+xml");
-      const svgEl = parsed.querySelector("svg");
+      const parsed = new DOMParser().parseFromString(accMarkup, "text/html");
+      const svgEl = parsed.body?.querySelector("svg");
       if (svgEl) badge.append(document.importNode(svgEl, true));
     }
     if (g) {

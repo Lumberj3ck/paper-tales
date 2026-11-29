@@ -30,8 +30,13 @@ function renderPaperArt(svgText, displaySize = 240, palette = "forest", doc = do
     const card = paperize(svgText, { displaySize, palette: resolvePalette(palette), blend: 0.5, borderPx: 5 });
     return doc !== document ? doc.adoptNode(card.svg) : card.svg;
   } catch {
-    const parsed = new DOMParser().parseFromString(String(svgText || ""), "image/svg+xml");
-    const svg = parsed.querySelector("svg");
+    const raw = String(svgText || "");
+    let parsed = new DOMParser().parseFromString(raw, "image/svg+xml");
+    let svg = parsed.querySelector("parsererror") ? null : parsed.querySelector("svg");
+    if (!svg) {
+      parsed = new DOMParser().parseFromString(raw, "text/html");
+      svg = parsed.body?.querySelector("svg") || null;
+    }
     if (svg) {
       svg.querySelectorAll("script, foreignObject").forEach(n => n.remove());
       return doc.importNode(svg, true);

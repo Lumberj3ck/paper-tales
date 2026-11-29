@@ -932,8 +932,13 @@ export function openTakeHome(state, opts = {}) {
   };
 
   const parseSvgNode = (svgMarkup) => {
-    const parsed = new DOMParser().parseFromString(String(svgMarkup || ""), "image/svg+xml");
-    const svg = parsed.querySelector("svg");
+    const raw = String(svgMarkup || "");
+    let parsed = new DOMParser().parseFromString(raw, "image/svg+xml");
+    let svg = parsed.querySelector("parsererror") ? null : parsed.querySelector("svg");
+    if (!svg) {
+      parsed = new DOMParser().parseFromString(raw, "text/html");
+      svg = parsed.body?.querySelector("svg") || null;
+    }
     if (!svg) return null;
     svg.querySelectorAll("script, foreignObject").forEach(n => n.remove());
     return document.importNode(svg, true);

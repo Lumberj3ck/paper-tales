@@ -870,8 +870,8 @@ function sceneLayer(markup) {
   const el = document.createElement("div");
   el.className = "cover-layer";
   el.setAttribute("aria-hidden", "true");
-  const parsed = new DOMParser().parseFromString(String(markup || ""), "image/svg+xml");
-  const svg = parsed.querySelector("svg");
+  const parsed = new DOMParser().parseFromString(String(markup || ""), "text/html");
+  const svg = parsed.body?.querySelector("svg");
   if (svg) {
     svg.querySelectorAll("script, foreignObject").forEach(n => n.remove());
     el.append(document.importNode(svg, true));
