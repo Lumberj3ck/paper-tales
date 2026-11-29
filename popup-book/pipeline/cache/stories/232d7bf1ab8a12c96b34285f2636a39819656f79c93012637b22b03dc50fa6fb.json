@@ -1,0 +1,282 @@
+{
+  "starter": "",
+  "twist": "an astronaut kitten who lands on a moon made of cheese",
+  "world": "starlight",
+  "source": "gemini",
+  "savedAt": "2026-11-29T09:05:09.310Z",
+  "story": {
+    "title": "Milo and the Moon of Cheese",
+    "palette": "starlight",
+    "category": "custom",
+    "tagline": "A curious kitten rockets into the stars to taste the golden moon",
+    "coverColor": "#2c2448",
+    "cast": [
+      {
+        "id": "milo",
+        "prompt": "a cute fluffy ginger astronaut kitten wearing a round glass helmet and silver-trimmed white spacesuit, full body standing head to toe, smiling face visible, storybook style, side view, isolated object",
+        "size": "small",
+        "pronoun": "he"
+      },
+      {
+        "id": "mouse",
+        "prompt": "a cute tiny brown field mouse wearing a little blue waistcoat, standing, storybook style, side view, isolated object",
+        "size": "tiny",
+        "pronoun": "they"
+      }
+    ],
+    "props": [
+      {
+        "id": "rocket",
+        "prompt": "a retro red and cream storybook space rocket ship with a round porthole window, storybook style, isolated object",
+        "size": "large"
+      },
+      {
+        "id": "saturn-planet",
+        "prompt": "a whimsical pastel golden ringed planet Saturn floating in space, storybook style, isolated object",
+        "size": "medium"
+      },
+      {
+        "id": "star",
+        "prompt": "a little golden star with a sweet smiling face, storybook style, isolated object",
+        "size": "tiny"
+      },
+      {
+        "id": "cheese-crater",
+        "prompt": "a whimsical golden yellow swiss cheese boulder with round crater holes, storybook style, flat vector, isolated object",
+        "size": "medium"
+      },
+      {
+        "id": "telescope",
+        "prompt": "a vintage polished brass stargazing telescope on a wooden tripod, storybook style, side view, isolated object",
+        "size": "medium"
+      },
+      {
+        "id": "shooting-star",
+        "prompt": "a glowing golden shooting star comet with a sparkling curved stardust tail, storybook style, isolated object",
+        "size": "small"
+      },
+      {
+        "id": "starlight-lantern",
+        "prompt": "a whimsical glowing glass star lantern hanging from a delicate silver chain, radiating warm golden light beams, storybook style, isolated object, flat vector",
+        "size": "tiny"
+      }
+    ],
+    "pages": [
+      {
+        "text": "Every evening, Milo polished his brass telescope and peered into the deep purple sky. The faraway moon looked warm, round, and remarkably like a giant wheel of cheddar cheese.",
+        "mood": "calm",
+        "time": "dusk",
+        "cards": [
+          {
+            "asset": "saturn-planet",
+            "x": 0.82,
+            "depth": 0.22,
+            "scale": 0.85
+          },
+          {
+            "asset": "star",
+            "x": 0.24,
+            "depth": 0.26
+          },
+          {
+            "asset": "rocket",
+            "x": 0.74,
+            "depth": 0.52,
+            "scale": 0.95
+          },
+          {
+            "asset": "telescope",
+            "x": 0.52,
+            "depth": 0.65
+          },
+          {
+            "asset": "milo",
+            "x": 0.321,
+            "depth": 0.84
+          },
+          {
+            "asset": "starlight-lantern",
+            "x": 0.156,
+            "depth": 0.88
+          }
+        ]
+      },
+      {
+        "text": "With a cheerful purr and a swoosh of stardust, Milo blasted straight into space! He touched down softly with four padded paws on yellow, cratered crust.",
+        "mood": "happy",
+        "time": "night",
+        "cards": [
+          {
+            "asset": "saturn-planet",
+            "x": 0.18,
+            "depth": 0.2
+          },
+          {
+            "asset": "shooting-star",
+            "x": 0.82,
+            "depth": 0.25
+          },
+          {
+            "asset": "rocket",
+            "x": 0.26,
+            "depth": 0.48
+          },
+          {
+            "asset": "cheese-crater",
+            "x": 0.74,
+            "depth": 0.58
+          },
+          {
+            "asset": "mouse",
+            "x": 0.576,
+            "depth": 0.68,
+            "flip": true
+          },
+          {
+            "asset": "milo",
+            "x": 0.411,
+            "depth": 0.84
+          },
+          {
+            "asset": "star",
+            "x": 0.86,
+            "depth": 0.9
+          }
+        ]
+      },
+      {
+        "text": "Suddenly, Milo's boots slipped along a steep, buttery slope! He slid down into a cavern of velvety shadows, wondering if he would ever find the way back to his ship.",
+        "mood": "scared",
+        "time": "night",
+        "cards": [
+          {
+            "asset": "cheese-crater",
+            "x": 0.22,
+            "depth": 0.28,
+            "scale": 1.2
+          },
+          {
+            "asset": "star",
+            "x": 0.78,
+            "depth": 0.3
+          },
+          {
+            "asset": "rocket",
+            "x": 0.84,
+            "depth": 0.45,
+            "scale": 0.7
+          },
+          {
+            "asset": "cheese-crater",
+            "x": 0.548,
+            "depth": 0.62,
+            "flip": true
+          },
+          {
+            "asset": "mouse",
+            "x": 0.713,
+            "depth": 0.72
+          },
+          {
+            "asset": "milo",
+            "x": 0.36,
+            "depth": 0.86
+          }
+        ]
+      },
+      {
+        "text": "\"Follow the glow!\" squeaked a friendly moon mouse with a glittering star lantern. Milo dusted off his whiskers and leapt from ridge to yellow ridge with quiet kitten courage.",
+        "mood": "brave",
+        "time": "night",
+        "cards": [
+          {
+            "asset": "saturn-planet",
+            "x": 0.84,
+            "depth": 0.2
+          },
+          {
+            "asset": "star",
+            "x": 0.16,
+            "depth": 0.26
+          },
+          {
+            "asset": "rocket",
+            "x": 0.82,
+            "depth": 0.48,
+            "scale": 0.85
+          },
+          {
+            "asset": "cheese-crater",
+            "x": 0.26,
+            "depth": 0.58
+          },
+          {
+            "asset": "mouse",
+            "x": 0.604,
+            "depth": 0.64,
+            "flip": true
+          },
+          {
+            "asset": "starlight-lantern",
+            "x": 0.769,
+            "depth": 0.74
+          },
+          {
+            "asset": "milo",
+            "x": 0.439,
+            "depth": 0.84
+          }
+        ]
+      },
+      {
+        "text": "They shared a tiny bedtime nibble of mellow moon cheese, tasty and sweet. Tucked cozy in his cockpit, Milo drifted to sleep beneath a gentle blanket of twinkling lights.",
+        "mood": "sleepy",
+        "time": "night",
+        "cards": [
+          {
+            "asset": "shooting-star",
+            "x": 0.22,
+            "depth": 0.22
+          },
+          {
+            "asset": "star",
+            "x": 0.76,
+            "depth": 0.24
+          },
+          {
+            "asset": "saturn-planet",
+            "x": 0.5,
+            "depth": 0.28,
+            "scale": 0.75
+          },
+          {
+            "asset": "rocket",
+            "x": 0.72,
+            "depth": 0.46
+          },
+          {
+            "asset": "cheese-crater",
+            "x": 0.2,
+            "depth": 0.62
+          },
+          {
+            "asset": "mouse",
+            "x": 0.58,
+            "depth": 0.7,
+            "flip": true
+          },
+          {
+            "asset": "milo",
+            "x": 0.38,
+            "depth": 0.84
+          },
+          {
+            "asset": "starlight-lantern",
+            "x": 0.84,
+            "depth": 0.88
+          }
+        ]
+      }
+    ]
+  }
+}

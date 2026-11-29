@@ -1,0 +1,130 @@
+{
+  "title": "Mochi and the Midnight Teapot",
+  "category": "original",
+  "tagline": "A curious tabby kitten follows a pocket-watch rabbit to a garden tea party.",
+  "palette": "wonderland",
+  "coverColor": "#5c2751",
+  "cast": [
+    {
+      "id": "kitten",
+      "prompt": "a cute fluffy orange tabby kitten wearing a small blue ribbon collar, side view, isolated object",
+      "size": "small",
+      "pronoun": "she"
+    },
+    {
+      "id": "white-rabbit",
+      "prompt": "a cute white rabbit wearing a red waistcoat holding a golden pocket watch, standing, storybook style, side view, isolated object",
+      "size": "small",
+      "pronoun": "he"
+    },
+    {
+      "id": "cheshire-cat",
+      "prompt": "a whimsical purple and pink striped smiling cat sitting with a curly tail, storybook style, side view, isolated object",
+      "size": "small",
+      "pronoun": "he"
+    },
+    {
+      "id": "butterfly",
+      "prompt": "a delicate golden and blue monarch butterfly with patterned wings, storybook style, isolated object",
+      "size": "tiny",
+      "pronoun": "they"
+    }
+  ],
+  "props": [
+    {
+      "id": "cherry-tree",
+      "prompt": "a blooming pink cherry blossom tree with curved wooden branches and soft petals, storybook style, isolated object",
+      "size": "huge"
+    },
+    {
+      "id": "giant-mushroom",
+      "prompt": "a tall whimsical spotted red and cream giant storybook mushroom, storybook style, isolated object",
+      "size": "large"
+    },
+    {
+      "id": "tiny-door",
+      "prompt": "a charming arched wooden fairy door with a brass keyhole and golden key, storybook style, front view, isolated object",
+      "size": "medium"
+    },
+    {
+      "id": "tea-table",
+      "prompt": "a charming wooden tea table set with a colorful porcelain teapot and stacked teacups, storybook style, side view, isolated object",
+      "size": "large"
+    },
+    {
+      "id": "giant-teacup",
+      "prompt": "a whimsical painted porcelain teacup with golden trim and floral pattern, storybook style, side view, isolated object",
+      "size": "medium"
+    },
+    {
+      "id": "rose-bush",
+      "prompt": "a lush green garden rose bush covered in blooming red and white roses, storybook style, isolated object",
+      "size": "medium"
+    }
+  ],
+  "pages": [
+    {
+      "text": "Beneath a pink cherry blossom tree, little Mochi spotted a tiny brass keyhole gleaming in the garden hedge. A monarch butterfly fluttered right toward the fairy door.",
+      "mood": "calm",
+      "time": "day",
+      "cards": [
+        { "asset": "cherry-tree", "x": 0.18, "depth": 0.18, "scale": 0.94 },
+        { "asset": "rose-bush", "x": 0.84, "depth": 0.44 },
+        { "asset": "tiny-door", "x": 0.72, "depth": 0.62, "scale": 0.9 },
+        { "asset": "butterfly", "x": 0.56, "depth": 0.34 },
+        { "asset": "kitten", "x": 0.38, "depth": 0.84 }
+      ]
+    },
+    {
+      "text": "Out hopped a hurried white rabbit checking his golden watch! \"No time to dawdle, Mochi — the floral teacups are pouring jasmine tea!\" he called.",
+      "mood": "happy",
+      "time": "day",
+      "cards": [
+        { "asset": "giant-mushroom", "x": 0.18, "depth": 0.24, "scale": 0.94 },
+        { "asset": "cherry-tree", "x": 0.82, "depth": 0.20, "flip": true, "scale": 0.92 },
+        { "asset": "giant-teacup", "x": 0.56, "depth": 0.58, "scale": 0.88 },
+        { "asset": "butterfly", "x": 0.44, "depth": 0.28 },
+        { "asset": "white-rabbit", "x": 0.74, "depth": 0.82, "flip": true },
+        { "asset": "kitten", "x": 0.34, "depth": 0.85 }
+      ]
+    },
+    {
+      "text": "Among the tall spotted mushrooms, the path split in three dizzy directions and a purple striped grin appeared from the petals. Mochi's whiskers twitched with surprise!",
+      "mood": "scared",
+      "time": "dusk",
+      "cards": [
+        { "asset": "giant-mushroom", "x": 0.20, "depth": 0.24, "scale": 0.98 },
+        { "asset": "giant-mushroom", "x": 0.82, "depth": 0.26, "flip": true, "scale": 0.88 },
+        { "asset": "rose-bush", "x": 0.16, "depth": 0.60, "scale": 0.88 },
+        { "asset": "cheshire-cat", "x": 0.68, "depth": 0.76, "flip": true },
+        { "asset": "kitten", "x": 0.38, "depth": 0.85 }
+      ]
+    },
+    {
+      "text": "\"Every path leads to tea if you follow your nose,\" purred the striped cat. Mochi trotted boldly into the rose garden, where a splendid tea table waited for them all!",
+      "mood": "brave",
+      "time": "dusk",
+      "cards": [
+        { "asset": "cherry-tree", "x": 0.16, "depth": 0.18, "scale": 0.92 },
+        { "asset": "rose-bush", "x": 0.84, "depth": 0.44 },
+        { "asset": "tea-table", "x": 0.54, "depth": 0.58, "scale": 0.96 },
+        { "asset": "white-rabbit", "x": 0.26, "depth": 0.80 },
+        { "asset": "cheshire-cat", "x": 0.78, "depth": 0.80, "flip": true },
+        { "asset": "kitten", "x": 0.46, "depth": 0.86 }
+      ]
+    },
+    {
+      "text": "After warm chamomile and honey scones, Mochi curled beside a painted teacup beneath the starlit blossoms. Even the striped cat settled down for a gentle purr.",
+      "mood": "sleepy",
+      "time": "night",
+      "cards": [
+        { "asset": "cherry-tree", "x": 0.80, "depth": 0.20, "scale": 0.92 },
+        { "asset": "giant-mushroom", "x": 0.18, "depth": 0.26, "scale": 0.88 },
+        { "asset": "giant-teacup", "x": 0.24, "depth": 0.68, "scale": 0.86 },
+        { "asset": "rose-bush", "x": 0.82, "depth": 0.62, "scale": 0.84 },
+        { "asset": "cheshire-cat", "x": 0.68, "depth": 0.80, "flip": true },
+        { "asset": "kitten", "x": 0.44, "depth": 0.86 }
+      ]
+    }
+  ]
+}

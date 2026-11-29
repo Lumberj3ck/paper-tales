@@ -1,0 +1,803 @@
+/* Paper Tales — Heirloom Cloth Hardcover (3D Spine Swing) & Editorial "The End" Colophon Spread */
+
+.book.pt-has-cover {
+  --pt-cover-cloth: var(--world-cloth, #7b2f2b);
+  --pt-cover-cloth-2: var(--world-cloth-2, #541d1a);
+  --pt-cover-cloth-hi: var(--world-cloth-hi, #9b433b);
+  --pt-cover-foil: var(--world-foil, #ecd08c);
+
+  /* Direct GPU compositor-thread transform transition (zero main-thread @property recalc frames) */
+  transform:
+    scale(var(--fit, 1))
+    translate(0px, 0px)
+    rotateX(var(--rx, 54deg))
+    rotateZ(var(--rz, 0deg));
+  transition: transform 0.72s cubic-bezier(.32, .04, .22, 1);
+}
+
+/* Instant state placement so a closed cover NEVER animates from open -> closed */
+.book.pt-instant,
+.book.pt-instant .pt-front-cover {
+  transition: none !important;
+}
+
+body:has(.book.pt-closed) .nav,
+body:has(.book.pt-closed) .dock-wrap {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.book.pt-has-cover.pt-closed {
+  transform:
+    scale(var(--fit, 1))
+    translate(-310px, -48px)
+    rotateX(calc(var(--rx, 54deg) - 18deg))
+    rotateZ(var(--rz, 0deg));
+}
+
+.book.pt-has-cover.pt-at-end {
+  transform:
+    scale(var(--fit, 1))
+    translate(0px, -24px)
+    rotateX(calc(var(--rx, 54deg) - 14deg))
+    rotateZ(var(--rz, 0deg));
+}
+
+/* Flush closed-cover back board alignment (zero spine-corner seam notch) */
+.book.pt-closed .cover,
+.book.pt-opening:not(.pt-halfway) .cover {
+  left: 50%;
+  border-radius: 5px 11px 11px 5px;
+}
+.book.pt-closed .cover::after,
+.book.pt-opening:not(.pt-halfway) .cover::after {
+  opacity: 0;
+}
+.book.pt-closed .stack,
+.book.pt-opening:not(.pt-halfway) .stack {
+  left: 50%;
+  right: -6px;
+  border-radius: 0 4px 4px 0;
+}
+.book.pt-closed .edge,
+.book.pt-opening:not(.pt-halfway) .edge {
+  left: 50%;
+  right: -6px;
+  bottom: -18px;
+  height: 18px;
+  transform: translateZ(2px) rotateX(-90deg);
+}
+.book.pt-closed .page.left,
+.book.pt-opening:not(.pt-halfway) .page.left {
+  opacity: 0;
+  visibility: hidden;
+}
+.book.pt-closed .page-content,
+.book.pt-opening:not(.pt-halfway) .page-content,
+.book.pt-closed .slot,
+.book.pt-opening:not(.pt-halfway) .slot {
+  opacity: 0;
+  pointer-events: none;
+}
+.book.pt-closed .card,
+.book.pt-opening .card {
+  transform: rotateX(0deg) rotateZ(var(--jit, 0deg));
+}
+.book.pt-closed .shadow,
+.book.pt-opening .shadow,
+.book.pt-closed .contact,
+.book.pt-opening .contact {
+  opacity: 0;
+}
+.book.pt-opening.pt-halfway .page-content,
+.book.pt-opening.pt-halfway .slot {
+  transition: opacity .3s ease;
+}
+
+/* Right-hand page block fore-edge thickness */
+.pt-fore-edge {
+  position: absolute;
+  top: 0;
+  right: -6px;
+  width: 22px;
+  height: 100%;
+  transform-origin: 100% 50%;
+  transform: translateZ(22px) rotateY(-90deg);
+  background: repeating-linear-gradient(to right, #f6edd8 0 1px, #d1bc93 1px 2.4px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.book.pt-closed .pt-fore-edge,
+.book.pt-opening:not(.pt-halfway) .pt-fore-edge {
+  opacity: 1;
+}
+
+/* Flush rounded cloth spine wall aligned cleanly to left: 50% */
+.pt-spine-edge {
+  position: absolute;
+  top: -20px;
+  bottom: -20px;
+  left: 50%;
+  width: 23px;
+  transform-origin: 0% 50%;
+  transform: translateZ(23px) rotateY(90deg);
+  background: linear-gradient(
+    to right,
+    var(--pt-cover-cloth-2) 0%,
+    var(--pt-cover-cloth) 44%,
+    var(--pt-cover-cloth-hi) 76%,
+    var(--pt-cover-cloth-2) 100%
+  );
+  border-radius: 3px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.book.pt-closed .pt-spine-edge,
+.book.pt-opening:not(.pt-halfway) .pt-spine-edge {
+  opacity: 1;
+}
+
+/* Cast shadow while front cover lifts */
+.pt-cover-cast {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform: translateZ(8px);
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(28, 18, 12, .36) 0%, rgba(28, 18, 12, .1) 45%, transparent 85%);
+  opacity: 0;
+  transition: opacity .32s ease;
+}
+.book.pt-opening:not(.pt-halfway) .pt-cover-cast {
+  opacity: 1;
+}
+.book.pt-open .pt-fore-edge,
+.book.pt-open .pt-spine-edge,
+.book.pt-open .pt-cover-cast {
+  visibility: hidden;
+}
+
+/* ---------- Heirloom Front Cover Board ---------- */
+.pt-front-cover {
+  position: absolute;
+  left: 50%;
+  top: -20px;
+  bottom: -20px;
+  width: calc(50% + 26px);
+  transform-origin: 0% 50%;
+  transform-style: preserve-3d;
+  transform: translateZ(23px) rotateY(0deg);
+  cursor: pointer;
+  z-index: 6;
+  transition: transform 0.76s cubic-bezier(.42, .06, .24, 1), opacity .24s ease, visibility 0s linear 0s;
+}
+.book.pt-closed .pt-front-cover,
+.book.pt-opening .pt-front-cover {
+  visibility: visible;
+  will-change: transform;
+}
+.book.pt-opening .pt-front-cover,
+.book.pt-open .pt-front-cover {
+  transform: translateZ(10px) rotateY(-179deg);
+  cursor: default;
+}
+.book.pt-open .pt-front-cover {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: auto;
+  transition: transform 0.76s cubic-bezier(.42, .06, .24, 1), opacity .24s ease, visibility 0s linear .24s;
+}
+.book.pt-closed .pt-front-cover:hover {
+  transform: translateZ(25px) rotateY(-5.5deg);
+}
+
+.pt-cover-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 5px 11px 11px 5px;
+}
+
+.pt-cover-front {
+  transform: translateZ(1.5px);
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .022) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .026) 0 1px, transparent 1px 4px),
+    radial-gradient(85% 65% at 54% 26%, rgba(255, 248, 232, .11), transparent 72%),
+    linear-gradient(156deg, var(--pt-cover-cloth-hi) 0%, var(--pt-cover-cloth) 46%, var(--pt-cover-cloth-2) 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, .22),
+    inset -2px -3px 10px rgba(0, 0, 0, .32),
+    0 28px 62px rgba(20, 14, 10, .32);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 50px 54px 48px 76px;
+  color: var(--pt-cover-foil);
+  user-select: none;
+}
+.book.pt-halfway .pt-cover-front,
+.book.pt-open .pt-cover-front {
+  visibility: hidden;
+}
+
+/* Bookbinder spine hinge groove with raised cloth rib highlight */
+.pt-cover-front::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 34px;
+  border-radius: 5px 0 0 5px;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, .18) 0px,
+    rgba(255, 255, 255, .04) 7px,
+    rgba(0, 0, 0, .3) 20px,
+    rgba(255, 255, 255, .15) 24px,
+    rgba(0, 0, 0, .08) 27px,
+    transparent 34px
+  );
+  pointer-events: none;
+}
+
+/* Heirloom double-rule debossed gilt foil frame */
+.pt-cover-frame {
+  position: absolute;
+  inset: 24px 24px 24px 48px;
+  border: 1px solid rgba(244, 224, 178, .38);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.pt-cover-frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(244, 224, 178, .18);
+  border-radius: 2px;
+}
+
+.pt-cover-imprint {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: rgba(248, 232, 194, .82);
+}
+.pt-cover-imprint::before,
+.pt-cover-imprint::after {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: rgba(244, 224, 178, .38);
+}
+
+/* Recessed archival cotton bookplate with delicate inner mat rule */
+.pt-cover-label {
+  position: relative;
+  z-index: 1;
+  width: 348px;
+  height: 334px;
+  padding: 22px 24px 18px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #fdfaf2 0%, #f8f1e2 100%);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, .32),
+    0 2px 6px rgba(0, 0, 0, .18),
+    inset 0 0 0 1px rgba(28, 25, 23, .08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.pt-cover-label::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(138, 118, 92, .24);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.pt-cover-art {
+  width: 286px;
+  height: 252px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.pt-cover-art svg {
+  max-width: 96%;
+  max-height: 96%;
+  width: auto;
+  height: auto;
+  overflow: visible;
+}
+
+.pt-cover-label-cap {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #7d6d5b;
+}
+.pt-cover-label-cap::before,
+.pt-cover-label-cap::after {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background: rgba(125, 109, 91, .36);
+}
+
+.pt-cover-title-wrap {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 460px;
+}
+.pt-cover-title {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-size: 43px;
+  line-height: 1.07;
+  letter-spacing: -0.02em;
+  color: #fcf5e6;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .24);
+  text-wrap: balance;
+}
+.pt-cover-subtitle {
+  margin: 14px 0 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: rgba(250, 240, 218, .82);
+}
+
+.pt-cover-cta {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 24px;
+  border-radius: 99px;
+  border: 1px solid rgba(244, 224, 178, .48);
+  background: rgba(16, 10, 8, .22);
+  color: #fcf5e6;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: .03em;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.book.pt-closed .pt-front-cover:hover .pt-cover-cta {
+  background: rgba(252, 245, 230, .14);
+  border-color: rgba(252, 245, 230, .75);
+}
+
+/* Inner endpaper face (seen during 3D opening swing) */
+.pt-cover-back {
+  transform: rotateY(180deg) translateZ(1.5px);
+  border-radius: 11px 5px 5px 11px;
+  background: linear-gradient(to left, #d9c8a5 0%, #f5ebd4 14%, #fbf5e8 100%);
+  box-shadow: inset 0 0 0 16px var(--pt-cover-cloth-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pt-exlibris {
+  position: relative;
+  width: 248px;
+  padding: 26px 22px;
+  text-align: center;
+  border: 1px solid rgba(120, 101, 82, .42);
+  border-radius: 4px;
+  background: rgba(255, 252, 245, .82);
+  color: #786552;
+  outline: 1px solid rgba(120, 101, 82, .2);
+  outline-offset: -5px;
+}
+.pt-exlibris small {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+.pt-exlibris strong {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-style: italic;
+  font-size: 23px;
+  color: #29221d;
+}
+
+/* ---------- "The End" Editorial Colophon Spread ---------- */
+.pt-end-spread {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(13px);
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  z-index: 5;
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity .32s ease;
+}
+.pt-end-spread.visible { display: grid; }
+.pt-end-spread.shown { opacity: 1; }
+.book.pt-open:not(.pt-at-end) .pt-end-spread:not(.visible) {
+  visibility: hidden;
+  will-change: auto;
+}
+
+.pt-end-page {
+  position: relative;
+  height: 100%;
+  padding: 58px 62px 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  color: var(--ink);
+  --grain: var(--pt-alpha-grain, none);
+  background-color: var(--paper);
+  background-size: auto, 256px 256px, auto;
+}
+.pt-end-page > * {
+  position: relative;
+  z-index: 2;
+}
+.pt-end-left {
+  border-radius: 3px 0 0 3px;
+  background-image:
+    linear-gradient(var(--paper-veil, rgba(255, 252, 245, .45)), var(--paper-veil, rgba(255, 252, 245, .45))),
+    var(--grain),
+    linear-gradient(to right, var(--paper-edge, #ede2cb) 0%, var(--paper) 8%, var(--paper-2) 82%, var(--gutter) 100%);
+}
+.pt-end-right {
+  border-radius: 0 3px 3px 0;
+  background-image:
+    linear-gradient(var(--paper-veil, rgba(255, 252, 245, .45)), var(--paper-veil, rgba(255, 252, 245, .45))),
+    var(--grain),
+    linear-gradient(to left, var(--paper-edge, #ede2cb) 0%, var(--paper) 8%, var(--paper-2) 82%, var(--gutter) 100%);
+}
+
+/* Matching physical spine gutter shadow & sunlit page curvature across "The End" spread */
+.pt-end-left::before,
+.pt-end-right::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.pt-end-left::before {
+  background: linear-gradient(
+    to left,
+    rgba(38, 22, 12, .32) 0px,
+    rgba(42, 25, 14, .16) 10px,
+    rgba(46, 28, 16, .06) 36px,
+    transparent 74px,
+    rgba(255, 252, 242, .22) 26%,
+    transparent 82%,
+    rgba(48, 34, 20, .06) 100%
+  );
+}
+.pt-end-right::before {
+  background: linear-gradient(
+    to right,
+    rgba(38, 22, 12, .34) 0px,
+    rgba(42, 25, 14, .17) 10px,
+    rgba(46, 28, 16, .065) 36px,
+    transparent 74px,
+    rgba(255, 252, 242, .22) 26%,
+    transparent 82%,
+    rgba(48, 34, 20, .06) 100%
+  );
+}
+.book.night .pt-end-left::before {
+  background: linear-gradient(
+    to left,
+    rgba(6, 10, 22, .58) 0px,
+    rgba(8, 14, 28, .28) 12px,
+    rgba(8, 14, 28, .1) 44px,
+    transparent 82px,
+    rgba(164, 198, 255, .045) 30%,
+    transparent 84%,
+    rgba(4, 8, 18, .18) 100%
+  );
+}
+.book.night .pt-end-right::before {
+  background: linear-gradient(
+    to right,
+    rgba(6, 10, 22, .6) 0px,
+    rgba(8, 14, 28, .3) 12px,
+    rgba(8, 14, 28, .11) 44px,
+    transparent 82px,
+    rgba(164, 198, 255, .045) 30%,
+    transparent 84%,
+    rgba(4, 8, 18, .18) 100%
+  );
+}
+
+/* Matching Folio Society archival margin border on both pages of "The End" */
+.pt-end-left::after,
+.pt-end-right::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  z-index: 1;
+  pointer-events: none;
+  border: 1px solid rgba(136, 110, 78, .22);
+}
+.pt-end-left::after {
+  left: 22px;
+  right: 12px;
+  border-right: none;
+  border-radius: 2px 0 0 2px;
+}
+.pt-end-right::after {
+  right: 22px;
+  left: 12px;
+  border-left: none;
+  border-radius: 0 2px 2px 0;
+}
+.book.night .pt-end-left::after,
+.book.night .pt-end-right::after {
+  border-color: rgba(164, 188, 226, .18);
+}
+
+.book.pt-at-end .page-content,
+.book.pt-at-end .slot {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+}
+
+.pt-end-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--meta-ink-2, #988570);
+}
+.pt-end-kicker::before,
+.pt-end-kicker::after {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+  opacity: .42;
+}
+.pt-end-heading {
+  margin: 10px 0 8px;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 58px;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.pt-end-story-title {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 18px;
+  color: var(--meta-ink, #725f4d);
+}
+
+/* Framed copperplate-style tailpiece vignette holding the hero cast member */
+.pt-end-medallion {
+  position: relative;
+  width: 268px;
+  height: 226px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 252, 245, .68) 0%, rgba(242, 231, 208, .28) 68%, transparent 100%);
+  border: 1px solid rgba(136, 110, 78, .22);
+  box-shadow: inset 0 0 0 5px rgba(255, 252, 245, .28);
+}
+.book.night .pt-end-medallion {
+  background: radial-gradient(ellipse at 50% 50%, rgba(164, 198, 255, .09) 0%, rgba(16, 26, 46, .24) 68%, transparent 100%);
+  border-color: rgba(164, 188, 226, .24);
+  box-shadow: inset 0 0 0 5px rgba(164, 198, 255, .05);
+}
+.pt-end-medallion svg {
+  max-width: 92%;
+  max-height: 92%;
+  width: auto;
+  height: auto;
+  overflow: visible;
+}
+
+.pt-end-note {
+  margin: 0;
+  max-width: 368px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.48;
+  color: var(--ink);
+  opacity: .86;
+}
+
+.pt-end-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
+.pt-end-ghost {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  background: rgba(255, 252, 245, .42);
+  border: 1px solid rgba(120, 101, 82, .38);
+  border-radius: 9px;
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease, transform .14s ease;
+}
+.pt-end-ghost:hover {
+  background: rgba(28, 25, 23, .08);
+  border-color: rgba(28, 25, 23, .55);
+  transform: translateY(-1px);
+}
+.book.night .pt-end-ghost {
+  background: rgba(255, 255, 255, .06);
+  border-color: rgba(210, 224, 245, .28);
+  color: #f4efe3;
+}
+.book.night .pt-end-ghost:hover {
+  background: rgba(255, 255, 255, .14);
+  border-color: rgba(244, 239, 227, .55);
+}
+
+/* Right page: Archival Cut-Out Cast Sheet panel */
+.pt-cut-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1.5px dashed rgba(136, 110, 78, .44);
+  border-radius: 12px;
+  padding: 48px 40px 42px;
+  background: rgba(255, 253, 248, .62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+.book.night .pt-cut-card {
+  background: rgba(18, 29, 50, .54);
+  border-color: rgba(184, 206, 238, .34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+.pt-cut-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--meta-ink-2, #988570);
+}
+.pt-cut-title {
+  margin: 12px 0 12px;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-size: 35px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.pt-cut-desc {
+  margin: 0;
+  max-width: 360px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--ink);
+  opacity: .8;
+}
+
+.pt-cut-steps {
+  display: flex;
+  gap: 10px;
+}
+.pt-cut-step {
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(120, 101, 82, .22);
+  background: rgba(255, 252, 245, .68);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.book.night .pt-cut-step {
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(200, 218, 244, .22);
+  color: #f4efe3;
+}
+
+.pt-take-home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 30px;
+  border-radius: 11px;
+  border: 0;
+  background: #1c1917;
+  color: #faf7f2;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  box-shadow: 0 8px 20px rgba(24, 18, 14, .18);
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease, transform .14s ease, box-shadow .16s ease;
+}
+.pt-take-home-btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.book.night .pt-take-home-btn {
+  background: #f4efe3;
+  color: #141e30;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .34);
+}
+.pt-take-home-btn:hover {
+  background: #b8432e;
+  color: #faf7f2;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(184, 67, 46, .28);
+}
+.pt-take-home-btn:active {
+  transform: scale(.98);
+}
+
+.pt-cut-footnote {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12.5px;
+  color: var(--meta-ink-2, #988570);
+}

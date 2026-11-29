@@ -1,0 +1,144 @@
+{
+  "title": "Willow and the Campfire Song",
+  "category": "original",
+  "tagline": "A spotted little fawn, a woodland badger, and a warm forest campfire.",
+  "palette": "forest",
+  "coverColor": "#2e4c36",
+  "cast": [
+    {
+      "id": "deer-fawn",
+      "prompt": "a gentle spotted brown baby fawn deer standing gracefully, storybook style, side view, isolated object",
+      "size": "small",
+      "pronoun": "she"
+    },
+    {
+      "id": "badger",
+      "prompt": "a friendly woodland badger wearing a warm tweed vest, storybook style, side view, isolated object",
+      "size": "small",
+      "pronoun": "he"
+    },
+    {
+      "id": "otter",
+      "prompt": "a playful brown river otter holding a shiny smooth pebble, storybook style, side view, isolated object",
+      "size": "small",
+      "pronoun": "he"
+    },
+    {
+      "id": "bear-cub",
+      "prompt": "a cute round honey brown bear cub wearing a red scarf, sitting happily, storybook style, side view, isolated object",
+      "size": "small",
+      "pronoun": "he"
+    }
+  ],
+  "props": [
+    {
+      "id": "oak-tree",
+      "prompt": "a grand leafy storybook oak tree with warm brown bark and rounded green canopy, storybook style, isolated object",
+      "size": "huge"
+    },
+    {
+      "id": "fir",
+      "prompt": "a tall fir tree",
+      "size": "huge"
+    },
+    {
+      "id": "campfire",
+      "prompt": "a cozy glowing wooden campfire ringed with smooth stones and warm amber flames, storybook style, isolated object",
+      "size": "small"
+    },
+    {
+      "id": "mushrooms",
+      "prompt": "a group of three small red toadstool mushrooms",
+      "size": "tiny"
+    },
+    {
+      "id": "fern-bush",
+      "prompt": "a lush cluster of woodland green ferns and rounded leafy bushes, storybook style, isolated object",
+      "size": "small"
+    },
+    {
+      "id": "mossy-rocks",
+      "prompt": "a small stack of smooth river stones with soft green moss and tiny sprouts, storybook style, isolated object",
+      "size": "small"
+    },
+    {
+      "id": "woodland-lantern",
+      "prompt": "a cozy brass hand lantern with a warm glowing yellow flame inside, storybook style, isolated object",
+      "size": "tiny"
+    },
+    {
+      "id": "moon",
+      "prompt": "a golden crescent moon with a sweet smiling face, storybook style, isolated object",
+      "size": "small"
+    }
+  ],
+  "pages": [
+    {
+      "text": "In a sunlit mossy glade beneath the grand oak, little Willow the fawn tapped her dainty hooves. Tonight the forest friends were gathering for the autumn campfire song.",
+      "mood": "calm",
+      "time": "day",
+      "cards": [
+        { "asset": "oak-tree", "x": 0.18, "depth": 0.18, "scale": 0.96 },
+        { "asset": "fir", "x": 0.84, "depth": 0.22, "scale": 0.92 },
+        { "asset": "fern-bush", "x": 0.72, "depth": 0.56, "scale": 0.9 },
+        { "asset": "mushrooms", "x": 0.24, "depth": 0.78 },
+        { "asset": "deer-fawn", "x": 0.48, "depth": 0.84 }
+      ]
+    },
+    {
+      "text": "Barnacle the striped badger arrived carrying a brass lantern, while River the otter brought his very finest tapping pebble from the mossy stones.",
+      "mood": "happy",
+      "time": "day",
+      "cards": [
+        { "asset": "oak-tree", "x": 0.82, "depth": 0.20, "flip": true, "scale": 0.94 },
+        { "asset": "fir", "x": 0.16, "depth": 0.22, "scale": 0.9 },
+        { "asset": "mossy-rocks", "x": 0.28, "depth": 0.62 },
+        { "asset": "woodland-lantern", "x": 0.62, "depth": 0.76 },
+        { "asset": "badger", "x": 0.76, "depth": 0.82, "flip": true },
+        { "asset": "otter", "x": 0.22, "depth": 0.84 },
+        { "asset": "deer-fawn", "x": 0.48, "depth": 0.86 }
+      ]
+    },
+    {
+      "text": "As purple dusk settled between the tall firs, the clearing grew shadowy and hushed. Willow's ears drooped — how could they ever sing without a spark to warm the hollow?",
+      "mood": "scared",
+      "time": "dusk",
+      "cards": [
+        { "asset": "fir", "x": 0.14, "depth": 0.18, "scale": 0.96 },
+        { "asset": "fir", "x": 0.86, "depth": 0.20, "flip": true, "scale": 0.94 },
+        { "asset": "fern-bush", "x": 0.22, "depth": 0.54 },
+        { "asset": "mossy-rocks", "x": 0.76, "depth": 0.60 },
+        { "asset": "badger", "x": 0.68, "depth": 0.82, "flip": true },
+        { "asset": "deer-fawn", "x": 0.40, "depth": 0.86 }
+      ]
+    },
+    {
+      "text": "Then honey-brown Bear Cub trotted in with dry pine twigs, and Badger touched his lantern flame to the stone ring! Up crackled a bright amber campfire as Otter tapped the beat!",
+      "mood": "brave",
+      "time": "night",
+      "cards": [
+        { "asset": "moon", "x": 0.58, "depth": 0.14 },
+        { "asset": "oak-tree", "x": 0.16, "depth": 0.20, "scale": 0.94 },
+        { "asset": "fir", "x": 0.86, "depth": 0.22, "scale": 0.88 },
+        { "asset": "otter", "x": 0.62, "depth": 0.58, "flip": true, "scale": 0.88 },
+        { "asset": "campfire", "x": 0.48, "depth": 0.74, "scale": 1.02 },
+        { "asset": "bear-cub", "x": 0.78, "depth": 0.84, "flip": true },
+        { "asset": "deer-fawn", "x": 0.28, "depth": 0.86 }
+      ]
+    },
+    {
+      "text": "Warm embers drifted toward the smiling moon while the woodland friends hummed a soft lullaby. Curled beside the glowing fire, Willow drifted gently off to sleep.",
+      "mood": "sleepy",
+      "time": "night",
+      "cards": [
+        { "asset": "moon", "x": 0.20, "depth": 0.14 },
+        { "asset": "oak-tree", "x": 0.82, "depth": 0.20, "scale": 0.92 },
+        { "asset": "badger", "x": 0.68, "depth": 0.58, "flip": true, "scale": 0.86 },
+        { "asset": "mushrooms", "x": 0.14, "depth": 0.78 },
+        { "asset": "campfire", "x": 0.50, "depth": 0.74, "scale": 1.0 },
+        { "asset": "bear-cub", "x": 0.80, "depth": 0.84, "flip": true },
+        { "asset": "deer-fawn", "x": 0.30, "depth": 0.86 }
+      ]
+    }
+  ]
+}

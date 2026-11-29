@@ -1,0 +1,128 @@
+{
+  "title": "Ollie's Coral Library",
+  "category": "original",
+  "tagline": "A smiling purple octopus, a wise sea turtle, and a sunken golden music box.",
+  "palette": "ocean",
+  "coverColor": "#184e57",
+  "cast": [
+    {
+      "id": "octopus",
+      "prompt": "a cheerful smiling lavender purple storybook octopus with curled tentacles, front view, isolated object",
+      "size": "small",
+      "pronoun": "he"
+    },
+    {
+      "id": "turtle",
+      "prompt": "a friendly wise green sea turtle with a patterned brown shell, storybook style, side view, isolated object",
+      "size": "small",
+      "pronoun": "she"
+    },
+    {
+      "id": "whale",
+      "prompt": "a friendly gentle blue storybook whale spouting a small splash of water, side view, isolated object",
+      "size": "huge",
+      "pronoun": "he"
+    }
+  ],
+  "props": [
+    {
+      "id": "coral-reef",
+      "prompt": "a colorful cluster of pink and orange ocean coral with swaying sea kelp, storybook style, isolated object",
+      "size": "medium"
+    },
+    {
+      "id": "book-stack",
+      "prompt": "a charming stack of three colorful leather-bound vintage storybooks with gold spines, storybook style, isolated object",
+      "size": "small"
+    },
+    {
+      "id": "music-box",
+      "prompt": "an ornate open wooden wind-up music box with golden gears and floating musical notes, storybook style, isolated object",
+      "size": "small"
+    },
+    {
+      "id": "treasure-chest",
+      "prompt": "an open wooden treasure chest sparkling with golden coins and jewels, storybook style, side view, isolated object",
+      "size": "small"
+    },
+    {
+      "id": "lighthouse",
+      "prompt": "a little red and white striped lighthouse, storybook style, isolated object",
+      "size": "huge"
+    },
+    {
+      "id": "rainbow",
+      "prompt": "a pastel arched storybook rainbow resting between two soft fluffy white clouds, storybook style, isolated object",
+      "size": "large"
+    },
+    {
+      "id": "palm-tree",
+      "prompt": "a curved tropical palm tree with lush green fronds and coconuts, storybook style, isolated object",
+      "size": "huge"
+    }
+  ],
+  "pages": [
+    {
+      "text": "In a bright turquoise cove beneath the striped lighthouse, Ollie the octopus stacked water-tight storybooks between blooming pink corals. Every tide brought a new tale!",
+      "mood": "calm",
+      "time": "day",
+      "cards": [
+        { "asset": "lighthouse", "x": 0.80, "depth": 0.18, "scale": 0.92 },
+        { "asset": "palm-tree", "x": 0.16, "depth": 0.20, "scale": 0.92 },
+        { "asset": "coral-reef", "x": 0.22, "depth": 0.56, "scale": 0.92 },
+        { "asset": "book-stack", "x": 0.68, "depth": 0.72, "scale": 0.9 },
+        { "asset": "octopus", "x": 0.44, "depth": 0.84 }
+      ]
+    },
+    {
+      "text": "Wise Tilly the sea turtle paddled past with exciting news: an open treasure chest lay gleaming near the reef, humming with a mysterious golden tune.",
+      "mood": "happy",
+      "time": "day",
+      "cards": [
+        { "asset": "rainbow", "x": 0.50, "depth": 0.14, "scale": 0.94 },
+        { "asset": "coral-reef", "x": 0.18, "depth": 0.52, "scale": 0.92 },
+        { "asset": "treasure-chest", "x": 0.80, "depth": 0.64, "scale": 0.92 },
+        { "asset": "turtle", "x": 0.64, "depth": 0.78, "flip": true },
+        { "asset": "octopus", "x": 0.36, "depth": 0.84 }
+      ]
+    },
+    {
+      "text": "Out of the deep blue swell rose an enormous shadow — bigger than ten coral gardens! Ollie curled all eight lavender arms tight and peeked behind the reef.",
+      "mood": "scared",
+      "time": "dusk",
+      "cards": [
+        { "asset": "lighthouse", "x": 0.16, "depth": 0.18, "scale": 0.88 },
+        { "asset": "whale", "x": 0.64, "depth": 0.36, "flip": true, "scale": 0.86 },
+        { "asset": "coral-reef", "x": 0.22, "depth": 0.58, "scale": 0.94 },
+        { "asset": "coral-reef", "x": 0.82, "depth": 0.60, "flip": true, "scale": 0.86 },
+        { "asset": "octopus", "x": 0.40, "depth": 0.85 }
+      ]
+    },
+    {
+      "text": "The gentle blue whale only wanted to hear a bedtime story! Ollie wound the golden music box with two steady arms while tiny melodies danced across the waves.",
+      "mood": "brave",
+      "time": "dusk",
+      "cards": [
+        { "asset": "whale", "x": 0.72, "depth": 0.34, "flip": true, "scale": 0.84 },
+        { "asset": "coral-reef", "x": 0.16, "depth": 0.54, "scale": 0.9 },
+        { "asset": "music-box", "x": 0.54, "depth": 0.74, "scale": 0.9 },
+        { "asset": "book-stack", "x": 0.24, "depth": 0.76, "scale": 0.86 },
+        { "asset": "turtle", "x": 0.78, "depth": 0.82, "flip": true },
+        { "asset": "octopus", "x": 0.38, "depth": 0.85 }
+      ]
+    },
+    {
+      "text": "As the lighthouse lamp swept gently across the midnight sea, the whale hummed along to the lullaby. Ollie tucked his favorite storybooks in for a peaceful ocean sleep.",
+      "mood": "sleepy",
+      "time": "night",
+      "cards": [
+        { "asset": "lighthouse", "x": 0.82, "depth": 0.18, "scale": 0.92 },
+        { "asset": "coral-reef", "x": 0.18, "depth": 0.54, "scale": 0.9 },
+        { "asset": "music-box", "x": 0.64, "depth": 0.74, "scale": 0.86 },
+        { "asset": "book-stack", "x": 0.28, "depth": 0.78, "scale": 0.84 },
+        { "asset": "turtle", "x": 0.76, "depth": 0.84, "flip": true },
+        { "asset": "octopus", "x": 0.46, "depth": 0.86 }
+      ]
+    }
+  ]
+}

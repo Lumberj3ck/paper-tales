@@ -1,0 +1,91 @@
+{
+  "title": "The Little Prince",
+  "category": "classic",
+  "tagline": "A journey across tiny planets, a rose, and a desert fox",
+  "palette": "desert",
+  "coverColor": "#1d3557",
+  "cast": [
+    { "id": "little-prince", "prompt": "a cute little blond prince boy standing full body from head to boots, wearing a green belted coat, long flowing yellow scarf, dark trousers, and brown leather boots, warm smiling face, storybook illustration, front view, isolated object", "size": "small" },
+    { "id": "desert-fox", "prompt": "a gentle golden desert fennec fox with big ears sitting calmly, storybook style, side view, isolated object", "size": "small" },
+    { "id": "sheep-box", "prompt": "a cute fluffy little white sheep with curly wool, standing, storybook style, side view, isolated object", "size": "tiny" }
+  ],
+  "props": [
+    { "id": "glass-rose", "prompt": "a single red rose inside a clear glass bell dome on a wooden base, storybook style, front view, isolated object", "size": "small" },
+    { "id": "mini-volcano", "prompt": "a tiny whimsical storybook volcano with a gentle puff of white smoke, storybook style, side view, isolated object", "size": "medium" },
+    { "id": "baobab", "prompt": "a wide ancient baobab tree with thick trunk and leafy crown, storybook style, isolated object", "size": "huge" },
+    { "id": "biplane", "prompt": "a small vintage red wooden biplane airplane with propeller, storybook style, side view, isolated object", "size": "large" },
+    { "id": "streetlamp", "prompt": "a vintage iron streetlamp with a glowing warm golden glass lantern top, storybook style, isolated object", "size": "large" },
+    { "id": "star", "prompt": "a little golden star with a sweet smiling face, storybook style, isolated object", "size": "tiny" },
+    { "id": "moon", "prompt": "a golden crescent moon with a sweet smiling face, storybook style, isolated object", "size": "small" }
+  ],
+  "pages": [
+    {
+      "text": "On tiny Asteroid B-612 lived a little prince with a long yellow scarf and a heart full of wonder. Every morning he swept his two little volcanoes and tucked his proud red rose safely beneath her glass dome before the night breeze blew.",
+      "mood": "calm",
+      "time": "night",
+      "cards": [
+        { "asset": "moon", "x": 0.16, "depth": 0.14 },
+        { "asset": "star", "x": 0.44, "depth": 0.16, "scale": 0.85 },
+        { "asset": "star", "x": 0.82, "depth": 0.18, "scale": 1.05 },
+        { "asset": "mini-volcano", "x": 0.22, "depth": 0.44 },
+        { "asset": "mini-volcano", "x": 0.78, "depth": 0.48, "scale": 0.82, "flip": true },
+        { "asset": "glass-rose", "x": 0.62, "depth": 0.78 },
+        { "asset": "little-prince", "x": 0.36, "depth": 0.86 }
+      ]
+    },
+    {
+      "text": "He left his little planet to see the wide universe, watching out for giant baobab roots that could split a small world in two. On a tiny drifting star he met a lonely streetlamp burning faithfully, lighting the dark for no one at all.",
+      "mood": "scared",
+      "time": "dusk",
+      "cards": [
+        { "asset": "baobab", "x": 0.18, "depth": 0.18 },
+        { "asset": "star", "x": 0.5, "depth": 0.15, "scale": 0.9 },
+        { "asset": "baobab", "x": 0.86, "depth": 0.24, "scale": 0.85, "flip": true },
+        { "asset": "streetlamp", "x": 0.64, "depth": 0.52 },
+        { "asset": "mini-volcano", "x": 0.34, "depth": 0.56, "scale": 0.75 },
+        { "asset": "little-prince", "x": 0.44, "depth": 0.84 }
+      ]
+    },
+    {
+      "text": "At sunset, the prince drifted down into a golden desert beside a pilot's broken red biplane. \"Please, draw me a sheep,\" he asked softly, and soon a curly little lamb seemed to wait just for him in the warm amber dusk.",
+      "mood": "brave",
+      "time": "dusk",
+      "cards": [
+        { "asset": "baobab", "x": 0.86, "depth": 0.2, "scale": 0.8 },
+        { "asset": "star", "x": 0.22, "depth": 0.16, "scale": 0.85 },
+        { "asset": "biplane", "x": 0.58, "depth": 0.48 },
+        { "asset": "streetlamp", "x": 0.14, "depth": 0.46, "scale": 0.85 },
+        { "asset": "sheep-box", "x": 0.72, "depth": 0.8 },
+        { "asset": "little-prince", "x": 0.32, "depth": 0.86 }
+      ]
+    },
+    {
+      "text": "Across the warm sand came a gentle golden fox with soft listening ears who taught the prince how to tame a friend. \"It is only with the heart that one can see rightly,\" whispered the fox. \"What is essential is invisible to the eye.\"",
+      "mood": "happy",
+      "time": "day",
+      "cards": [
+        { "asset": "baobab", "x": 0.14, "depth": 0.2, "scale": 0.9 },
+        { "asset": "biplane", "x": 0.82, "depth": 0.26, "scale": 0.78, "flip": true },
+        { "asset": "mini-volcano", "x": 0.5, "depth": 0.42, "scale": 0.72 },
+        { "asset": "glass-rose", "x": 0.18, "depth": 0.62, "scale": 0.85 },
+        { "asset": "desert-fox", "x": 0.64, "depth": 0.82, "flip": true },
+        { "asset": "little-prince", "x": 0.36, "depth": 0.86 }
+      ]
+    },
+    {
+      "text": "When the desert night grew silver and hushed, the little prince remembered his rose among the laughing stars. Whenever you gaze up before sleep, it will feel as though tiny golden bells are smiling back at you.",
+      "mood": "sleepy",
+      "time": "night",
+      "cards": [
+        { "asset": "moon", "x": 0.78, "depth": 0.14 },
+        { "asset": "star", "x": 0.2, "depth": 0.15, "scale": 0.95 },
+        { "asset": "star", "x": 0.46, "depth": 0.18, "scale": 1.1 },
+        { "asset": "star", "x": 0.64, "depth": 0.22, "scale": 0.8 },
+        { "asset": "streetlamp", "x": 0.86, "depth": 0.48, "scale": 0.9 },
+        { "asset": "glass-rose", "x": 0.22, "depth": 0.78 },
+        { "asset": "desert-fox", "x": 0.68, "depth": 0.82, "flip": true },
+        { "asset": "little-prince", "x": 0.44, "depth": 0.88 }
+      ]
+    }
+  ]
+}

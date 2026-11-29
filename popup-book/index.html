@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper Tales — pop-up storybooks you can cut out</title>
+  <meta name="description" content="Type a story idea and get a five-page pop-up book. Repaint any character, then print the cast as paper cut-outs and puppets.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237b2f2b'/%3E%3Cpath d='M13 44V22c5.5-2.6 13-2.6 19 2.2 6-4.8 13.5-4.8 19-2.2v22c-5.5-2.6-13-2.6-19 2.2-6-4.8-13.5-4.8-19-2.2z' fill='%23fbf6ec'/%3E%3Cline x1='32' y1='24.2' x2='32' y2='46.2' stroke='%237b2f2b' stroke-width='2.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./landing/landing.css">
+</head>
+<body>
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Paper Tales home">
+        <svg class="brand-mark" viewBox="0 0 34 26" fill="none" aria-hidden="true">
+          <path d="M3 22V6.5C7 4.4 12.2 4.5 17 8C21.8 4.5 27 4.4 31 6.5V22C27 20 21.8 20.1 17 23.5C12.2 20.1 7 20 3 22Z" fill="#fbf6ec" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M17 8V23.5" stroke="#7b2f2b" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>Paper Tales</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#library">Library</a>
+        <a href="#how">How it works</a>
+        <a class="nav-cta" href="#make">Make a book</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: the real reader, live -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="wrap hero-head">
+        <h1 class="hero-title" id="heroTitle">Bedtime stories<br>you can cut out.</h1>
+        <p class="hero-sub">
+          Type an idea and Paper Tales folds it into a five-page pop-up book. Kids repaint the characters, then print them as paper puppets.
+        </p>
+      </div>
+
+      <div class="stage">
+        <div class="stage-frame" id="stageFrame">
+          <iframe
+            id="liveBook"
+            class="stage-iframe"
+            title="Live pop-up book"
+            src="/book/?starter=pip&amp;ui=0&amp;embed=1"
+            loading="eager"
+          ></iframe>
+        </div>
+
+        <div class="wrap stage-bar">
+          <div class="cast" id="cast" role="tablist" aria-label="Choose a book to preview">
+            <button type="button" class="cast-btn is-active" data-starter="pip" role="tab" aria-selected="true">
+              <span class="cast-face" data-face="pip" aria-hidden="true"></span>Pip the fox
+            </button>
+            <button type="button" class="cast-btn" data-starter="ember" role="tab" aria-selected="false">
+              <span class="cast-face" data-face="ember" aria-hidden="true"></span>Ember the dragon
+            </button>
+            <button type="button" class="cast-btn" data-starter="barnaby-bakery" role="tab" aria-selected="false">
+              <span class="cast-face" data-face="barnaby-bakery" aria-hidden="true"></span>Barnaby the bear
+            </button>
+            <button type="button" class="cast-btn" data-starter="lulu" role="tab" aria-selected="false">
+              <span class="cast-face" data-face="lulu" aria-hidden="true"></span>Lulu the bunny
+            </button>
+          </div>
+
+          <div class="pager">
+            <button type="button" class="pager-btn" id="prevPage" aria-label="Previous page">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="pager-count" id="pageCount" aria-live="polite">Page 1 of 5</span>
+            <button type="button" class="pager-btn" id="nextPage" aria-label="Next page">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <a class="pager-open" id="openBook" href="/book/?starter=pip">Read it full size</a>
+          </div>
+        </div>
+        <p class="wrap stage-hint">This is the real book, running live. Tilt it, turn the pages, tap the characters.</p>
+      </div>
+    </section>
+
+    <!-- Composer -->
+    <section class="make" id="make" aria-labelledby="makeTitle">
+      <div class="wrap make-inner">
+        <h2 class="make-title" id="makeTitle">Now make one about anything.</h2>
+
+        <form class="make-form" id="composerForm" novalidate>
+          <label class="make-lead" for="twist">Once upon a time, there was</label>
+          <div class="make-row" id="inputWrap">
+            <input
+              type="text"
+              id="twist"
+              name="twist"
+              class="make-input"
+              maxlength="220"
+              autocomplete="off"
+              placeholder="a baby dragon who was scared of the dark"
+            >
+            <button type="submit" class="make-btn" id="foldBtn">
+              <span class="btn-primary__label">Fold book</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="make-where">
+          <span class="make-where-label" id="worldGroupLabel">who lived</span>
+          <div class="world-tabs" role="radiogroup" aria-labelledby="worldGroupLabel" id="palette">
+            <button type="button" class="world-tab is-active" data-world="auto" role="radio" aria-checked="true">anywhere</button>
+            <button type="button" class="world-tab" data-world="forest" role="radio" aria-checked="false">in a forest</button>
+            <button type="button" class="world-tab" data-world="meadow" role="radio" aria-checked="false">in a meadow</button>
+            <button type="button" class="world-tab" data-world="desert" role="radio" aria-checked="false">in the desert</button>
+            <button type="button" class="world-tab" data-world="ocean" role="radio" aria-checked="false">by the sea</button>
+            <button type="button" class="world-tab" data-world="winter" role="radio" aria-checked="false">in the snow</button>
+            <button type="button" class="world-tab" data-world="wonderland" role="radio" aria-checked="false">in Wonderland</button>
+            <button type="button" class="world-tab" data-world="starlight" role="radio" aria-checked="false">under the stars</button>
+          </div>
+        </div>
+
+        <p class="make-feedback" id="composerFeedback" role="status" aria-live="polite"></p>
+
+        <div class="make-ideas" id="inspirationChips">
+          <span class="make-ideas-label">Stuck? Try</span>
+          <button type="button" class="prompt-chip" data-twist="an astronaut kitten who lands on a moon made of cheese" data-world="starlight">an astronaut kitten</button>
+          <button type="button" class="prompt-chip" data-twist="a tiny penguin sailing through icy fjords in a teacup" data-world="winter">a penguin in a teacup</button>
+          <button type="button" class="prompt-chip" data-twist="a grumpy badger who opens a pancake café in the woods" data-world="forest">a grumpy badger</button>
+          <button type="button" class="prompt-surprise" id="surpriseBtn">or surprise me</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Library -->
+    <section class="library" id="library" aria-labelledby="libraryTitle">
+      <div class="wrap">
+        <div class="library-head">
+          <div>
+            <h2 class="section-title" id="libraryTitle">The library</h2>
+            <p class="section-sub" id="libraryMeta">Twelve books to start from. Every one can be repainted and printed.</p>
+          </div>
+          <div class="filters" role="tablist" id="worldFilterTabs" aria-label="Filter books by setting">
+            <button type="button" class="filter is-active" data-world="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter" data-world="forest" role="tab" aria-selected="false">Forest</button>
+            <button type="button" class="filter" data-world="meadow" role="tab" aria-selected="false">Meadow</button>
+            <button type="button" class="filter" data-world="ocean" role="tab" aria-selected="false">Sea</button>
+            <button type="button" class="filter" data-world="desert" role="tab" aria-selected="false">Desert</button>
+            <button type="button" class="filter" data-world="winter" role="tab" aria-selected="false">Snow</button>
+            <button type="button" class="filter" data-world="wonderland" role="tab" aria-selected="false">Wonderland</button>
+            <button type="button" class="filter" data-world="starlight" role="tab" aria-selected="false">Night</button>
+          </div>
+        </div>
+
+        <div class="book-grid" id="libraryGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how" id="how" aria-labelledby="howTitle">
+      <div class="wrap">
+        <h2 class="section-title" id="howTitle">Read it. Paint it. Print it.</h2>
+
+        <ol class="steps">
+          <li class="step">
+            <div class="step-art step-art--read" id="artRead" aria-hidden="true"></div>
+            <h3 class="step-title"><span class="step-n">1</span>Read it</h3>
+            <p class="step-text">Five spreads that fold up as you turn the page. Tilt the book, tap a character to make it move, or have the story read aloud.</p>
+          </li>
+          <li class="step">
+            <div class="step-art step-art--paint" id="artPaint">
+              <div class="paint-figure" id="paintFigure" aria-hidden="true"></div>
+              <div class="paint-dots" id="paintDots" role="group" aria-label="Try a scarf colour"></div>
+            </div>
+            <h3 class="step-title"><span class="step-n">2</span>Paint it</h3>
+            <p class="step-text">Every scarf, ear and wing is its own piece. Change a colour once and it changes on every page of the book.</p>
+          </li>
+          <li class="step">
+            <div class="step-art step-art--print" id="artPrint" aria-hidden="true">
+              <div class="sheet">
+                <span class="sheet-crop sheet-crop--tl"></span><span class="sheet-crop sheet-crop--tr"></span>
+                <span class="sheet-crop sheet-crop--bl"></span><span class="sheet-crop sheet-crop--br"></span>
+                <div class="sheet-figure" id="printFigure"></div>
+                <span class="sheet-tab">fold</span>
+              </div>
+            </div>
+            <h3 class="step-title"><span class="step-n">3</span>Print it</h3>
+            <p class="step-text">Print the cast on A4, cut along the line and fold the tab so they stand. Add split pins and the arms and tails move.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand">Paper Tales</span>
+      <span class="footer-note">Pop-up storybooks you can repaint and print.</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#make">Make a book</a>
+        <a href="#library">Library</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="./landing/landing.js"></script>
+</body>
+</html>

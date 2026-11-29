@@ -1,0 +1,92 @@
+name: Aikido Security & Local Hygiene
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local-security-checks:
+    name: Secret Scan, Loopback Guard & Dependency Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan working tree for leaked secrets (Gitleaks)
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/repo" zricethezav/gitleaks:v8.18.4 \
+            detect --source /repo --no-git --no-banner --redact --verbose
+
+      - name: Check JS & Python source for hardcoded secrets, unsafe binds & wildcard CORS
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          root = pathlib.Path(".")
+          secret_re = re.compile(r"(?:f13_sk_[A-Za-z0-9_-]{12,}|f13_esp_[A-Za-z0-9_-]{12,}|gd_[A-Za-z0-9_-]{16,}|sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,})")
+          bind_re = re.compile(r"""(?:listen\([^)]*["']0\.0\.0\.0["']|host\s*=\s*["']0\.0\.0\.0["']|--host\s+0\.0\.0\.0)""")
+          cors_re = re.compile(r"""Access-Control-Allow-Origin["']?\s*:\s*["']\*["']""")
+
+          skip_dirs = {"node_modules", ".venv", ".git", "cache", "data", "out", "shots"}
+          errors = []
+          for p in root.rglob("*"):
+              if not p.is_file():
+                  continue
+              if any(part in skip_dirs for part in p.parts):
+                  continue
+              if p.suffix not in {".js", ".mjs", ".py", ".html", ".css"}:
+                  continue
+              text = p.read_text(encoding="utf-8", errors="ignore")
+              if secret_re.search(text):
+                  errors.append(f"Potential hardcoded API secret in {p}")
+              if bind_re.search(text):
+                  errors.append(f"Unsafe non-loopback 0.0.0.0 bind in {p}")
+              if cors_re.search(text):
+                  errors.append(f"Wildcard Access-Control-Allow-Origin:* in {p}")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("Paper Tales static security hygiene checks passed.")
+          PY
+
+      - name: Audit dev dependencies (npm audit)
+        run: npm audit --audit-level=high || true
+
+  aikido-local-scanner:
+    name: Aikido Local Scanner (runs when AIKIDO_API_KEY secret is set)
+    runs-on: ubuntu-latest
+    env:
+      AIKIDO_API_KEY: ${{ secrets.AIKIDO_API_KEY }}
+    steps:
+      - name: Skip when AIKIDO_API_KEY is not configured
+        if: ${{ env.AIKIDO_API_KEY == '' }}
+        run: echo "AIKIDO_API_KEY secret not set; skipping the Aikido local scanner."
+
+      - name: Checkout repository
+        if: ${{ env.AIKIDO_API_KEY != '' }}
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Aikido Local Scanner
+        if: ${{ env.AIKIDO_API_KEY != '' }}
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/workspace" \
+            -e AIKIDO_API_KEY \
+            aikidosecurity/local-scanner:latest \
+            scan /workspace \
+            --apikey "$AIKIDO_API_KEY" \
+            --repositoryname "${{ github.repository }}" \
+            --branchname "${{ github.ref_name }}" \
+            --basecommitid "${{ github.event.pull_request.base.sha || github.event.before }}" \
+            --headcommitid "${{ github.sha }}"

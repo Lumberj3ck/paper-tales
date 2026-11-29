@@ -1,8 +1,13 @@
 .env
+popup-book/.env
 node_modules/
+# generated scratch outputs (PDFs, audio caches, verification captures)
 **/shots/
 **/out/
-voice/cache/
-events/.venv/
-events/data/
+popup-book/voice/cache/
 *.log
+# third-party API spec PDF (not ours to redistribute)
+docs/f13-espresso-api.pdf
+# local Python virtualenvs and ClickHouse chDB runtime data
+**/.venv/
+popup-book/events/data/

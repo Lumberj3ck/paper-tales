@@ -1,0 +1,873 @@
+/* Paper Tales — Sunlit Archival Reading Desk, 3D Cloth-Bound Pop-Up Theatre & Editorial Controls */
+
+/* Non-inherited desk & lamp tokens so day↔dusk atmosphere shifts NEVER cascade into 10,000+ SVG nodes */
+@property --world-table-1 { syntax: "<color>"; inherits: false; initial-value: #f3ede2; }
+@property --world-table-2 { syntax: "<color>"; inherits: false; initial-value: #e1d7c6; }
+@property --world-lamp-glow { syntax: "<color>"; inherits: false; initial-value: rgba(255, 251, 240, 0.78); }
+
+:root {
+  --ink: #29221d;
+  --paper: #fcf6ea;
+  --paper-2: #f4ead6;
+  --paper-edge: #ece0c7;
+  --paper-veil: rgba(255, 252, 245, 0.46);
+  --gutter: #d6c5a1;
+  --drop-cap: #b8432e;
+  --meta-ink: #725f4d;
+  --meta-ink-2: #988570;
+  --stack-col: #ded0b1;
+
+  --world-cloth: #7b2f2b;
+  --world-cloth-2: #541d1a;
+  --world-cloth-hi: #9b433b;
+  --world-foil: #f5ebd4;
+  --world-accent: #b8432e;
+
+  --table-1: #f3ede2;
+  --table-2: #e1d7c6;
+  --lamp-glow: rgba(255, 251, 240, 0.78);
+  --cloth: var(--world-cloth);
+  --cloth-2: var(--world-cloth-2);
+  --cloth-hi: var(--world-cloth-hi);
+  --foil: var(--world-foil);
+
+  /* Adaptive UI chrome tokens (Sunlit Editorial Paper Atelier in day, Velvet Midnight in night) */
+  --ui-bg: rgba(252, 250, 246, 0.97);
+  --ui-bg-hover: rgba(28, 25, 23, 0.06);
+  --ui-ink: #1c1917;
+  --ui-ink-2: #57534e;
+  --ui-ink-muted: #8a8278;
+  --ui-border: rgba(28, 25, 23, 0.11);
+  --ui-border-strong: rgba(28, 25, 23, 0.2);
+  --ui-shadow: 0 12px 32px rgba(24, 19, 15, 0.11), 0 2px 6px rgba(24, 19, 15, 0.05);
+  --ui-active-bg: #1c1917;
+  --ui-active-ink: #faf7f2;
+
+  --spread-w: 1240px;
+  --spread-h: 820px;
+}
+
+:root.night-theme {
+  --cloth-hi: #3c2d54;
+  --ui-bg: rgba(20, 30, 48, 0.95);
+  --ui-bg-hover: rgba(255, 255, 255, 0.09);
+  --ui-ink: #f4efe3;
+  --ui-ink-2: #b8c4d9;
+  --ui-ink-muted: #7f92b3;
+  --ui-border: rgba(255, 255, 255, 0.13);
+  --ui-border-strong: rgba(255, 255, 255, 0.24);
+  --ui-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.28);
+  --ui-active-bg: #f4efe3;
+  --ui-active-ink: #141e30;
+}
+
+/* Scope dusk paper tokens strictly to page chrome (not :root) so toggling .dusk-theme never cascades into SVG subtrees */
+:root.dusk-theme:not(.night-theme) .page,
+:root.dusk-theme:not(.night-theme) .leaf,
+:root.dusk-theme:not(.night-theme) .stack,
+:root.dusk-theme:not(.night-theme) .page-content,
+:root.dusk-theme:not(.night-theme) .pt-end-spread {
+  --paper: #f9eed9;
+  --paper-2: #eeddc0;
+  --paper-edge: #e6d2ae;
+  --gutter: #cba97c;
+  --drop-cap: #b8432e;
+  --meta-ink: #725846;
+  --meta-ink-2: #997d68;
+  --stack-col: #d8c39d;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+
+/* Sunlit editorial studio desk with warm overhead reading-lamp pool & gentle perimeter vignette */
+body {
+  background-color: var(--world-table-2);
+  background-image:
+    radial-gradient(54% 46% at 50% 24%, var(--world-lamp-glow), transparent 74%),
+    radial-gradient(96% 84% at 50% 54%, transparent 56%, rgba(36, 26, 18, 0.08) 100%),
+    radial-gradient(125% 100% at 50% 45%, var(--world-table-1), var(--world-table-2) 92%);
+  font-family: "Fraunces", Georgia, serif;
+  font-optical-sizing: auto;
+  color: var(--ink);
+  transition: background-color 0.55s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root.night-theme body {
+  background-color: var(--table-2);
+  background-image:
+    radial-gradient(56% 48% at 50% 28%, rgba(92, 128, 198, 0.15), transparent 74%),
+    radial-gradient(125% 100% at 50% 45%, var(--table-1), var(--table-2) 92%);
+}
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  perspective: 2200px;
+  perspective-origin: 50% 10%;
+  transition: opacity 0.24s ease;
+}
+
+body.book-loading .scene {
+  opacity: 0;
+}
+
+.book {
+  position: absolute;
+  left: 50%;
+  top: 54.5%;
+  width: var(--spread-w);
+  height: var(--spread-h);
+  margin-left: calc(var(--spread-w) / -2);
+  margin-top: calc(var(--spread-h) / -2);
+  transform-style: preserve-3d;
+  transform: scale(var(--fit, 1)) rotateX(var(--rx, 54deg)) rotateZ(var(--rz, 0deg));
+}
+
+/* Heirloom matte-linen hardcover bookcloth board */
+.cover {
+  position: absolute;
+  inset: -20px -26px;
+  border-radius: 10px;
+  background-color: var(--cloth);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.022) 0 1px, transparent 1px 4px),
+    linear-gradient(160deg, var(--cloth-hi) 0%, var(--cloth) 46%, var(--cloth-2) 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.14),
+    0 38px 78px rgba(24, 18, 14, 0.3),
+    0 14px 28px rgba(24, 18, 14, 0.18),
+    0 3px 8px rgba(24, 18, 14, 0.15);
+  transition: background-color 0.55s ease, box-shadow 0.55s ease;
+}
+
+/* Subtle gilt-tooled edge trim peeking cleanly along the hardcover perimeter */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(244, 224, 178, 0.15);
+  pointer-events: none;
+}
+
+:root.night-theme .cover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.48),
+    0 42px 88px rgba(0, 0, 0, 0.68),
+    0 15px 30px rgba(0, 0, 0, 0.44);
+}
+
+/* Woven silk bookmark ribbon peeking quietly from top spine */
+.pt-ribbon {
+  position: absolute;
+  left: 50%;
+  top: -31px;
+  width: 21px;
+  height: 48px;
+  margin-left: -10.5px;
+  transform: translateZ(6px) rotateZ(-1.4deg);
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 24%, rgba(0, 0, 0, 0.16) 100%),
+    linear-gradient(180deg, #c24933 0%, #8e2c1c 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  transition: opacity 0.3s ease;
+}
+
+.book.pt-closed .pt-ribbon,
+.book.pt-opening:not(.pt-halfway) .pt-ribbon {
+  opacity: 0;
+}
+
+/* Layered archival page-block stack with realistic multi-leaf striations on BOTH left & right sides */
+.stack {
+  position: absolute;
+  inset: -4px -10px;
+  transform: translateZ(3px);
+  border-radius: 4px;
+  background: var(--stack-col);
+  box-shadow:
+    0 5px 14px rgba(24, 16, 10, 0.24),
+    0 1px 3px rgba(24, 16, 10, 0.18);
+}
+
+.stack::before,
+.stack::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 11px;
+  pointer-events: none;
+  border-radius: 2px;
+  transition: opacity 0.25s ease;
+}
+
+.stack::before {
+  left: 0;
+  background: repeating-linear-gradient(
+    to right,
+    #cbb792 0px,
+    #f6edd8 1.4px,
+    #d6c39e 2.4px,
+    #efe3c8 3.6px
+  );
+  box-shadow: inset -2px 0 3px rgba(42, 28, 16, 0.16);
+}
+
+.stack::after {
+  right: 0;
+  background: repeating-linear-gradient(
+    to left,
+    #cbb792 0px,
+    #f6edd8 1.4px,
+    #d6c39e 2.4px,
+    #efe3c8 3.6px
+  );
+  box-shadow: inset 2px 0 3px rgba(42, 28, 16, 0.16);
+}
+
+/* Direct midnight-toned leaf edges in Night Mode (zero CSS filter passes inside preserve-3d) */
+.book.night .stack::before {
+  background: repeating-linear-gradient(
+    to right,
+    #26334a 0px,
+    #415373 1.4px,
+    #2d3c56 2.4px,
+    #3a4b68 3.6px
+  );
+  box-shadow: inset -2px 0 3px rgba(6, 10, 22, 0.42);
+}
+
+.book.night .stack::after {
+  background: repeating-linear-gradient(
+    to left,
+    #26334a 0px,
+    #415373 1.4px,
+    #2d3c56 2.4px,
+    #3a4b68 3.6px
+  );
+  box-shadow: inset 2px 0 3px rgba(6, 10, 22, 0.42);
+}
+
+.book.night .pt-day-birds,
+.book.night .part[data-part*="bird"] {
+  opacity: 0 !important;
+  transition: opacity 0.4s ease;
+}
+
+.book.pt-closed .stack::before,
+.book.pt-opening:not(.pt-halfway) .stack::before {
+  opacity: 0;
+}
+
+.page {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transform: translateZ(7px);
+  /* Use alpha-transparent rag-paper grain so normal alpha compositing avoids offscreen multiply passes */
+  --grain: var(--pt-alpha-grain, none);
+  background-color: var(--paper);
+  background-size: auto, 256px 256px, auto;
+}
+
+.page.left {
+  left: 0;
+  border-radius: 3px 0 0 3px;
+  background-image:
+    linear-gradient(var(--paper-veil), var(--paper-veil)),
+    var(--grain),
+    linear-gradient(to right, var(--paper-edge) 0%, var(--paper) 7%, var(--paper-2) 84%, var(--gutter) 100%);
+  box-shadow: inset 1px 0 0 rgba(255, 253, 248, 0.65);
+}
+
+.page.right {
+  right: 0;
+  border-radius: 0 3px 3px 0;
+  background-image:
+    linear-gradient(var(--paper-veil), var(--paper-veil)),
+    var(--grain),
+    linear-gradient(to left, var(--paper-edge) 0%, var(--paper) 7%, var(--paper-2) 84%, var(--gutter) 100%);
+  box-shadow: inset -1px 0 0 rgba(255, 253, 248, 0.65);
+}
+
+/* Realistic full-page curvature lighting + velvety central spine gutter crease (immune to night.js overrides!) */
+.page.left::before,
+.page.right::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.page.left::before {
+  background:
+    linear-gradient(
+      to left,
+      rgba(38, 22, 12, 0.32) 0px,
+      rgba(42, 25, 14, 0.16) 10px,
+      rgba(46, 28, 16, 0.065) 34px,
+      rgba(46, 28, 16, 0.015) 68px,
+      rgba(255, 252, 242, 0.24) 24%,
+      rgba(255, 252, 242, 0.09) 56%,
+      transparent 88%,
+      rgba(48, 34, 20, 0.07) 100%
+    );
+}
+
+.page.right::before {
+  background:
+    linear-gradient(
+      to right,
+      rgba(38, 22, 12, 0.34) 0px,
+      rgba(42, 25, 14, 0.17) 10px,
+      rgba(46, 28, 16, 0.07) 34px,
+      rgba(46, 28, 16, 0.015) 68px,
+      rgba(255, 252, 242, 0.24) 24%,
+      rgba(255, 252, 242, 0.09) 56%,
+      transparent 88%,
+      rgba(48, 34, 20, 0.07) 100%
+    );
+}
+
+.book.night .page.left::before {
+  background:
+    linear-gradient(
+      to left,
+      rgba(6, 10, 22, 0.56) 0px,
+      rgba(8, 14, 28, 0.28) 12px,
+      rgba(8, 14, 28, 0.11) 42px,
+      transparent 80px,
+      rgba(164, 198, 255, 0.05) 30%,
+      transparent 82%,
+      rgba(4, 8, 18, 0.18) 100%
+    );
+}
+
+.book.night .page.right::before {
+  background:
+    linear-gradient(
+      to right,
+      rgba(6, 10, 22, 0.58) 0px,
+      rgba(8, 14, 28, 0.3) 12px,
+      rgba(8, 14, 28, 0.12) 42px,
+      transparent 80px,
+      rgba(164, 198, 255, 0.05) 30%,
+      transparent 82%,
+      rgba(4, 8, 18, 0.18) 100%
+    );
+}
+
+/* Folio Society archival double-hairline page margin frame */
+.page.left::after,
+.page.right::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  pointer-events: none;
+  border: 1px solid rgba(136, 110, 78, 0.22);
+  box-shadow: inset 0 0 0 3px transparent;
+}
+
+.page.left::after {
+  left: 22px;
+  right: 12px;
+  border-right: none;
+  border-radius: 2px 0 0 2px;
+  outline: 1px solid rgba(184, 152, 102, 0.11);
+  outline-offset: -4px;
+}
+
+.page.right::after {
+  right: 22px;
+  left: 12px;
+  border-left: none;
+  border-radius: 0 2px 2px 0;
+  outline: 1px solid rgba(184, 152, 102, 0.11);
+  outline-offset: -4px;
+}
+
+.book.night .page.left::after,
+.book.night .page.right::after {
+  border-color: rgba(164, 188, 226, 0.18);
+  outline-color: rgba(242, 190, 99, 0.08);
+}
+
+/* Bottom fore-edge stacked leaf thickness with central spine fold shade */
+.edge {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  bottom: 0;
+  height: 11px;
+  transform-origin: 50% 100%;
+  transform: translateZ(7px) rotateX(-90deg);
+  background:
+    linear-gradient(to right, rgba(46, 30, 16, 0.16) 0%, transparent 4%, transparent 46%, rgba(36, 22, 12, 0.28) 50%, transparent 54%, transparent 96%, rgba(46, 30, 16, 0.16) 100%),
+    repeating-linear-gradient(to bottom, #f6edd8 0 1.2px, #cbb690 1.2px 2.3px);
+}
+
+/* ---------- Heirloom Storybook Typography & Folio Colophon ---------- */
+.title-line {
+  position: absolute;
+  left: 68px;
+  top: 516px;
+  transform: translateZ(8px);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--meta-ink-2);
+}
+
+.title-line:not(:empty)::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 1px;
+  margin-top: 6px;
+  background: currentColor;
+  opacity: 0.34;
+}
+
+.text {
+  position: absolute;
+  left: 68px;
+  top: 548px;
+  width: 504px;
+  margin: 0;
+  transform: translateZ(8px);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 21.5px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0.002em;
+  text-wrap: pretty;
+  color: var(--ink);
+}
+
+.text.long {
+  font-size: 19.5px;
+  line-height: 1.36;
+  top: 544px;
+}
+
+.text.very-long {
+  font-size: 18px;
+  line-height: 1.34;
+  top: 541px;
+}
+
+.text::first-letter {
+  float: left;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 64px;
+  line-height: 0.8;
+  font-weight: 600;
+  color: var(--drop-cap);
+  padding: 5px 10px 0 0;
+  letter-spacing: -0.02em;
+}
+
+.plate {
+  position: absolute;
+  right: 68px;
+  bottom: 54px;
+  transform: translateZ(8px);
+  text-align: right;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--meta-ink);
+}
+
+.plate::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 1px;
+  margin: 0 0 9px auto;
+  background: var(--meta-ink-2);
+  opacity: 0.42;
+}
+
+.plate b {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--meta-ink-2);
+  margin-bottom: 4px;
+}
+
+.folio {
+  position: absolute;
+  bottom: 24px;
+  transform: translateZ(8px);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 13.5px;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: var(--meta-ink-2);
+}
+
+/* ---------- Pop-Up Cards (Thick 250 gsm Archival Cardstock, GPU-Accelerated 60 FPS) ---------- */
+.slot {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(10px);
+}
+
+.slot.flat {
+  transform: translateZ(8px);
+  opacity: 0;
+  transition: opacity 0.24s ease;
+  contain: style;
+}
+
+.up .slot.flat { opacity: 1; }
+.slot.flat svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.card {
+  position: absolute;
+  bottom: 0;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transform: rotateX(0deg) rotateZ(var(--jit, 0deg));
+  transition:
+    transform 0.56s cubic-bezier(0.22, 0.9, 0.3, 1.04) var(--delay, 0s),
+    opacity 0.1s linear var(--delay, 0s);
+  will-change: transform;
+  contain: style;
+}
+
+.up .card {
+  transform: rotateX(-82deg) rotateZ(var(--jit, 0deg));
+  opacity: 1;
+}
+
+.up .pt-spread-layer:not(.is-active) .card,
+.up .slot.pending .card {
+  transform: rotateX(0deg) rotateZ(var(--jit, 0deg));
+  opacity: 0;
+}
+
+.pt-life {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+
+.card svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.art-wrap [data-seam="1"] {
+  stroke: var(--seam-fill);
+  stroke-width: var(--seam-w, 1.2);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  paint-order: stroke;
+}
+
+/* Sculptural two-tier directional studio cast shadow + folded-foot grounding crease (zero SVG filters!) */
+.shadow {
+  position: absolute;
+  bottom: -8px;
+  height: 32px;
+  border-radius: 50%;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 52%,
+    rgba(38, 25, 15, 0.26) 0%,
+    rgba(38, 25, 15, 0.11) 46%,
+    rgba(38, 25, 15, 0.03) 72%,
+    transparent 88%
+  );
+  opacity: 0;
+  transform: skewX(-22deg) scaleX(0.72);
+  transition:
+    transform 0.54s cubic-bezier(0.22, 0.9, 0.3, 1) var(--delay, 0s),
+    opacity 0.45s ease var(--delay, 0s);
+}
+
+.up .shadow {
+  opacity: 1;
+  transform: skewX(-26deg) translate(-14px, -7px) scaleX(1.04);
+}
+
+.contact {
+  position: absolute;
+  height: 11px;
+  bottom: -5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgba(34, 22, 13, 0.38) 0%,
+    rgba(34, 22, 13, 0.16) 58%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.36s ease calc(var(--delay, 0s) + 0.18s);
+}
+
+.up .contact { opacity: 1; }
+
+.part {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  transition: opacity 0.12s ease;
+}
+
+.part:hover {
+  opacity: 0.86;
+}
+
+/* ---------- Swatch Picker: Sunlit Editorial Paper Atelier Popover (Night-Adaptive + Agent 3 Hooks) ---------- */
+.picker {
+  position: fixed;
+  z-index: 16;
+  padding: 14px 15px 15px;
+  border-radius: 14px;
+  display: none;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border-strong);
+  box-shadow: 0 18px 44px rgba(20, 17, 15, 0.18), 0 2px 6px rgba(20, 17, 15, 0.06);
+  width: 244px;
+  color: var(--ui-ink);
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root.night-theme .picker {
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.picker.open {
+  display: block;
+  animation: popIn 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes popIn {
+  from { transform: translateY(5px) scale(0.96); opacity: 0; }
+}
+
+.picker h4 {
+  margin: 0 0 11px;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-size: 15.5px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-transform: capitalize;
+  color: var(--ui-ink);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.picker h4 > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker h4 small {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: var(--ui-ink-muted);
+  flex-shrink: 0;
+}
+
+.picker-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.picker .sw {
+  position: relative;
+  display: block;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid var(--ui-bg);
+  box-shadow:
+    0 0 0 1px var(--ui-border-strong),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28);
+  transition: transform 0.15s cubic-bezier(0.2, 1.1, 0.3, 1), box-shadow 0.15s ease;
+}
+
+.picker .sw:hover {
+  transform: translateY(-1px) scale(1.14);
+  box-shadow:
+    0 0 0 1.5px var(--ui-ink),
+    0 4px 10px rgba(20, 17, 15, 0.18);
+  z-index: 1;
+}
+
+.picker .sw:active {
+  transform: scale(0.96);
+}
+
+.picker .sw.active,
+.picker .sw.on,
+.picker .sw[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--ui-ink),
+    inset 0 1px 2px rgba(255, 255, 255, 0.35);
+}
+
+/* Native editorial footer hooks for live custom color wheel & reset */
+.picker-foot {
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ui-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.picker-custom {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 9px 0 4px;
+  border-radius: 99px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-bg-hover);
+  color: var(--ui-ink-2);
+  font: 500 11.5px/1 "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease, transform 0.14s ease;
+}
+
+.picker-custom::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: conic-gradient(
+    #c8523d,
+    #e5a242,
+    #8eb555,
+    #4c9ca0,
+    #5874b4,
+    #9c6bb0,
+    #d46988,
+    #c8523d
+  );
+  border: 1.5px solid var(--ui-bg);
+  box-shadow: 0 0 0 1px var(--ui-border-strong);
+}
+
+/* Support standalone circular swatch variant when .picker-custom has no text label */
+.picker-custom:empty,
+.picker-custom.sw {
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  justify-content: center;
+  border: 2px solid var(--ui-bg);
+  background: conic-gradient(
+    #c8523d,
+    #e5a242,
+    #8eb555,
+    #4c9ca0,
+    #5874b4,
+    #9c6bb0,
+    #d46988,
+    #c8523d
+  );
+  box-shadow: 0 0 0 1px var(--ui-border-strong);
+}
+
+.picker-custom:empty::before,
+.picker-custom.sw::before {
+  display: none;
+}
+
+.picker-custom input[type="color"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.picker-custom:hover {
+  border-color: var(--ui-border-strong);
+  color: var(--ui-ink);
+  transform: translateY(-0.5px);
+}
+
+.picker-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid var(--ui-border);
+  background: transparent;
+  color: var(--ui-ink-2);
+  font: 500 11.5px/1 "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.picker-reset:hover {
+  background: var(--ui-bg-hover);
+  color: #b8432e;
+  border-color: rgba(184, 67, 46, 0.35);
+}
+
+:root.night-theme .picker-reset:hover {
+  color: #f5b99d;
+  border-color: rgba(245, 185, 157, 0.35);
+}
+
+.picker-reset[hidden],
+.picker-reset:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}

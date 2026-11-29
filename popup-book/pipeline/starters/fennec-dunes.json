@@ -1,0 +1,134 @@
+{
+  "title": "Fennec and the Singing Dunes",
+  "category": "original",
+  "tagline": "A big-eared desert fox, a brave lion cub, and a balloon ride to the stars.",
+  "palette": "desert",
+  "coverColor": "#8b4c2f",
+  "cast": [
+    {
+      "id": "desert-fox",
+      "prompt": "a gentle golden desert fennec fox with big ears sitting calmly, storybook style, side view, isolated object",
+      "size": "small",
+      "pronoun": "she"
+    },
+    {
+      "id": "lion",
+      "prompt": "a friendly golden storybook lion cub with a fluffy warm orange mane, sitting, side view, isolated object",
+      "size": "small",
+      "pronoun": "he"
+    },
+    {
+      "id": "sheep-box",
+      "prompt": "a cute fluffy little white sheep with curly wool, standing, storybook style, side view, isolated object",
+      "size": "tiny",
+      "pronoun": "they"
+    }
+  ],
+  "props": [
+    {
+      "id": "baobab",
+      "prompt": "a wide ancient baobab tree with thick trunk and leafy crown, storybook style, isolated object",
+      "size": "huge"
+    },
+    {
+      "id": "cactus",
+      "prompt": "a friendly green saguaro desert cactus with a tiny pink blossom on top, storybook style, isolated object",
+      "size": "medium"
+    },
+    {
+      "id": "pyramid",
+      "prompt": "a warm golden sandstone desert pyramid with carved stone blocks, storybook style, front view, isolated object",
+      "size": "huge"
+    },
+    {
+      "id": "telescope",
+      "prompt": "a vintage polished brass stargazing telescope on a wooden tripod, storybook style, side view, isolated object",
+      "size": "medium"
+    },
+    {
+      "id": "hot-air-balloon",
+      "prompt": "a colorful striped storybook hot air balloon with a woven wicker basket, storybook style, isolated object",
+      "size": "large"
+    },
+    {
+      "id": "glass-rose",
+      "prompt": "a single red rose inside a clear glass bell dome on a wooden base, storybook style, front view, isolated object",
+      "size": "small"
+    },
+    {
+      "id": "shooting-star",
+      "prompt": "a glowing golden shooting star comet with a sparkling curved stardust tail, storybook style, isolated object",
+      "size": "small"
+    },
+    {
+      "id": "moon",
+      "prompt": "a golden crescent moon with a sweet smiling face, storybook style, isolated object",
+      "size": "small"
+    }
+  ],
+  "pages": [
+    {
+      "text": "In the warm shade of an ancient baobab tree, little Saffron the fennec fox perked her tall ears. Far across the apricot sands, the dunes began to hum a gentle song.",
+      "mood": "calm",
+      "time": "day",
+      "cards": [
+        { "asset": "baobab", "x": 0.18, "depth": 0.18, "scale": 0.92 },
+        { "asset": "pyramid", "x": 0.80, "depth": 0.22, "scale": 0.86 },
+        { "asset": "cactus", "x": 0.72, "depth": 0.56, "scale": 0.9 },
+        { "asset": "glass-rose", "x": 0.26, "depth": 0.72, "scale": 0.86 },
+        { "asset": "desert-fox", "x": 0.48, "depth": 0.84 }
+      ]
+    },
+    {
+      "text": "Leo the lion cub and a woolly little sheep bounded over the ridge, pointing up at a striped hot-air balloon drifting lazily over the golden pyramids.",
+      "mood": "happy",
+      "time": "day",
+      "cards": [
+        { "asset": "pyramid", "x": 0.20, "depth": 0.20, "scale": 0.88 },
+        { "asset": "hot-air-balloon", "x": 0.68, "depth": 0.24, "scale": 0.86 },
+        { "asset": "cactus", "x": 0.84, "depth": 0.52, "scale": 0.88 },
+        { "asset": "sheep-box", "x": 0.24, "depth": 0.80 },
+        { "asset": "lion", "x": 0.72, "depth": 0.82, "flip": true },
+        { "asset": "desert-fox", "x": 0.44, "depth": 0.85 }
+      ]
+    },
+    {
+      "text": "When sunset painted the canyon violet, a swirling breeze echoed through the sandstone hills. Saffron tucked her bushy tail close, unsure where the singing sound came from.",
+      "mood": "scared",
+      "time": "dusk",
+      "cards": [
+        { "asset": "baobab", "x": 0.82, "depth": 0.20, "scale": 0.9 },
+        { "asset": "cactus", "x": 0.16, "depth": 0.48, "scale": 0.92 },
+        { "asset": "cactus", "x": 0.76, "depth": 0.56, "flip": true, "scale": 0.82 },
+        { "asset": "lion", "x": 0.66, "depth": 0.82, "flip": true },
+        { "asset": "desert-fox", "x": 0.38, "depth": 0.85 }
+      ]
+    },
+    {
+      "text": "Through a gleaming brass telescope, Saffron spotted a golden shooting star chiming across the velvet sky! The singing dunes were answering the stars in harmony.",
+      "mood": "brave",
+      "time": "night",
+      "cards": [
+        { "asset": "moon", "x": 0.20, "depth": 0.14 },
+        { "asset": "shooting-star", "x": 0.74, "depth": 0.18 },
+        { "asset": "pyramid", "x": 0.82, "depth": 0.24, "scale": 0.84 },
+        { "asset": "telescope", "x": 0.58, "depth": 0.70, "scale": 0.9 },
+        { "asset": "sheep-box", "x": 0.78, "depth": 0.82, "flip": true },
+        { "asset": "desert-fox", "x": 0.38, "depth": 0.85 }
+      ]
+    },
+    {
+      "text": "Beneath the smiling crescent moon, Saffron, Leo, and little Sheep curled together in the soft warm sand. The desert hummed one last golden note for bedtime.",
+      "mood": "sleepy",
+      "time": "night",
+      "cards": [
+        { "asset": "moon", "x": 0.80, "depth": 0.14 },
+        { "asset": "baobab", "x": 0.18, "depth": 0.20, "scale": 0.9 },
+        { "asset": "glass-rose", "x": 0.84, "depth": 0.68, "scale": 0.84 },
+        { "asset": "sheep-box", "x": 0.17, "depth": 0.82 },
+        { "asset": "lion", "x": 0.69, "depth": 0.82, "flip": true },
+        { "asset": "desert-fox", "x": 0.37, "depth": 0.86 }
+      ]
+    }
+  ]
+}

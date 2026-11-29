@@ -1,0 +1,120 @@
+{
+  "title": "Ember and the Night Lanterns",
+  "category": "original",
+  "tagline": "A shy violet baby dragon discovers glowing starlight lanterns in the dark.",
+  "palette": "starlight",
+  "coverColor": "#2c2448",
+  "cast": [
+    {
+      "id": "ember",
+      "prompt": "a tiny shy violet baby dragon with soft lavender scales, tucked golden wings, and warm pink belly, full body standing head to toe, smiling face visible, storybook style, side view, isolated object",
+      "size": "small",
+      "pronoun": "he"
+    },
+    {
+      "id": "firefly",
+      "prompt": "a tiny smiling golden firefly fairy-sprite with a cute round yellow face, big happy eyes, little antennae, two delicate translucent butterfly wings, and a glowing warm amber lantern tail, storybook illustration, isolated object",
+      "size": "tiny",
+      "pronoun": "they"
+    }
+  ],
+  "props": [
+    {
+      "id": "starlight-lantern",
+      "prompt": "a whimsical glowing glass star lantern hanging from a delicate silver chain, radiating warm golden light beams, storybook style, isolated object, flat vector",
+      "size": "tiny"
+    },
+    {
+      "id": "cloud",
+      "prompt": "a cute puffy white storybook cloud with a sweet pale blue shadow underneath its rounded billows, simple storybook style, isolated object",
+      "size": "small"
+    },
+    {
+      "id": "moon",
+      "prompt": "a golden crescent moon with a sweet smiling face, storybook style, isolated object",
+      "size": "small"
+    },
+    {
+      "id": "star",
+      "prompt": "a little golden star with a sweet smiling face, storybook style, isolated object",
+      "size": "tiny"
+    },
+    {
+      "id": "mossy-rocks",
+      "prompt": "a small stack of smooth river stones with soft green moss and tiny sprouts, storybook style, isolated object",
+      "size": "small"
+    },
+    {
+      "id": "fern-bush",
+      "prompt": "a lush cluster of woodland green ferns and rounded leafy bushes, storybook style, isolated object",
+      "size": "small"
+    }
+  ],
+  "pages": [
+    {
+      "text": "High atop the velvet hills, little Ember watched the sun tuck itself behind purple clouds. He curled his tiny golden wings tight, feeling very small as shadows grew long.",
+      "mood": "calm",
+      "time": "dusk",
+      "cards": [
+        { "asset": "cloud", "x": 0.2, "depth": 0.18, "scale": 1.1 },
+        { "asset": "cloud", "x": 0.78, "depth": 0.22, "scale": 0.95, "flip": true },
+        { "asset": "fern-bush", "x": 0.16, "depth": 0.52 },
+        { "asset": "mossy-rocks", "x": 0.84, "depth": 0.56 },
+        { "asset": "ember", "x": 0.45, "depth": 0.84 }
+      ]
+    },
+    {
+      "text": "A friendly firefly drifted past with a cheerful wink of light. \"Come look, Ember!\" they chimed, pointing toward the ridge where magical star lanterns began to glow.",
+      "mood": "happy",
+      "time": "dusk",
+      "cards": [
+        { "asset": "star", "x": 0.22, "depth": 0.15, "scale": 0.9 },
+        { "asset": "cloud", "x": 0.72, "depth": 0.2 },
+        { "asset": "mossy-rocks", "x": 0.25, "depth": 0.48 },
+        { "asset": "starlight-lantern", "x": 0.82, "depth": 0.55 },
+        { "asset": "firefly", "x": 0.65, "depth": 0.75, "flip": true },
+        { "asset": "ember", "x": 0.38, "depth": 0.84 }
+      ]
+    },
+    {
+      "text": "Suddenly, a gust of cool wind whistled through the tall ferns, and deep blue darkness swept all around. Ember trembled softly, tucking his chin close to his paws.",
+      "mood": "scared",
+      "time": "night",
+      "cards": [
+        { "asset": "moon", "x": 0.8, "depth": 0.14 },
+        { "asset": "cloud", "x": 0.35, "depth": 0.2 },
+        { "asset": "fern-bush", "x": 0.18, "depth": 0.5 },
+        { "asset": "fern-bush", "x": 0.76, "depth": 0.52, "flip": true },
+        { "asset": "firefly", "x": 0.68, "depth": 0.72, "flip": true },
+        { "asset": "ember", "x": 0.42, "depth": 0.86 }
+      ]
+    },
+    {
+      "text": "\"Take this lantern,\" whispered the firefly, placing a honey-gold light beside his paws. Ember took a steady breath, discovering that warmth lived right beside him.",
+      "mood": "brave",
+      "time": "night",
+      "cards": [
+        { "asset": "moon", "x": 0.22, "depth": 0.14 },
+        { "asset": "star", "x": 0.78, "depth": 0.18, "scale": 1.05 },
+        { "asset": "mossy-rocks", "x": 0.16, "depth": 0.46 },
+        { "asset": "starlight-lantern", "x": 0.6, "depth": 0.68 },
+        { "asset": "firefly", "x": 0.74, "depth": 0.74, "flip": true },
+        { "asset": "ember", "x": 0.38, "depth": 0.85 }
+      ]
+    },
+    {
+      "text": "Nestled in his starry den, Ember set the starlight lantern gently nearby. He closed his sleepy eyes with a contented sigh, safe and warm beneath the midnight glow.",
+      "mood": "sleepy",
+      "time": "night",
+      "cards": [
+        { "asset": "moon", "x": 0.82, "depth": 0.14 },
+        { "asset": "star", "x": 0.18, "depth": 0.16, "scale": 0.95 },
+        { "asset": "star", "x": 0.46, "depth": 0.2, "scale": 0.85 },
+        { "asset": "fern-bush", "x": 0.15, "depth": 0.48 },
+        { "asset": "starlight-lantern", "x": 0.66, "depth": 0.62 },
+        { "asset": "mossy-rocks", "x": 0.85, "depth": 0.52 },
+        { "asset": "ember", "x": 0.42, "depth": 0.88 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+.env
+node_modules/
+**/shots/
+**/out/
+voice/cache/
+events/.venv/
+events/data/
+*.log

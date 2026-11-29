@@ -1,0 +1,139 @@
+{
+  "title": "Barnaby's Honey-Cake Bakery",
+  "category": "original",
+  "tagline": "A bear baker, a tiny mouse, and a meadow picnic full of warm berry cake.",
+  "palette": "meadow",
+  "coverColor": "#6d3d28",
+  "cast": [
+    {
+      "id": "chef-bear",
+      "prompt": "a cheerful brown bear wearing a white puffy chef hat and apron holding a wooden spoon, front view, isolated object",
+      "size": "small",
+      "pronoun": "he"
+    },
+    {
+      "id": "mouse",
+      "prompt": "a cute tiny brown field mouse wearing a little blue waistcoat, standing, storybook style, side view, isolated object",
+      "size": "tiny",
+      "pronoun": "he"
+    },
+    {
+      "id": "bee",
+      "prompt": "a chubby smiling yellow and black striped bumblebee with translucent wings, storybook style, side view, isolated object",
+      "size": "tiny",
+      "pronoun": "she"
+    }
+  ],
+  "props": [
+    {
+      "id": "windmill",
+      "prompt": "a charming rustic countryside wooden windmill with cream canvas sails, storybook style, front view, isolated object",
+      "size": "huge"
+    },
+    {
+      "id": "cottage",
+      "prompt": "a cozy fairytale thatched roof wooden cottage with a glowing warm window and stone chimney, storybook style, front view, isolated object",
+      "size": "huge"
+    },
+    {
+      "id": "sunflower",
+      "prompt": "a tall cheerful golden yellow sunflower with broad green leaves, storybook style, isolated object",
+      "size": "small"
+    },
+    {
+      "id": "cookie-jar",
+      "prompt": "a charming glass cookie jar filled with golden chocolate chip cookies and a red ribbon, storybook style, isolated object",
+      "size": "small"
+    },
+    {
+      "id": "birthday-cake",
+      "prompt": "a festive two-tier cream and berry storybook birthday cake with glowing candles, front view, isolated object",
+      "size": "small"
+    },
+    {
+      "id": "picnic-basket",
+      "prompt": "a cozy woven wicker picnic basket with a red gingham cloth peeking out, storybook style, side view, isolated object",
+      "size": "small"
+    },
+    {
+      "id": "wildflowers",
+      "prompt": "a charming cluster of colorful meadow wildflowers with buttercups and bluebells, storybook style, isolated object",
+      "size": "tiny"
+    },
+    {
+      "id": "woodland-lantern",
+      "prompt": "a cozy brass hand lantern with a warm glowing yellow flame inside, storybook style, isolated object",
+      "size": "tiny"
+    }
+  ],
+  "pages": [
+    {
+      "text": "Every morning beside the turning windmill, Barnaby the bear tied on his crisp white apron and tapped his wooden spoon. Today was the great meadow berry-cake picnic!",
+      "mood": "calm",
+      "time": "day",
+      "cards": [
+        { "asset": "windmill", "x": 0.18, "depth": 0.16, "scale": 0.92 },
+        { "asset": "cottage", "x": 0.80, "depth": 0.22, "scale": 0.85 },
+        { "asset": "sunflower", "x": 0.34, "depth": 0.44 },
+        { "asset": "cookie-jar", "x": 0.68, "depth": 0.62, "scale": 0.82 },
+        { "asset": "wildflowers", "x": 0.16, "depth": 0.82 },
+        { "asset": "chef-bear", "x": 0.46, "depth": 0.84 }
+      ]
+    },
+    {
+      "text": "Pip-squeak the field mouse hurried up in his Sunday waistcoat while a golden bumblebee zoomed overhead. \"We brought fresh clover honey!\" they buzzed and squeaked.",
+      "mood": "happy",
+      "time": "day",
+      "cards": [
+        { "asset": "cottage", "x": 0.20, "depth": 0.18, "scale": 0.88 },
+        { "asset": "sunflower", "x": 0.84, "depth": 0.36 },
+        { "asset": "sunflower", "x": 0.72, "depth": 0.46, "flip": true, "scale": 0.86 },
+        { "asset": "bee", "x": 0.62, "depth": 0.32, "flip": true },
+        { "asset": "picnic-basket", "x": 0.24, "depth": 0.70, "scale": 0.9 },
+        { "asset": "mouse", "x": 0.64, "depth": 0.84, "flip": true },
+        { "asset": "chef-bear", "x": 0.40, "depth": 0.84 }
+      ]
+    },
+    {
+      "text": "Oh no! A breezy gust rattled the shutters and knocked the cookie jar sideways right as the cake began to wobble. Barnaby gasped, holding his puffy chef hat tight.",
+      "mood": "scared",
+      "time": "day",
+      "cards": [
+        { "asset": "windmill", "x": 0.78, "depth": 0.18, "scale": 0.92 },
+        { "asset": "sunflower", "x": 0.16, "depth": 0.42 },
+        { "asset": "cookie-jar", "x": 0.30, "depth": 0.64, "scale": 0.86 },
+        { "asset": "bee", "x": 0.57, "depth": 0.34, "flip": true },
+        { "asset": "mouse", "x": 0.70, "depth": 0.82, "flip": true },
+        { "asset": "chef-bear", "x": 0.48, "depth": 0.85 }
+      ]
+    },
+    {
+      "text": "With one steady whisk and a quick catch from Mouse, Barnaby stacked the berries high and lit three tiny candles. The finest honey-cake in the valley stood tall!",
+      "mood": "brave",
+      "time": "dusk",
+      "cards": [
+        { "asset": "cottage", "x": 0.18, "depth": 0.18, "scale": 0.86 },
+        { "asset": "sunflower", "x": 0.84, "depth": 0.38 },
+        { "asset": "picnic-basket", "x": 0.22, "depth": 0.66, "scale": 0.88 },
+        { "asset": "birthday-cake", "x": 0.58, "depth": 0.74, "scale": 0.92 },
+        { "asset": "bee", "x": 0.74, "depth": 0.34, "flip": true },
+        { "asset": "mouse", "x": 0.78, "depth": 0.84, "flip": true },
+        { "asset": "chef-bear", "x": 0.36, "depth": 0.85 }
+      ]
+    },
+    {
+      "text": "Under a quiet twilight lantern, the three friends shared the very last sweet crumbs. Barnaby yawned happily, already dreaming of tomorrow's warm muffins.",
+      "mood": "sleepy",
+      "time": "night",
+      "cards": [
+        { "asset": "cottage", "x": 0.78, "depth": 0.20, "scale": 0.86 },
+        { "asset": "windmill", "x": 0.18, "depth": 0.16, "scale": 0.88 },
+        { "asset": "wildflowers", "x": 0.16, "depth": 0.74 },
+        { "asset": "woodland-lantern", "x": 0.56, "depth": 0.76 },
+        { "asset": "birthday-cake", "x": 0.74, "depth": 0.72, "scale": 0.86 },
+        { "asset": "mouse", "x": 0.28, "depth": 0.84 },
+        { "asset": "chef-bear", "x": 0.44, "depth": 0.86 }
+      ]
+    }
+  ]
+}
