@@ -91,7 +91,9 @@ function build(item, i) {
     return { ...item, card, slot };
   }
   slot.style.left = item.x + "px"; slot.style.top = item.y + "px";
-  slot.style.setProperty("--delay", `${0.07 * i}s`);
+  const isCast = story?.cast.some(a => a.id === item.asset);
+  slot.style.setProperty("--delay", `${(0.06 + (item.y / 820) * 0.45 + (isCast ? 0.12 : 0)).toFixed(3)}s`); // back rises first, the hero last
+  slot.style.transform = `translateZ(${(10 + item.y * 0.004).toFixed(3)}px)`; // flat cards at distinct depths: no flicker
   const w = card.width, h = card.height;
   slot.innerHTML = `<img class="shadow" src="${card.silhouetteURL}" style="width:${w}px;height:${h}px;left:${-w / 2}px">
     <div class="contact" style="width:${w * 0.7}px;left:${-w * 0.35}px"></div>
@@ -113,14 +115,23 @@ function addCards(items, rise) {
     if (rise) requestAnimationFrame(() => requestAnimationFrame(() => c.slot.classList.remove("pending")));
   });
 }
-async function renderPage(p) {
+// what is printed on each half of a spread (the leaf carries copies of these while it turns)
+function setSide(side, p) {
+  if (side === "left") {
+    $("text").textContent = textOverride[p] || story.pages[p].text;
+    $("bookTitle").textContent = p === 0 ? story.title : "";
+    $("folioL").textContent = 2 * p + 2;
+  } else {
+    $("plate").innerHTML = `<b>Plate ${roman(p + 1)}</b>${story.title}`;
+    $("folioR").textContent = 2 * p + 3;
+  }
+}
+const sideHTML = side => (side === "left" ? ["bookTitle", "text", "folioL"] : ["plate", "folioR"]).map(id => $(id).outerHTML.replace(/ id="[^"]*"/, "")).join("");
+async function renderPage(p, { content = true } = {}) {
   cards.forEach(c => c.slot.remove()); cards = [];
   const pg = story.pages[p];
-  $("text").textContent = textOverride[p] || pg.text;
+  if (content) { setSide("left", p); setSide("right", p); }
   track("page_view", { part: pg.mood, value: String(p + 1) });
-  $("bookTitle").textContent = p === 0 ? story.title : "";
-  $("plate").innerHTML = `<b>Plate ${roman(p + 1)}</b>${story.title}`;
-  $("folioL").textContent = 2 * p + 2; $("folioR").textContent = 2 * p + 3;
   $("prev").disabled = p === 0; $("next").disabled = p === story.pages.length - 1;
   $("dots").innerHTML = story.pages.map((_, i) => `<i class="${i === p ? "on" : ""}"></i>`).join("");
   addCards(await sceneFor(p), false);
@@ -144,16 +155,23 @@ async function turn(dir) {
   const to = page + dir;
   if (busy || !story || to < 0 || to >= story.pages.length) return;
   busy = true;
-  book.classList.add("folding"); book.classList.remove("up");          // 1. cards fold down
-  await wait(380 * SLOW);
+  picker.classList.remove("open");
+  book.classList.add("folding"); book.classList.remove("up");            // 1. the pop-ups fold flat into the page
+  await wait(340 * SLOW);
+  // 2. a real two-sided leaf: its front is the half-page we're leaving, its back is the half-page we land on
   const leaf = dir > 0 ? $("leafNext") : $("leafPrev");
-  book.classList.add("swapping"); leaf.classList.add("go");             // 2. the leaf flips over the spine
-  await wait(400 * SLOW);
-  page = to; await renderPage(page);                                     //    swap under it at mid-flip
-  book.classList.remove("swapping");
-  await wait(420 * SLOW);
-  leaf.classList.remove("go"); book.classList.remove("folding");
-  requestAnimationFrame(() => book.classList.add("up"));                 // 3. the new cards rise
+  const from = dir > 0 ? "right" : "left", land = dir > 0 ? "left" : "right";
+  leaf.querySelector(".front").innerHTML = sideHTML(from);
+  setSide(from, to);                                                     //    revealed underneath as the leaf lifts
+  setSide(land, to); leaf.querySelector(".back").innerHTML = sideHTML(land);
+  setSide(land, page);                                                   //    keep the old half visible until the leaf covers it
+  leaf.classList.add("go");
+  await wait(480 * SLOW);
+  page = to; await renderPage(page, { content: false });                 //    new scene, still folded flat, while the leaf is upright
+  await wait(470 * SLOW);
+  setSide(land, page); leaf.classList.remove("go");                      //    the leaf has landed: the page underneath is identical
+  book.classList.remove("folding");
+  requestAnimationFrame(() => requestAnimationFrame(() => book.classList.add("up"))); // 3. the new scene rises
   busy = false;
 }
 

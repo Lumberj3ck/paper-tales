@@ -52,20 +52,22 @@
 
   /* pop-up cards */
   .slot { position: absolute; width: 0; height: 0; transform-style: preserve-3d; transform: translateZ(10px); }
-  .slot.flat { transform: translateZ(8px); }
+  .slot.flat { transform: translateZ(8px); opacity: 0; transition: opacity .32s ease; } /* the printed ground fades in first */
+  .up .slot.flat { opacity: 1; }
   .slot.flat svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  /* a pop-up rises out of the fold: invisible while flat (no squashed stickers), soft ease-out with only a hint of settle */
   .card {
-    position: absolute; bottom: 0; transform-origin: 50% 100%;
+    position: absolute; bottom: 0; transform-origin: 50% 100%; opacity: 0;
     transform: rotateX(var(--lean, 0deg)) rotateZ(var(--jit, 0deg));
-    transition: transform 1.1s cubic-bezier(.3, 1.55, .55, 1) var(--delay, 0s);
-    will-change: transform;
+    transition: transform .95s cubic-bezier(.22, .86, .3, 1.05) var(--delay, 0s), opacity .14s linear var(--delay, 0s); /* opaque by ~20° up: never see-through */
+    will-change: transform, opacity;
   }
-  .up .card { --lean: -82deg; }
+  .up .card { --lean: -82deg; opacity: 1; }
   .card svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .shadow {
     position: absolute; bottom: 0; transform-origin: 50% 100%; pointer-events: none;
     filter: blur(6px); opacity: 0; transform: scaleY(1);
-    transition: transform 1.1s ease var(--delay, 0s), opacity 1.1s ease var(--delay, 0s);
+    transition: transform .95s cubic-bezier(.22, .86, .3, 1) var(--delay, 0s), opacity .9s ease var(--delay, 0s);
   }
   .up .shadow { opacity: .2; transform: skewX(-24deg) scaleY(.46); }
   .contact { position: absolute; height: 16px; bottom: -8px; border-radius: 50%; pointer-events: none;

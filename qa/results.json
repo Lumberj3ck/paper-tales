@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-29T00:41:00.677Z",
+  "timestamp": "2026-11-29T00:47:50.681Z",
   "suites": {
     "B": {
       "cleanTurnMs": 1315,
@@ -893,6 +893,580 @@
           }
         ]
       }
+    },
+    "C": {
+      "viewports": {
+        "1440x900": {
+          "taps": [
+            {
+              "asset": "ground",
+              "part": "meadow",
+              "x": 719.9931793212891,
+              "y": 472.6465606689453,
+              "flat": true,
+              "pickerOpen": false,
+              "heading": "",
+              "picker": null,
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "hills",
+              "part": "sun",
+              "x": 924.4806823730469,
+              "y": 254.90161895751953,
+              "flat": false,
+              "pickerOpen": true,
+              "heading": "sun",
+              "picker": {
+                "x": 1228,
+                "y": 217,
+                "w": 144,
+                "h": 108,
+                "r": 1372,
+                "b": 325
+              },
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "grass",
+              "part": "wild grass",
+              "x": 1123.3043212890625,
+              "y": 585.5248107910156,
+              "flat": false,
+              "pickerOpen": true,
+              "heading": "wild grass",
+              "picker": {
+                "x": 815,
+                "y": 519,
+                "w": 144,
+                "h": 108,
+                "r": 959,
+                "b": 627
+              },
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "grass",
+              "part": "wild grass",
+              "x": 330.1229553222656,
+              "y": 539.597900390625,
+              "flat": false,
+              "pickerOpen": false,
+              "heading": "wild grass",
+              "picker": null,
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "fir",
+              "part": "branch",
+              "x": 439.5751037597656,
+              "y": 333.57835388183594,
+              "flat": false,
+              "pickerOpen": false,
+              "heading": "wild grass",
+              "picker": null,
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "mushrooms",
+              "part": "cap",
+              "x": 870.8691101074219,
+              "y": 481.12921142578125,
+              "flat": false,
+              "pickerOpen": true,
+              "heading": "cap",
+              "picker": {
+                "x": 999,
+                "y": 452,
+                "w": 144,
+                "h": 108,
+                "r": 1143,
+                "b": 559
+              },
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "pip",
+              "part": "scarf",
+              "x": 658.07763671875,
+              "y": 490.529052734375,
+              "flat": false,
+              "pickerOpen": true,
+              "heading": "scarf",
+              "picker": {
+                "x": 791,
+                "y": 419,
+                "w": 144,
+                "h": 108,
+                "r": 935,
+                "b": 526
+              },
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "pip",
+              "part": "tail",
+              "x": 528.7407684326172,
+              "y": 526.2021636962891,
+              "flat": false,
+              "pickerOpen": false,
+              "heading": "scarf",
+              "picker": null,
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "pip",
+              "part": "bag",
+              "x": 581.2017211914062,
+              "y": 513.6410522460938,
+              "flat": false,
+              "pickerOpen": true,
+              "heading": "body",
+              "picker": {
+                "x": 790,
+                "y": 411,
+                "w": 144,
+                "h": 108,
+                "r": 934,
+                "b": 519
+              },
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "pip",
+              "part": "head",
+              "x": 687.9449157714844,
+              "y": 468.5197296142578,
+              "flat": false,
+              "pickerOpen": true,
+              "heading": "head",
+              "picker": {
+                "x": 790,
+                "y": 410,
+                "w": 144,
+                "h": 108,
+                "r": 934,
+                "b": 518
+              },
+              "pickerOffscreen": false
+            }
+          ],
+          "pickerStuckOnTurn": true,
+          "scarfAcrossPages": [
+            {
+              "page": 2,
+              "fills": [
+                "#6f9fb0",
+                "#6f9fb0",
+                "#6f9fb0"
+              ]
+            },
+            {
+              "page": 3,
+              "fills": [
+                "#6f9fb0",
+                "#6f9fb0",
+                "#6f9fb0"
+              ]
+            },
+            {
+              "page": 4,
+              "fills": [
+                "#6f9fb0",
+                "#6f9fb0",
+                "#6f9fb0"
+              ]
+            },
+            {
+              "page": 5,
+              "fills": [
+                "#6f9fb0",
+                "#6f9fb0",
+                "#6f9fb0"
+              ]
+            }
+          ],
+          "logs": {
+            "consoleErrors": [],
+            "consoleWarns": [],
+            "pageErrors": [],
+            "failedReqs": [],
+            "badStatuses": []
+          }
+        },
+        "1024x768": {
+          "taps": [
+            {
+              "asset": "ground",
+              "part": "meadow",
+              "x": 511.99485778808594,
+              "y": 409.2040710449219,
+              "flat": true,
+              "pickerOpen": false,
+              "heading": "",
+              "picker": null,
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "hills",
+              "part": "sun",
+              "x": 665.2108764648438,
+              "y": 239.5529556274414,
+              "flat": false,
+              "pickerOpen": true,
+              "heading": "sun",
+              "picker": {
+                "x": 54,
+                "y": 209,
+                "w": 144,
+                "h": 108,
+                "r": 198,
+                "b": 317
+              },
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "grass",
+              "part": "wild grass",
+              "x": 814.1831359863281,
+              "y": 497.23876953125,
+              "flat": false,
+              "pickerOpen": true,
+              "heading": "wild grass",
+              "picker": {
+                "x": 529,
+                "y": 448,
+                "w": 144,
+                "h": 108,
+                "r": 673,
+                "b": 556
+              },
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "grass",
+              "part": "wild grass",
+              "x": 219.87749481201172,
+              "y": 461.44361877441406,
+              "flat": false,
+              "pickerOpen": true,
+              "heading": "wild grass",
+              "picker": {
+                "x": 328,
+                "y": 434,
+                "w": 144,
+                "h": 108,
+                "r": 472,
+                "b": 542
+              },
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "fir",
+              "part": "branch",
+              "x": 301.8865051269531,
+              "y": 300.87315368652344,
+              "flat": false,
+              "pickerOpen": true,
+              "heading": "branch",
+              "picker": {
+                "x": 438,
+                "y": 161,
+                "w": 144,
+                "h": 108,
+                "r": 582,
+                "b": 269
+              },
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "mushrooms",
+              "part": "cap",
+              "x": 625.0414428710938,
+              "y": 415.87347412109375,
+              "flat": false,
+              "pickerOpen": true,
+              "heading": "cap",
+              "picker": {
+                "x": 737,
+                "y": 395,
+                "w": 144,
+                "h": 108,
+                "r": 881,
+                "b": 503
+              },
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "pip",
+              "part": "scarf",
+              "x": 465.60353088378906,
+              "y": 423.19964599609375,
+              "flat": false,
+              "pickerOpen": true,
+              "heading": "scarf",
+              "picker": {
+                "x": 581,
+                "y": 373,
+                "w": 144,
+                "h": 108,
+                "r": 724,
+                "b": 481
+              },
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "pip",
+              "part": "tail",
+              "x": 368.6955108642578,
+              "y": 451.00306701660156,
+              "flat": false,
+              "pickerOpen": true,
+              "heading": "part",
+              "picker": {
+                "x": 581,
+                "y": 372,
+                "w": 144,
+                "h": 108,
+                "r": 724,
+                "b": 480
+              },
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "pip",
+              "part": "bag",
+              "x": 408.00282287597656,
+              "y": 441.2130126953125,
+              "flat": false,
+              "pickerOpen": true,
+              "heading": "clasp",
+              "picker": {
+                "x": 580,
+                "y": 371,
+                "w": 144,
+                "h": 108,
+                "r": 724,
+                "b": 479
+              },
+              "pickerOffscreen": false
+            },
+            {
+              "asset": "pip",
+              "part": "head",
+              "x": 487.9821472167969,
+              "y": 406.0456848144531,
+              "flat": false,
+              "pickerOpen": false,
+              "heading": "clasp",
+              "picker": null,
+              "pickerOffscreen": false
+            }
+          ],
+          "pickerStuckOnTurn": true,
+          "scarfAcrossPages": [
+            {
+              "page": 2,
+              "fills": [
+                "#6f9fb0",
+                "#6f9fb0",
+                "#6f9fb0"
+              ]
+            },
+            {
+              "page": 3,
+              "fills": [
+                "#6f9fb0",
+                "#6f9fb0",
+                "#6f9fb0"
+              ]
+            },
+            {
+              "page": 4,
+              "fills": [
+                "#6f9fb0",
+                "#6f9fb0",
+                "#6f9fb0"
+              ]
+            },
+            {
+              "page": 5,
+              "fills": [
+                "#6f9fb0",
+                "#6f9fb0",
+                "#6f9fb0"
+              ]
+            }
+          ],
+          "logs": {
+            "consoleErrors": [],
+            "consoleWarns": [],
+            "pageErrors": [],
+            "failedReqs": [],
+            "badStatuses": []
+          }
+        }
+      }
+    },
+    "D": {
+      "results": [
+        {
+          "utterance": "make her scarf red",
+          "ms": 3988,
+          "ok": true,
+          "ops": [
+            {
+              "op": "recolor",
+              "asset": "pip",
+              "part": "scarf",
+              "color": "#c43428"
+            }
+          ],
+          "status": "scarf → #c43428"
+        },
+        {
+          "utterance": "give her a crown",
+          "ms": 2877,
+          "ok": true,
+          "ops": [
+            {
+              "op": "attach",
+              "asset": "pip",
+              "anchor": "head",
+              "accessory": "crown"
+            }
+          ],
+          "status": "+ crown"
+        },
+        {
+          "utterance": "make it night",
+          "ms": 2357,
+          "ok": true,
+          "ops": [
+            {
+              "op": "mood",
+              "palette": "night"
+            }
+          ],
+          "status": "night"
+        },
+        {
+          "utterance": "turn it back to day",
+          "ms": 2153,
+          "ok": true,
+          "ops": [
+            {
+              "op": "mood",
+              "palette": "day"
+            }
+          ],
+          "status": "day"
+        },
+        {
+          "utterance": "make her bag blue and her tail tip purple",
+          "ms": 2774,
+          "ok": true,
+          "ops": [
+            {
+              "op": "recolor",
+              "asset": "pip",
+              "part": "bag",
+              "color": "#4678a8"
+            },
+            {
+              "op": "recolor",
+              "asset": "pip",
+              "part": "tail tip",
+              "color": "#7d5596"
+            }
+          ],
+          "status": "bag → #4678a8, tail tip → #7d5596"
+        },
+        {
+          "utterance": "give the owl a hat",
+          "ms": 3041,
+          "ok": true,
+          "ops": [
+            {
+              "op": "attach",
+              "asset": "owl",
+              "anchor": "head",
+              "accessory": "hat"
+            }
+          ],
+          "status": "+ hat"
+        },
+        {
+          "utterance": "make her wings pink",
+          "ms": 2340,
+          "ok": true,
+          "ops": [],
+          "status": "didn't catch that"
+        },
+        {
+          "utterance": "give her a magic lightsaber",
+          "ms": 2156,
+          "ok": true,
+          "ops": [],
+          "status": "didn't catch that"
+        },
+        {
+          "utterance": "turn the whole world upside down into lava",
+          "ms": 2097,
+          "ok": true,
+          "ops": [],
+          "status": "didn't catch that"
+        },
+        {
+          "utterance": "asdfghjkl 12345",
+          "ms": 2750,
+          "ok": true,
+          "ops": [],
+          "status": "didn't catch that"
+        },
+        {
+          "utterance": "make the mushrooms green",
+          "ms": 2143,
+          "ok": true,
+          "ops": [
+            {
+              "op": "recolor",
+              "asset": "mushrooms",
+              "part": "cap",
+              "color": "#5c8a47"
+            }
+          ],
+          "status": "cap → #5c8a47"
+        },
+        {
+          "utterance": "",
+          "ms": 5,
+          "ok": false,
+          "error": "Error: utterance is required",
+          "status": "“”…"
+        }
+      ],
+      "logs": {
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+        ],
+        "consoleWarns": [],
+        "pageErrors": [],
+        "failedReqs": [],
+        "badStatuses": [
+          {
+            "url": "http://localhost:5190/favicon.ico",
+            "status": 404,
+            "method": "GET"
+          },
+          {
+            "url": "http://localhost:5190/api/voice-edit",
+            "status": 400,
+            "method": "POST"
+          }
+        ]
+      }
     }
   },
   "anomalies": [
@@ -902,6 +1476,39 @@
       "data": {
         "beforePage": 4,
         "afterPage": 4
+      }
+    },
+    {
+      "suite": "C",
+      "msg": "1440x900: Swatch picker STAYS STUCK OPEN after turning page via ArrowRight!",
+      "data": {
+        "x": 790,
+        "y": 410,
+        "w": 144,
+        "h": 108,
+        "r": 934,
+        "b": 518
+      }
+    },
+    {
+      "suite": "C",
+      "msg": "1024x768: Swatch picker STAYS STUCK OPEN after turning page via ArrowRight!",
+      "data": {
+        "x": 580,
+        "y": 371,
+        "w": 144,
+        "h": 108,
+        "r": 724,
+        "b": 479
+      }
+    },
+    {
+      "suite": "D",
+      "msg": "voiceEdit(\"\") threw uncaught error",
+      "data": {
+        "ok": false,
+        "error": "Error: utterance is required",
+        "status": "“”…"
       }
     }
   ]

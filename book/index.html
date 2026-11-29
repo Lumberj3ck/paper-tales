@@ -9,25 +9,45 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../src/paper.css">
 <style>
-  /* page turns: cards fold down fast (no stagger), a paper leaf flips over the spine, new cards rise */
-  .book.folding .card { transition: transform calc(.42s * var(--slow, 1)) cubic-bezier(.5, 0, .75, .3) 0s; }
-  .book.folding .shadow, .book.folding .contact { transition: opacity .3s ease 0s, transform .42s ease 0s; }
-  .up .slot.pending .card { --lean: 0deg; } .up .slot.pending .shadow { opacity: 0; transform: none; } /* drawn late: rise on arrival */
+  /* page turns: 1. pop-ups fold flat into the page  2. a two-sided leaf lifts, turns, lands  3. the new scene rises */
+  .book.folding .card { transition: transform calc(.36s * var(--slow, 1)) cubic-bezier(.55, 0, .75, .4) 0s, opacity calc(.08s * var(--slow, 1)) linear calc(.28s * var(--slow, 1)); } /* vanish only once nearly flat */
+  .book.folding .shadow, .book.folding .contact { transition: opacity .2s ease 0s, transform .36s ease 0s; }
+  .book.folding .slot.flat { transition: opacity calc(.2s * var(--slow, 1)) ease calc(.24s * var(--slow, 1)); } /* ground goes after the cards are down */
+  .up .slot.pending .card { --lean: 0deg; opacity: 0; } .up .slot.pending .shadow { opacity: 0; transform: none; } /* drawn late: rise on arrival */
   .page-content { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
-  .page-content > * { transition: opacity .25s ease; }
-  .book.swapping .page-content > * { opacity: 0; }
-  .leaf {
-    position: absolute; top: 0; width: 50%; height: 100%; transform-style: preserve-3d; pointer-events: none;
-    background-color: var(--paper); background-image: linear-gradient(rgba(255,251,240,.5), rgba(255,251,240,.5)), var(--grain), linear-gradient(to left, #efe2c6, var(--paper) 10%, var(--paper-2) 85%, var(--gutter));
-    background-blend-mode: normal, multiply, normal; background-size: auto, 256px 256px, auto; display: none;
+
+  .leaf { position: absolute; top: 0; width: 50%; height: 100%; transform-style: preserve-3d; pointer-events: none; display: none; }
+  .leaf .face {
+    position: absolute; inset: 0; backface-visibility: hidden; overflow: hidden;
+    background-color: var(--paper); background-blend-mode: normal, multiply, normal; background-size: auto, 256px 256px, auto;
   }
+  .leaf .face > * { transform: none !important; } /* copies of the printed text sit flat on the leaf */
+  .leaf .face::after { /* the leaf darkens as it turns away from the light */
+    content: ""; position: absolute; inset: 0; opacity: 0;
+    background: linear-gradient(to var(--fold-side, left), rgba(60, 40, 20, .38), rgba(60, 40, 20, .08) 60%, rgba(60, 40, 20, 0));
+  }
+  .leaf.go .face::after { animation: leafShade calc(.95s * var(--slow, 1)) ease-in-out forwards; }
+  @keyframes leafShade { 0% { opacity: 0 } 50% { opacity: 1 } 100% { opacity: 0 } }
   .leaf.next { left: 50%; transform-origin: 0 50%; }
   .leaf.prev { left: 0; transform-origin: 100% 50%; }
+  /* front of the next-leaf is a right page (gutter on its left), its back lands as a left page (gutter on its right) */
+  .leaf.next .front, .leaf.prev .back { --fold-side: right; background-image: linear-gradient(rgba(255,251,240,.5), rgba(255,251,240,.5)), var(--grain), linear-gradient(to left, #efe2c6 0%, var(--paper) 8%, var(--paper-2) 82%, var(--gutter) 100%); }
+  .leaf.next .back, .leaf.prev .front { --fold-side: left; background-image: linear-gradient(rgba(255,251,240,.5), rgba(255,251,240,.5)), var(--grain), linear-gradient(to right, #efe2c6 0%, var(--paper) 8%, var(--paper-2) 82%, var(--gutter) 100%); }
+  .leaf .back { transform: rotateY(180deg); }
   .leaf.go { display: block; }
-  .leaf.next.go { animation: flipNext calc(.8s * var(--slow, 1)) cubic-bezier(.45, .05, .35, 1) forwards; }
-  .leaf.prev.go { animation: flipPrev calc(.8s * var(--slow, 1)) cubic-bezier(.45, .05, .35, 1) forwards; }
-  @keyframes flipNext { from { transform: translateZ(9px) rotateY(0) } to { transform: translateZ(9px) rotateY(-180deg) } }
-  @keyframes flipPrev { from { transform: translateZ(9px) rotateY(0) } to { transform: translateZ(9px) rotateY(180deg) } }
+  .leaf.next.go { animation: flipNext calc(.95s * var(--slow, 1)) forwards; }
+  .leaf.prev.go { animation: flipPrev calc(.95s * var(--slow, 1)) forwards; }
+  /* lifts off the paper, turns over the spine, settles: ease in until upright, ease out as it lands */
+  @keyframes flipNext {
+    0% { transform: translateZ(9px) rotateY(0); animation-timing-function: cubic-bezier(.45, 0, .8, .55); }
+    50% { transform: translateZ(26px) rotateY(-92deg); animation-timing-function: cubic-bezier(.2, .45, .35, 1); }
+    100% { transform: translateZ(9px) rotateY(-180deg); }
+  }
+  @keyframes flipPrev {
+    0% { transform: translateZ(9px) rotateY(0); animation-timing-function: cubic-bezier(.45, 0, .8, .55); }
+    50% { transform: translateZ(26px) rotateY(92deg); animation-timing-function: cubic-bezier(.2, .45, .35, 1); }
+    100% { transform: translateZ(9px) rotateY(180deg); }
+  }
 
   .nav { position: fixed; top: 50%; z-index: 4; width: 54px; height: 54px; margin-top: -27px; border-radius: 50%; border: 0; cursor: pointer;
     background: #fbf4e2 var(--grain); background-blend-mode: multiply; color: #7b2f2b; font: 600 28px/54px "Fraunces", serif;
@@ -56,7 +76,7 @@
     <div class="folio" id="folioL" style="left:70px"></div><div class="folio" id="folioR" style="right:70px"></div>
     <div class="plate" id="plate"></div>
   </div>
-  <div class="leaf next" id="leafNext"></div><div class="leaf prev" id="leafPrev"></div>
+  <div class="leaf next" id="leafNext"><div class="face front"></div><div class="face back"></div></div><div class="leaf prev" id="leafPrev"><div class="face front"></div><div class="face back"></div></div>
 </div></div>
 <button class="nav" id="prev" aria-label="Previous page">‹</button>
 <button class="nav" id="next" aria-label="Next page">›</button>
