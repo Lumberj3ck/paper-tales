@@ -133,9 +133,9 @@ function setAccessory(kind) {
   if (!pip) return;
   detach(pip);
   curAcc = kind || "none";
-  if (curAcc !== "none" && accSvgs[curAcc]) {
+  if (curAcc !== "none" && Object.hasOwn(accSvgs, curAcc)) {
     attach(pip, "head", accSvgs[curAcc], { kind: curAcc });
-    textEl.textContent = MENTIONS[curAcc] || BASE_TEXT;
+    textEl.textContent = Object.hasOwn(MENTIONS, curAcc) ? MENTIONS[curAcc] : BASE_TEXT;
   } else {
     textEl.textContent = BASE_TEXT;
   }

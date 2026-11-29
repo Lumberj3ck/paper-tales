@@ -25,17 +25,19 @@ ORDER BY (kind, ts)
 
 
 def norm_ts(raw):
-    if isinstance(raw, (int, float)) and raw > 0:
-        sec = raw / 1000.0 if raw > 1e11 else float(raw)
-        dt = datetime.fromtimestamp(sec, tz=timezone.utc)
-        return dt.strftime("%Y-%m-%d %H:%M:%S.") + f"{dt.microsecond // 1000:03d}"
-    if isinstance(raw, str) and raw.strip():
-        s = raw.strip().replace("T", " ").rstrip("Z")
-        if "+" in s:
-            s = s.split("+", 1)[0]
-        if len(s) == 19:
-            return s + ".000"
-        return s[:23]
+    try:
+        if isinstance(raw, (int, float)) and raw > 0 and raw < 1e14:
+            sec = raw / 1000.0 if raw > 1e11 else float(raw)
+            dt = datetime.fromtimestamp(sec, tz=timezone.utc)
+            return dt.strftime("%Y-%m-%d %H:%M:%S.") + f"{dt.microsecond // 1000:03d}"
+        if isinstance(raw, str) and raw.strip():
+            s = raw.strip().replace("Z", "+00:00")
+            dt = datetime.fromisoformat(s)
+            if dt.tzinfo is not None:
+                dt = dt.astimezone(timezone.utc)
+            return dt.strftime("%Y-%m-%d %H:%M:%S.") + f"{dt.microsecond // 1000:03d}"
+    except (ValueError, OverflowError, OSError):
+        pass
     dt = datetime.now(timezone.utc)
     return dt.strftime("%Y-%m-%d %H:%M:%S.") + f"{dt.microsecond // 1000:03d}"
 

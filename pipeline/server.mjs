@@ -228,10 +228,19 @@ async function bookStatus(book) {
 }
 
 const ROOT_NO_SLASH = ROOT.endsWith(sep) ? ROOT.slice(0, -1) : ROOT;
+const BLOCKED_STATIC_PREFIXES = ["/pipeline/cache/", "/voice/cache/", "/events/data/", "/events/.venv/", "/node_modules/"];
 async function serveStatic(req, res, pathname) {
-  const rel = decodeURIComponent(pathname || "/");
+  let rel;
+  try { rel = decodeURIComponent(pathname || "/"); } catch { return send(res, 400, { error: "bad path" }); }
+  if (rel.includes("\\") || rel.includes("\0")) return send(res, 403, { error: "forbidden" });
+  const parts = rel.split("/");
+  if (parts.some(p => p.startsWith("."))) return send(res, 403, { error: "forbidden" });
+  const normUrl = "/" + parts.filter(Boolean).join("/") + (rel.endsWith("/") ? "/" : "");
+  if (BLOCKED_STATIC_PREFIXES.some(pref => normUrl === pref.slice(0, -1) || normUrl.startsWith(pref))) {
+    return send(res, 403, { error: "forbidden" });
+  }
   const file = normalize(join(ROOT, rel));
-  if ((file !== ROOT_NO_SLASH && !file.startsWith(ROOT_NO_SLASH + sep)) || rel.split("/").some(p => p.startsWith("."))) return send(res, 403, { error: "forbidden" });
+  if (file !== ROOT_NO_SLASH && !file.startsWith(ROOT_NO_SLASH + sep)) return send(res, 403, { error: "forbidden" });
   let path = file;
   try { if ((await stat(path)).isDirectory()) path = join(path, "index.html"); const body = await readFile(path);
     return send(res, 200, body, MIME[extname(path).toLowerCase()] || "application/octet-stream", { "Cache-Control": "no-cache" });
@@ -245,8 +254,19 @@ async function serveStatic(req, res, pathname) {
   }
 }
 
+function isLocalOrigin(origin) {
+  if (!origin) return true;
+  try {
+    const u = new URL(origin);
+    return u.hostname === "localhost" || u.hostname === "127.0.0.1" || u.hostname === "[::1]";
+  } catch { return false; }
+}
+
 async function route(req, res) {
   const url = new URL(req.url, "http://x"), p = url.pathname;
+  if (req.method === "POST" && !isLocalOrigin(req.headers.origin)) {
+    return send(res, 403, { error: "cross-origin POST blocked" });
+  }
   if (await handleVoice(req, res, url)) return;
   if (await handleEvents(req, res, url)) return;
   if (req.method === "OPTIONS") return send(res, 204, "", "text/plain", { "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type" });

@@ -1801,9 +1801,11 @@ async function open(req, { reopenCover = null } = {}) {
   lastAtmoKey = "";
 
   for (const rec of q.getAll("recolor")) {
-    const [ap, hex] = rec.split(":");
+    const [ap, hex] = String(rec || "").split(":");
+    if (!ap || !hex || !/^#[0-9a-f]{3,8}$/i.test(hex.trim())) continue;
     const [a, ...n] = ap.split(".");
-    recolours.push([a, n.join("."), hex]);
+    if (!a || !n.length) continue;
+    recolours.push([a, n.join("."), hex.trim()]);
   }
 
   if (cover?.isAtEnd()) cover.hideEnd();

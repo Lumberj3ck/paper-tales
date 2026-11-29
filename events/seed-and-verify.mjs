@@ -9,7 +9,7 @@ import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { hashPrompt } from "../pipeline/f13.mjs";
 
-const require = createRequire(new URL("../package.json", import.meta.url));
+const require = createRequire(new URL("../../package.json", import.meta.url));
 const puppeteer = require("puppeteer-core");
 
 const DIR = fileURLToPath(new URL("./", import.meta.url));
@@ -41,6 +41,9 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url, EVENTS_ORIGIN);
     if (await handleEvents(req, res, url)) return;
     const rel = decodeURIComponent(url.pathname);
+    if (rel.includes("\\") || rel.includes("\0") || rel.split("/").some(p => p.startsWith("."))) {
+      res.writeHead(403); return res.end("forbidden");
+    }
     let file = normalize(join(ROOT, rel));
     if (!file.startsWith(ROOT)) { res.writeHead(403); return res.end("forbidden"); }
     if (file.endsWith("/")) file += "index.html";

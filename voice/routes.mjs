@@ -100,7 +100,7 @@ export async function handleVoice(req, res, url = new URL(req.url, "http://x")) 
       const { text, mood, voice, format, force, transport } = await readJson(req, 32_768);
       const { audio, mime, cached, transport: used } = await narrate(text, { mood, voice, format, force, transport });
       send(res, 200, audio, mime, {
-        "Cache-Control": "public, max-age=86400",
+        "Cache-Control": "private, no-store",
         "X-Cache": cached ? "HIT" : "MISS",
         "X-Transport": used || "realtime",
         "Access-Control-Expose-Headers": "X-Cache, X-Transport",

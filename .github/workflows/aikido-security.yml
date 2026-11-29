@@ -60,7 +60,7 @@ jobs:
           PY
 
       - name: Audit dev dependencies (npm audit)
-        run: npm audit --audit-level=high || true
+        run: npm audit --audit-level=high
 
   aikido-local-scanner:
     name: Aikido Local Scanner (runs when AIKIDO_API_KEY secret is set)

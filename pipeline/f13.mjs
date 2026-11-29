@@ -67,10 +67,31 @@ function retryAfterMs(res) {
   return Number.isFinite(s) ? s * 1000 : Math.max(0, Date.parse(h) - Date.now()) || null;
 }
 const HAS_SHAPES_RE = /<(?:path|rect|circle|ellipse|polygon|polyline)\b/i;
+function sanitizeSvg(svg) {
+  return String(svg || "")
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, "")
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/\b(?:xlink:)?href\s*=\s*(?:"\s*javascript:[^"]*"|'\s*javascript:[^']*')/gi, "");
+}
 const extractSvg = text => {
   const svg = text?.match(/<svg[\s\S]*<\/svg>/i)?.[0] ?? null;
-  return svg && HAS_SHAPES_RE.test(svg) ? svg : null;
+  if (!svg || !HAS_SHAPES_RE.test(svg)) return null;
+  return sanitizeSvg(svg);
 };
+
+function validateEspressoBase(rawBase) {
+  const u = new URL(String(rawBase || "").trim());
+  const allowCustom = process.env.ESPRESSO_ALLOW_CUSTOM_BASE === "1";
+  const trustedHost =
+    u.hostname === "f13.app" || u.hostname.endsWith(".f13.app") ||
+    u.hostname === "f13.ai" || u.hostname.endsWith(".f13.ai") ||
+    u.hostname.endsWith(".a.run.app");
+  if (u.protocol !== "https:" || (!trustedHost && !allowCustom)) {
+    throw new Error(`Untrusted ESPRESSO_BASE_URL host: ${u.hostname}`);
+  }
+  return u.href.replace(/\/+$/, "");
+}
 
 // ---------- jobs: one per prompt hash, deduped ----------
 const jobs = new Map(); // hash -> {prompt, state: queued|drawing|done|error, attempts, error, ms, promise}
@@ -81,15 +102,16 @@ export function jobStatus(hash) {
 }
 
 async function request(job) {
-  const { ESPRESSO_API_KEY: key, ESPRESSO_BASE_URL: base } = loadEnv();
-  if (!key || !base) throw new Error("ESPRESSO_API_KEY / ESPRESSO_BASE_URL missing (expected in popup-book/../.env)");
+  const { ESPRESSO_API_KEY: key, ESPRESSO_BASE_URL: rawBase } = loadEnv();
+  if (!key || !rawBase) throw new Error("ESPRESSO_API_KEY / ESPRESSO_BASE_URL missing (expected in popup-book/../.env)");
+  const base = validateEspressoBase(rawBase);
   for (job.attempts = 1; ; job.attempts++) {
     await acquire();
     job.state = "drawing";
     const t0 = Date.now();
     let res = null, body = null, err = null;
     try {
-      res = await fetch(`${base.replace(/\/+$/, "")}/chat/completions`, {
+      res = await fetch(`${base}/chat/completions`, {
         method: "POST",
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         body: JSON.stringify({ model: "espresso", messages: [{ role: "user", content: job.prompt }] }),

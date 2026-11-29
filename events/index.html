@@ -233,7 +233,16 @@ import { grain } from "../src/paperize.js";
 document.documentElement.style.setProperty("--grain", `url(${grain()})`);
 
 const q = new URLSearchParams(location.search);
-const apiBase = (q.get("api") || "").replace(/\/+$/, "");
+let apiBase = "";
+const rawApi = (q.get("api") || "").trim().replace(/\/+$/, "");
+if (rawApi) {
+  try {
+    const u = new URL(rawApi, location.origin);
+    if (u.origin === location.origin || u.hostname === "127.0.0.1" || u.hostname === "localhost") {
+      apiBase = u.origin === location.origin ? "" : u.origin;
+    }
+  } catch { /* ignore invalid api param */ }
+}
 const statsUrl = `${apiBase}/api/events/stats`;
 
 const $ = id => document.getElementById(id);
