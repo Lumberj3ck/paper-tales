@@ -1,6 +1,6 @@
 // Paper Tales book renderer: story.json from the pipeline → a pop-up book with page turns.
 // Serve via the pipeline server (node pipeline/server.mjs → http://localhost:5190/book/).
-// Query params: starter=pip | twist=…  page=N (1-based)  ui=0  tilt=x,y  recolor=asset.part:#hex
+// Query params: starter=pip | twist=…  page=N (1-based)  ui=0  recolor=asset.part:#hex
 import { paperize, hexToLab, labToHex, grain, PALETTES } from "../src/paperize.js";
 import { pose, wiggle as partReact } from "../poses/poses.js";
 import { setNightMode, nightify } from "../night/night.js";
@@ -215,16 +215,7 @@ document.addEventListener("click", e => { if (!picker.contains(e.target) && !e.t
 addEventListener("keydown", e => { if (e.target.tagName === "INPUT") return; if (e.key === "ArrowRight") turn(1); if (e.key === "ArrowLeft") turn(-1); });
 $("next").onclick = () => turn(1); $("prev").onclick = () => turn(-1);
 
-// ---------- mouse tilt ----------
-let target = [0, 0], cur = [0, 0];
-if (q.has("tilt")) target = cur = q.get("tilt").split(",").map(Number);
-addEventListener("mousemove", e => { target = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; });
-(function tick() {
-  cur = cur.map((v, i) => v + (target[i] - v) * 0.07);
-  book.style.setProperty("--rz", `${cur[0] * -9}deg`);
-  book.style.setProperty("--rx", `${56 + cur[1] * 6}deg`);
-  requestAnimationFrame(tick);
-})();
+// the book sits still on the table: fixed viewing angle (paper.css: rotateX 56deg), no mouse tilt
 const fit = () => book.style.setProperty("--fit", Math.min(innerWidth / 1640, innerHeight / 1080, 1.1));
 addEventListener("resize", fit); fit();
 
