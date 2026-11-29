@@ -1,41 +1,95 @@
 {
   "title": "Lulu's Little Boat",
-  "palette": "forest",
+  "category": "original",
+  "tagline": "A bunny in a yellow raincoat rows through mist to a friendly lighthouse",
+  "palette": "ocean",
+  "coverColor": "#245463",
   "cast": [
     { "id": "lulu", "prompt": "a cute little brown bunny wearing a yellow raincoat, standing, side view", "size": "small" },
-    { "id": "frog", "prompt": "a cute little green frog wearing a tiny red bow tie, sitting, storybook style, side view", "size": "tiny" }
+    { "id": "frog", "prompt": "a cute little green frog wearing a tiny red bow tie, sitting, storybook style, side view", "size": "tiny" },
+    { "id": "songbird", "prompt": "a plump cute little blue songbird perched with a sweet round belly, storybook style, side view, isolated object", "size": "tiny" },
+    { "id": "butterfly", "prompt": "a delicate golden and blue monarch butterfly with patterned wings, storybook style, isolated object", "size": "tiny" }
   ],
   "props": [
     { "id": "boat", "prompt": "a small wooden rowing boat with wooden oars, storybook style, side view, isolated object", "size": "medium" },
     { "id": "lilypad", "prompt": "a round green lily pad with one pink water lily flower, isolated object", "size": "small" },
     { "id": "reeds", "prompt": "a clump of tall cattail reeds, storybook style, isolated object", "size": "medium" },
-    { "id": "lighthouse", "prompt": "a little red and white striped lighthouse, storybook style, isolated object", "size": "huge" }
+    { "id": "lighthouse", "prompt": "a little red and white striped lighthouse, storybook style, isolated object", "size": "huge" },
+    { "id": "cloud", "prompt": "a soft fluffy white cloud, storybook style, isolated object", "size": "small" },
+    { "id": "wildflowers", "prompt": "a charming cluster of colorful meadow wildflowers with buttercups and bluebells, storybook style, isolated object", "size": "tiny" },
+    { "id": "mossy-rocks", "prompt": "a small stack of smooth river stones with soft green moss and tiny sprouts, storybook style, isolated object", "size": "small" },
+    { "id": "woodland-lantern", "prompt": "a cozy brass hand lantern with a warm glowing yellow flame inside, storybook style, isolated object", "size": "tiny" }
   ],
   "pages": [
     {
-      "text": "Lulu the bunny had a little wooden boat. Every morning she rowed it gently around the lily pond.",
+      "text": "Lulu the bunny had a little wooden boat and a bright yellow raincoat. Every sunny morning she rowed gently around the lily pond while butterflies danced over the reeds.",
       "mood": "calm",
-      "cards": [{ "asset": "reeds", "x": 0.2, "depth": 0.26 }, { "asset": "lilypad", "x": 0.78, "depth": 0.48 }, { "asset": "boat", "x": 0.52, "depth": 0.66 }, { "asset": "lulu", "x": 0.24, "depth": 0.86 }]
+      "time": "day",
+      "cards": [
+        { "asset": "cloud", "x": 0.24, "depth": 0.14 },
+        { "asset": "cloud", "x": 0.78, "depth": 0.16, "flip": true },
+        { "asset": "reeds", "x": 0.18, "depth": 0.26 },
+        { "asset": "lilypad", "x": 0.78, "depth": 0.48 },
+        { "asset": "butterfly", "x": 0.64, "depth": 0.52 },
+        { "asset": "boat", "x": 0.52, "depth": 0.62 },
+        { "asset": "lulu", "x": 0.26, "depth": 0.86 },
+        { "asset": "wildflowers", "x": 0.12, "depth": 0.9 }
+      ]
     },
     {
-      "text": "\"Come and see the lighthouse on the far shore!\" croaked Frog from his lily pad. Lulu clapped her paws and grabbed her oars.",
+      "text": "\"Come and see the lighthouse on the far shore!\" croaked Frog from his pink water lily. Lulu clapped her paws, waved to a bright blue songbird, and grabbed her oars.",
       "mood": "happy",
-      "cards": [{ "asset": "reeds", "x": 0.78, "depth": 0.3 }, { "asset": "lilypad", "x": 0.66, "depth": 0.6 }, { "asset": "frog", "x": 0.66, "depth": 0.76 }, { "asset": "lulu", "x": 0.32, "depth": 0.85 }]
+      "time": "day",
+      "cards": [
+        { "asset": "cloud", "x": 0.3, "depth": 0.15 },
+        { "asset": "reeds", "x": 0.82, "depth": 0.26 },
+        { "asset": "mossy-rocks", "x": 0.16, "depth": 0.48 },
+        { "asset": "songbird", "x": 0.2, "depth": 0.54 },
+        { "asset": "lilypad", "x": 0.66, "depth": 0.6 },
+        { "asset": "frog", "x": 0.66, "depth": 0.78, "flip": true },
+        { "asset": "lulu", "x": 0.34, "depth": 0.86 }
+      ]
     },
     {
-      "text": "Halfway across, a grey fog rolled in and Lulu could not see the shore. The water went splish-splash against her little boat.",
+      "text": "Halfway across, a soft grey mist rolled in and Lulu could not see the shore. The water went splish-splash against her wooden boat as dusk drifted across the lake.",
       "mood": "scared",
-      "cards": [{ "asset": "reeds", "x": 0.2, "depth": 0.24 }, { "asset": "boat", "x": 0.6, "depth": 0.6 }, { "asset": "lulu", "x": 0.3, "depth": 0.86 }]
+      "time": "dusk",
+      "cards": [
+        { "asset": "cloud", "x": 0.22, "depth": 0.16 },
+        { "asset": "cloud", "x": 0.76, "depth": 0.18, "flip": true },
+        { "asset": "reeds", "x": 0.16, "depth": 0.26 },
+        { "asset": "mossy-rocks", "x": 0.84, "depth": 0.52 },
+        { "asset": "boat", "x": 0.58, "depth": 0.6 },
+        { "asset": "lulu", "x": 0.3, "depth": 0.86 }
+      ]
     },
     {
-      "text": "Then she saw a tiny light, blinking through the fog. Lulu held her oars tight and rowed straight towards it.",
+      "text": "Then she saw a friendly golden light blinking steadily through the fog from the striped lighthouse tower! Lulu held her oars tight and rowed straight towards its warm glow.",
       "mood": "brave",
-      "cards": [{ "asset": "lighthouse", "x": 0.76, "depth": 0.22 }, { "asset": "boat", "x": 0.52, "depth": 0.58 }, { "asset": "lulu", "x": 0.26, "depth": 0.85 }]
+      "time": "dusk",
+      "cards": [
+        { "asset": "cloud", "x": 0.26, "depth": 0.15 },
+        { "asset": "lighthouse", "x": 0.78, "depth": 0.22 },
+        { "asset": "mossy-rocks", "x": 0.86, "depth": 0.54 },
+        { "asset": "songbird", "x": 0.62, "depth": 0.46, "flip": true },
+        { "asset": "boat", "x": 0.5, "depth": 0.58 },
+        { "asset": "lulu", "x": 0.26, "depth": 0.86 },
+        { "asset": "woodland-lantern", "x": 0.42, "depth": 0.88 }
+      ]
     },
     {
-      "text": "The lighthouse glowed warm and golden while Lulu and Frog watched the stars. Then she rowed home, yawning, to her cosy bed.",
+      "text": "The lighthouse glowed warm and golden while Lulu and Frog watched the quiet stars sparkle on the water. Then she rowed home, yawning happily, to her cozy bed.",
       "mood": "sleepy",
-      "cards": [{ "asset": "lighthouse", "x": 0.78, "depth": 0.22 }, { "asset": "lilypad", "x": 0.32, "depth": 0.56 }, { "asset": "frog", "x": 0.34, "depth": 0.74 }, { "asset": "lulu", "x": 0.65, "depth": 0.85 }]
+      "time": "night",
+      "cards": [
+        { "asset": "lighthouse", "x": 0.78, "depth": 0.22 },
+        { "asset": "reeds", "x": 0.14, "depth": 0.26 },
+        { "asset": "lilypad", "x": 0.32, "depth": 0.56 },
+        { "asset": "boat", "x": 0.84, "depth": 0.6, "scale": 0.82, "flip": true },
+        { "asset": "frog", "x": 0.34, "depth": 0.78 },
+        { "asset": "lulu", "x": 0.62, "depth": 0.86, "flip": true },
+        { "asset": "woodland-lantern", "x": 0.48, "depth": 0.88 }
+      ]
     }
   ]
 }

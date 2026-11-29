@@ -1,0 +1,97 @@
+{
+  "title": "Pinocchio",
+  "category": "classic",
+  "tagline": "A carved wooden boy, a gentle cricket, and a wish upon a star",
+  "palette": "forest",
+  "coverColor": "#7c3f26",
+  "cast": [
+    { "id": "pinocchio", "prompt": "a cheerful little wooden puppet boy wearing red shorts, yellow feathered cap, and blue bow tie, storybook style, front view, isolated object", "size": "small" },
+    { "id": "cricket", "prompt": "a charming little green storybook cricket wearing a tiny blue top hat and holding a red umbrella, side view, isolated object", "size": "tiny" },
+    { "id": "geppetto", "prompt": "a kind elderly woodcarver with white mustache, round glasses, and a brown leather apron, storybook style, front view, isolated object", "size": "small" },
+    { "id": "whale", "prompt": "a friendly gentle blue storybook whale spouting a small splash of water, side view, isolated object", "size": "huge" }
+  ],
+  "props": [
+    { "id": "cottage", "prompt": "a cozy fairytale thatched roof wooden cottage with a glowing warm window and stone chimney, storybook style, front view, isolated object", "size": "huge" },
+    { "id": "puppet-stage", "prompt": "a miniature wooden puppet theatre stage with red velvet curtains and golden stars, storybook style, front view, isolated object", "size": "large" },
+    { "id": "woodland-lantern", "prompt": "a cozy brass hand lantern with a warm glowing yellow flame inside, storybook style, isolated object", "size": "tiny" },
+    { "id": "boat", "prompt": "a small wooden rowing boat with wooden oars, storybook style, side view, isolated object", "size": "medium" },
+    { "id": "star", "prompt": "a little golden star with a sweet smiling face, storybook style, isolated object", "size": "tiny" },
+    { "id": "moon", "prompt": "a golden crescent moon with a sweet smiling face, storybook style, isolated object", "size": "small" },
+    { "id": "oak-tree", "prompt": "a grand leafy storybook oak tree with warm brown bark and rounded green canopy, storybook style, isolated object", "size": "huge" },
+    { "id": "wildflowers", "prompt": "a charming cluster of colorful meadow wildflowers with buttercups and bluebells, storybook style, isolated object", "size": "tiny" }
+  ],
+  "pages": [
+    {
+      "text": "In a cozy thatched workshop beneath a smiling wishing star, kind Geppetto carved a cheerful wooden boy named Pinocchio. A tiny cricket in a blue top hat tipped his umbrella to watch the magic begin.",
+      "mood": "calm",
+      "time": "night",
+      "cards": [
+        { "asset": "moon", "x": 0.16, "depth": 0.14 },
+        { "asset": "star", "x": 0.56, "depth": 0.15, "scale": 1.1 },
+        { "asset": "cottage", "x": 0.76, "depth": 0.22 },
+        { "asset": "oak-tree", "x": 0.14, "depth": 0.28, "scale": 0.9 },
+        { "asset": "woodland-lantern", "x": 0.26, "depth": 0.78 },
+        { "asset": "geppetto", "x": 0.4, "depth": 0.84 },
+        { "asset": "pinocchio", "x": 0.6, "depth": 0.86 },
+        { "asset": "cricket", "x": 0.78, "depth": 0.88, "flip": true }
+      ]
+    },
+    {
+      "text": "Next morning Pinocchio skipped down the flower-lined lane and found a grand wooden puppet theatre with red velvet curtains. \"Always let your heart be your guide!\" called the little cricket, hurrying after him.",
+      "mood": "happy",
+      "time": "day",
+      "cards": [
+        { "asset": "oak-tree", "x": 0.14, "depth": 0.18 },
+        { "asset": "oak-tree", "x": 0.88, "depth": 0.22, "scale": 0.9, "flip": true },
+        { "asset": "puppet-stage", "x": 0.56, "depth": 0.44 },
+        { "asset": "wildflowers", "x": 0.18, "depth": 0.88 },
+        { "asset": "pinocchio", "x": 0.36, "depth": 0.86 },
+        { "asset": "cricket", "x": 0.74, "depth": 0.86, "flip": true },
+        { "asset": "wildflowers", "x": 0.86, "depth": 0.9, "flip": true }
+      ]
+    },
+    {
+      "text": "When Pinocchio learned that Geppetto had sailed out to find him, the sunset sky turned deep amber and violet. Clutching a glowing brass lantern, Pinocchio and his cricket friend rowed bravely into the dusk.",
+      "mood": "scared",
+      "time": "dusk",
+      "cards": [
+        { "asset": "star", "x": 0.22, "depth": 0.14, "scale": 0.9 },
+        { "asset": "cottage", "x": 0.84, "depth": 0.22, "scale": 0.8 },
+        { "asset": "oak-tree", "x": 0.12, "depth": 0.26, "scale": 0.85 },
+        { "asset": "boat", "x": 0.52, "depth": 0.58 },
+        { "asset": "pinocchio", "x": 0.42, "depth": 0.85 },
+        { "asset": "woodland-lantern", "x": 0.6, "depth": 0.86 },
+        { "asset": "cricket", "x": 0.72, "depth": 0.84, "flip": true }
+      ]
+    },
+    {
+      "text": "Beneath the silver crescent moon, a giant gentle blue whale rose beside the little rowboat with a friendly splash! Pinocchio lifted his glowing lantern high and guided dear Geppetto safely back aboard.",
+      "mood": "brave",
+      "time": "night",
+      "cards": [
+        { "asset": "moon", "x": 0.8, "depth": 0.14 },
+        { "asset": "star", "x": 0.22, "depth": 0.16, "scale": 0.95 },
+        { "asset": "whale", "x": 0.66, "depth": 0.32 },
+        { "asset": "boat", "x": 0.3, "depth": 0.58 },
+        { "asset": "geppetto", "x": 0.22, "depth": 0.82 },
+        { "asset": "pinocchio", "x": 0.42, "depth": 0.86 },
+        { "asset": "woodland-lantern", "x": 0.56, "depth": 0.88 }
+      ]
+    },
+    {
+      "text": "Back home in the sunlit meadow by Geppetto's cozy cottage, the wishing star's promise came true at last. Pinocchio was a real, warm-hearted boy, safe in his father's hug and ready for sweet dreams.",
+      "mood": "sleepy",
+      "time": "day",
+      "cards": [
+        { "asset": "oak-tree", "x": 0.14, "depth": 0.18 },
+        { "asset": "cottage", "x": 0.76, "depth": 0.22 },
+        { "asset": "star", "x": 0.46, "depth": 0.16, "scale": 0.9 },
+        { "asset": "wildflowers", "x": 0.16, "depth": 0.88 },
+        { "asset": "geppetto", "x": 0.36, "depth": 0.84 },
+        { "asset": "pinocchio", "x": 0.54, "depth": 0.86 },
+        { "asset": "cricket", "x": 0.72, "depth": 0.86, "flip": true },
+        { "asset": "wildflowers", "x": 0.88, "depth": 0.9, "flip": true }
+      ]
+    }
+  ]
+}

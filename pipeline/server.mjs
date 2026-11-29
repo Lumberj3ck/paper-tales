@@ -1,7 +1,9 @@
 // Paper Tales pipeline server. node pipeline/server.mjs  (PORT env, default 5190)
+//   GET  /api/library               rich storybook cards for the landing page & reader drawer
+//   GET  /api/catalog               cached asset catalog with hash & cached boolean
 //   GET  /api/starters              list of starter books
 //   GET  /api/starters/:id          one starter story.json
-//   POST /api/book                  {starter:"pip"} | {twist:"...", starter?} → {id, story, assets, pending, source}
+//   POST /api/book                  {starter:"pip"} | {twist:"...", starter?, world?} → {id, story, assets, pending, source}
 //   GET  /api/book/:id/status       progress + real part lists of finished assets
 //   GET  /api/asset/:hash           raw F13 svg (202 while drawing); ?clean=1 strips named scenery
 //   GET  /*                         static files from popup-book/ (so the renderer is same-origin)
@@ -11,7 +13,7 @@ import { randomUUID } from "node:crypto";
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { draw, adopt, hashPrompt, isCached, readCached, readMeta, jobStatus, queueStats, loadEnv } from "./f13.mjs";
-import { plan, starters, assetsOf } from "./planner.mjs";
+import { plan, starters, assetsOf, loadCatalog, STARTER_ORDER } from "./planner.mjs";
 import { parts, stripScenery, summarize } from "./parts.mjs";
 import { mentionAccessory } from "../night/mention.mjs";
 import { handleVoice } from "../voice/routes.mjs";
@@ -25,6 +27,13 @@ const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; cha
   ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png",
   ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".md": "text/markdown; charset=utf-8",
   ".mp3": "audio/mpeg", ".wav": "audio/wav", ".pdf": "application/pdf", ".ico": "image/x-icon" };
+
+const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#1d3557"/>
+  <path d="M12 45V24c6-3 14-3 20 2 6-5 14-5 20-2v21c-6-3-14-3-20 2-6-5-14-5-20-2z" fill="#fbf3e2" stroke="#d9a441" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M32 26v21" stroke="#c89438" stroke-width="2" stroke-linecap="round"/>
+  <path d="M32 8l2.6 6.4L41 17l-6.4 2.6L32 26l-2.6-6.4L23 17l6.4-2.6z" fill="#f6c95b"/>
+</svg>`;
 
 const send = (res, code, body, type = "application/json; charset=utf-8", extra = {}) => {
   res.writeHead(code, { "Content-Type": type, "Access-Control-Allow-Origin": "*", ...extra });
@@ -92,10 +101,11 @@ async function bookStatus(book) {
     failed: by("error"), done: list.every(a => a.state === "done"), queue: queueStats(), assets: Object.fromEntries(list.map(a => [a.id, a])) };
 }
 
+const ROOT_NO_SLASH = ROOT.endsWith(sep) ? ROOT.slice(0, -1) : ROOT;
 async function serveStatic(req, res, pathname) {
-  const rel = decodeURIComponent(pathname);
+  const rel = decodeURIComponent(pathname || "/");
   const file = normalize(join(ROOT, rel));
-  if (!file.startsWith(ROOT) || rel.split("/").some(p => p.startsWith("."))) return send(res, 403, { error: "forbidden" });
+  if ((file !== ROOT_NO_SLASH && !file.startsWith(ROOT_NO_SLASH + sep)) || rel.split("/").some(p => p.startsWith("."))) return send(res, 403, { error: "forbidden" });
   let path = file;
   try { if ((await stat(path)).isDirectory()) path = join(path, "index.html"); const body = await readFile(path);
     return send(res, 200, body, MIME[extname(path).toLowerCase()] || "application/octet-stream", { "Cache-Control": "no-cache" });
@@ -115,6 +125,38 @@ async function route(req, res) {
   if (await handleEvents(req, res, url)) return;
   if (req.method === "OPTIONS") return send(res, 204, "", "text/plain", { "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type" });
   let m;
+  if ((req.method === "GET" || req.method === "HEAD") && p === "/favicon.ico") {
+    return send(res, 200, req.method === "HEAD" ? "" : FAVICON_SVG, "image/svg+xml", { "Cache-Control": "public, max-age=86400" });
+  }
+  if (req.method === "GET" && p === "/api/library") {
+    const entries = Object.entries(starters()).sort(([idA, sA], [idB, sB]) => {
+      const idxA = STARTER_ORDER.indexOf(idA), idxB = STARTER_ORDER.indexOf(idB);
+      if (idxA !== -1 || idxB !== -1) return (idxA === -1 ? 999 : idxA) - (idxB === -1 ? 999 : idxB);
+      const catA = sA.category === "classic" ? 0 : 1, catB = sB.category === "classic" ? 0 : 1;
+      if (catA !== catB) return catA - catB;
+      return idA.localeCompare(idB);
+    });
+    return send(res, 200, entries.map(([id, s]) => {
+      const as = assetsOf(s);
+      const hero = s.cast[0];
+      return {
+        id,
+        title: s.title,
+        category: s.category || "original",
+        tagline: s.tagline || "",
+        palette: s.palette,
+        coverColor: s.coverColor || "#3d4f3d",
+        pages: s.pages.length,
+        heroId: hero?.id || "",
+        heroUrl: hero ? `/api/asset/${hashPrompt(hero.prompt)}?clean=1` : null,
+        assetCount: as.length,
+        cachedCount: as.filter(a => isCached(hashPrompt(a.prompt))).length,
+      };
+    }));
+  }
+  if (req.method === "GET" && p === "/api/catalog") {
+    return send(res, 200, loadCatalog());
+  }
   if (req.method === "GET" && p === "/api/starters") {
     return send(res, 200, Object.entries(starters()).map(([id, s]) => {
       const as = assetsOf(s);
@@ -131,9 +173,9 @@ async function route(req, res) {
   }
   if (req.method === "POST" && p === "/api/book") {
     const body = await readJson(req);
-    if (!body.starter && !body.twist) return send(res, 400, { error: 'send {starter:"pip"} or {twist:"..."}' });
+    if (!body.starter && !body.twist && !body.world) return send(res, 400, { error: 'send {starter:"pip"} or {twist:"..."}' });
     const tPlan = Date.now();
-    const { story, source, note } = await plan(body);
+    const { story, source, note } = await plan({ starter: body.starter, twist: body.twist, world: body.world });
     if (body.twist) recordEvent({ book: story.title, kind: "gemini_plan", part: source, value: String(body.twist).slice(0, 200), ms: Date.now() - tPlan });
     return send(res, 200, startBook(story, source, note));
   }

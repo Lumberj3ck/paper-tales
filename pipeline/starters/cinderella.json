@@ -1,0 +1,97 @@
+{
+  "title": "Cinderella",
+  "category": "classic",
+  "tagline": "A pumpkin carriage, a midnight chime, and a sparkling glass slipper",
+  "palette": "wonderland",
+  "coverColor": "#284b7a",
+  "cast": [
+    { "id": "cinderella", "prompt": "a graceful smiling fairytale princess in a sparkling sky blue ballgown with blonde updo hair, storybook style, front view, isolated object", "size": "small" },
+    { "id": "fairy-godmother", "prompt": "a kind storybook fairy godmother in a starry lavender cloak holding a glowing magic star wand, front view, isolated object", "size": "small" },
+    { "id": "mouse", "prompt": "a cute tiny brown field mouse wearing a little blue waistcoat, standing, storybook style, side view, isolated object", "size": "tiny" },
+    { "id": "songbird", "prompt": "a plump cute little blue songbird perched with a sweet round belly, storybook style, side view, isolated object", "size": "tiny" }
+  ],
+  "props": [
+    { "id": "pumpkin-carriage", "prompt": "an enchanted golden pumpkin royal carriage with ornate swirling wheels, storybook style, side view, isolated object", "size": "large" },
+    { "id": "cloud-castle", "prompt": "a grand fairytale stone castle with red pointed turrets and fluttering pennants, storybook style, front view, isolated object", "size": "huge" },
+    { "id": "glass-slipper", "prompt": "a delicate sparkling pale blue glass slipper resting on a red velvet cushion, storybook style, side view, isolated object", "size": "tiny" },
+    { "id": "grandfather-clock", "prompt": "an ornate tall wooden grandfather clock with a golden pendulum and round dial, storybook style, front view, isolated object", "size": "large" },
+    { "id": "rose-bush", "prompt": "a lush green garden rose bush covered in blooming red and white roses, storybook style, isolated object", "size": "medium" },
+    { "id": "woodland-lantern", "prompt": "a cozy brass hand lantern with a warm glowing yellow flame inside, storybook style, isolated object", "size": "tiny" },
+    { "id": "star", "prompt": "a little golden star with a sweet smiling face, storybook style, isolated object", "size": "tiny" },
+    { "id": "moon", "prompt": "a golden crescent moon with a sweet smiling face, storybook style, isolated object", "size": "small" }
+  ],
+  "pages": [
+    {
+      "text": "Beside the blooming rose garden, kind Cinderella hummed a gentle tune while a little bluebird and a waistcoated mouse kept her company. Far beyond the walls shone the turrets of the royal castle.",
+      "mood": "calm",
+      "time": "day",
+      "cards": [
+        { "asset": "cloud-castle", "x": 0.78, "depth": 0.16, "scale": 0.85 },
+        { "asset": "rose-bush", "x": 0.18, "depth": 0.28 },
+        { "asset": "rose-bush", "x": 0.86, "depth": 0.44, "scale": 0.88, "flip": true },
+        { "asset": "songbird", "x": 0.56, "depth": 0.56 },
+        { "asset": "woodland-lantern", "x": 0.14, "depth": 0.76 },
+        { "asset": "cinderella", "x": 0.4, "depth": 0.86 },
+        { "asset": "mouse", "x": 0.64, "depth": 0.88, "flip": true }
+      ]
+    },
+    {
+      "text": "Beneath a smiling moon and golden stars, Cinderella's Fairy Godmother waved her sparkling star wand. In a swirl of stardust, a gleaming golden pumpkin carriage appeared right in the quiet garden!",
+      "mood": "happy",
+      "time": "night",
+      "cards": [
+        { "asset": "moon", "x": 0.18, "depth": 0.14 },
+        { "asset": "star", "x": 0.5, "depth": 0.15, "scale": 1.05 },
+        { "asset": "star", "x": 0.82, "depth": 0.18, "scale": 0.85 },
+        { "asset": "rose-bush", "x": 0.14, "depth": 0.42, "scale": 0.9 },
+        { "asset": "pumpkin-carriage", "x": 0.62, "depth": 0.54 },
+        { "asset": "fairy-godmother", "x": 0.28, "depth": 0.82 },
+        { "asset": "cinderella", "x": 0.48, "depth": 0.86 },
+        { "asset": "mouse", "x": 0.84, "depth": 0.88, "flip": true }
+      ]
+    },
+    {
+      "text": "Lanterns twinkled along the grand stone castle as the enchanted carriage rolled up to the royal ball. Stepping out in her sky-blue gown, Cinderella took a brave breath and smiled up at the starry towers.",
+      "mood": "brave",
+      "time": "night",
+      "cards": [
+        { "asset": "moon", "x": 0.82, "depth": 0.14 },
+        { "asset": "star", "x": 0.22, "depth": 0.16, "scale": 0.95 },
+        { "asset": "cloud-castle", "x": 0.52, "depth": 0.22 },
+        { "asset": "pumpkin-carriage", "x": 0.18, "depth": 0.52, "scale": 0.88 },
+        { "asset": "woodland-lantern", "x": 0.84, "depth": 0.62 },
+        { "asset": "cinderella", "x": 0.48, "depth": 0.86 },
+        { "asset": "songbird", "x": 0.68, "depth": 0.78, "flip": true }
+      ]
+    },
+    {
+      "text": "Dong! Dong! The tall grandfather clock chimed twelve as midnight filled the starry sky. Cinderella hurried down the palace steps toward her waiting carriage, leaving one sparkling glass slipper behind.",
+      "mood": "scared",
+      "time": "night",
+      "cards": [
+        { "asset": "star", "x": 0.18, "depth": 0.15, "scale": 0.9 },
+        { "asset": "cloud-castle", "x": 0.24, "depth": 0.22, "scale": 0.85 },
+        { "asset": "grandfather-clock", "x": 0.76, "depth": 0.46 },
+        { "asset": "pumpkin-carriage", "x": 0.18, "depth": 0.62, "scale": 0.82 },
+        { "asset": "cinderella", "x": 0.44, "depth": 0.85 },
+        { "asset": "glass-slipper", "x": 0.64, "depth": 0.88 },
+        { "asset": "mouse", "x": 0.86, "depth": 0.84, "flip": true }
+      ]
+    },
+    {
+      "text": "When golden morning warmed the rose garden, the delicate glass slipper fit Cinderella just right. With her mouse and bluebird singing softly nearby, she drifted into the happiest dream come true.",
+      "mood": "sleepy",
+      "time": "day",
+      "cards": [
+        { "asset": "cloud-castle", "x": 0.76, "depth": 0.2, "scale": 0.9 },
+        { "asset": "rose-bush", "x": 0.16, "depth": 0.36 },
+        { "asset": "rose-bush", "x": 0.88, "depth": 0.46, "scale": 0.9, "flip": true },
+        { "asset": "fairy-godmother", "x": 0.28, "depth": 0.6 },
+        { "asset": "cinderella", "x": 0.5, "depth": 0.86 },
+        { "asset": "glass-slipper", "x": 0.66, "depth": 0.88 },
+        { "asset": "mouse", "x": 0.34, "depth": 0.88 },
+        { "asset": "songbird", "x": 0.78, "depth": 0.78, "flip": true }
+      ]
+    }
+  ]
+}

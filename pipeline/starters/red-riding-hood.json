@@ -1,0 +1,96 @@
+{
+  "title": "Little Red Riding Hood",
+  "category": "classic",
+  "tagline": "A crimson cloak, a basket of cake, and a winding woodland path",
+  "palette": "forest",
+  "coverColor": "#7b2f2b",
+  "cast": [
+    { "id": "red-hood", "prompt": "a cute little girl wearing a red hooded cloak carrying a small wicker basket, standing, storybook style, side view, isolated object", "size": "small" },
+    { "id": "wolf", "prompt": "a fluffy grey woodland wolf with a bushy tail, standing, storybook style, side view, isolated object", "size": "small" },
+    { "id": "songbird", "prompt": "a plump cute little blue songbird perched with a sweet round belly, storybook style, side view, isolated object", "size": "tiny" }
+  ],
+  "props": [
+    { "id": "cottage", "prompt": "a cozy fairytale thatched roof wooden cottage with a glowing warm window and stone chimney, storybook style, front view, isolated object", "size": "huge" },
+    { "id": "oak-tree", "prompt": "a grand leafy storybook oak tree with warm brown bark and rounded green canopy, storybook style, isolated object", "size": "huge" },
+    { "id": "fir", "prompt": "a tall fir tree", "size": "huge" },
+    { "id": "wildflowers", "prompt": "a charming cluster of colorful meadow wildflowers with buttercups and bluebells, storybook style, isolated object", "size": "tiny" },
+    { "id": "mushrooms", "prompt": "a group of three small red toadstool mushrooms", "size": "tiny" },
+    { "id": "fern-bush", "prompt": "a lush cluster of woodland green ferns and rounded leafy bushes, storybook style, isolated object", "size": "small" },
+    { "id": "woodland-lantern", "prompt": "a cozy brass hand lantern with a warm glowing yellow flame inside, storybook style, isolated object", "size": "tiny" },
+    { "id": "wooden-signpost", "prompt": "a charming rustic wooden trail signpost with two carved arrow boards, storybook style, isolated object", "size": "small" }
+  ],
+  "pages": [
+    {
+      "text": "At the edge of the mossy green wood, Little Red Riding Hood tied her scarlet cloak and tucked warm honey cake into her wicker basket. A cheerful blue songbird trilled from the oak boughs to wish her a sunny walk to Grandma's house.",
+      "mood": "calm",
+      "time": "day",
+      "cards": [
+        { "asset": "oak-tree", "x": 0.14, "depth": 0.18 },
+        { "asset": "cottage", "x": 0.78, "depth": 0.24 },
+        { "asset": "fern-bush", "x": 0.56, "depth": 0.52 },
+        { "asset": "songbird", "x": 0.64, "depth": 0.6 },
+        { "asset": "red-hood", "x": 0.34, "depth": 0.86 },
+        { "asset": "wildflowers", "x": 0.16, "depth": 0.9 },
+        { "asset": "wildflowers", "x": 0.86, "depth": 0.88, "flip": true }
+      ]
+    },
+    {
+      "text": "The woodland path curved past a carved trail signpost where buttercups and bluebells nodded beside bright red toadstools. Little Red picked a bright bouquet for Grandma while dappled sunlight danced through the tall firs.",
+      "mood": "happy",
+      "time": "day",
+      "cards": [
+        { "asset": "fir", "x": 0.14, "depth": 0.18 },
+        { "asset": "oak-tree", "x": 0.84, "depth": 0.22 },
+        { "asset": "wooden-signpost", "x": 0.6, "depth": 0.48 },
+        { "asset": "fern-bush", "x": 0.26, "depth": 0.56 },
+        { "asset": "songbird", "x": 0.58, "depth": 0.42 },
+        { "asset": "red-hood", "x": 0.38, "depth": 0.85 },
+        { "asset": "mushrooms", "x": 0.74, "depth": 0.84 },
+        { "asset": "wildflowers", "x": 0.18, "depth": 0.9 }
+      ]
+    },
+    {
+      "text": "As evening shadows stretched beneath the tall firs, a fluffy grey wolf stepped onto the mossy trail and sniffed the sweet cake. Little Red held her basket close and remembered to stay right on the bright path.",
+      "mood": "scared",
+      "time": "dusk",
+      "cards": [
+        { "asset": "fir", "x": 0.16, "depth": 0.16 },
+        { "asset": "fir", "x": 0.52, "depth": 0.22, "scale": 0.9 },
+        { "asset": "oak-tree", "x": 0.86, "depth": 0.2 },
+        { "asset": "fern-bush", "x": 0.46, "depth": 0.54 },
+        { "asset": "wolf", "x": 0.68, "depth": 0.76, "flip": true },
+        { "asset": "red-hood", "x": 0.28, "depth": 0.86 },
+        { "asset": "mushrooms", "x": 0.12, "depth": 0.88 }
+      ]
+    },
+    {
+      "text": "Little Red lifted her glowing brass lantern high and marched bravely past the signpost while the little blue songbird darted ahead to show the quickest turn. Just beyond the clearing, Grandma's thatched chimney puffed a warm welcome.",
+      "mood": "brave",
+      "time": "dusk",
+      "cards": [
+        { "asset": "oak-tree", "x": 0.14, "depth": 0.18 },
+        { "asset": "cottage", "x": 0.8, "depth": 0.24 },
+        { "asset": "wooden-signpost", "x": 0.34, "depth": 0.48 },
+        { "asset": "songbird", "x": 0.62, "depth": 0.52 },
+        { "asset": "fern-bush", "x": 0.88, "depth": 0.6 },
+        { "asset": "red-hood", "x": 0.42, "depth": 0.86 },
+        { "asset": "woodland-lantern", "x": 0.54, "depth": 0.88 }
+      ]
+    },
+    {
+      "text": "Inside Grandma's glowing cottage there were big hugs, sliced honey cake, and warm tea by the fire. Outside in the starry hush, even the sleepy wolf curled up under the oak tree as the forest drifted to sleep.",
+      "mood": "sleepy",
+      "time": "night",
+      "cards": [
+        { "asset": "fir", "x": 0.14, "depth": 0.16 },
+        { "asset": "cottage", "x": 0.56, "depth": 0.24 },
+        { "asset": "oak-tree", "x": 0.88, "depth": 0.22 },
+        { "asset": "wolf", "x": 0.18, "depth": 0.58, "scale": 0.85 },
+        { "asset": "fern-bush", "x": 0.84, "depth": 0.6 },
+        { "asset": "red-hood", "x": 0.42, "depth": 0.85 },
+        { "asset": "woodland-lantern", "x": 0.68, "depth": 0.86 },
+        { "asset": "wildflowers", "x": 0.28, "depth": 0.9 }
+      ]
+    }
+  ]
+}
