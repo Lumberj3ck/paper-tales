@@ -17,13 +17,13 @@ Flat raster image generators (PNG/WebP) cannot cleanly do **any** of these seven
 
 | Vector-Only Feature | How Paper Tales Uses F13 Named-Part SVGs | Code |
 |---|---|---|
-| **1. Articulated Brass-Brad Movable Paper Puppets** | Automatically decomposes an F13 character's named `<g>` groups into separate printable limb pieces (`Body`, `Head`, `Wing`, `Tail`), synthesizes hidden neck/hinge overlap tabs so pieces never gap when rotated, stamps 2 mm `Pin A / B / C` brass-brad crosshairs, and prints a miniature Assembly Guide at exact **A4 1:1** millimeter scale. | [`castsheet/puppet.js`](popup-book/castsheet/puppet.js), [`poses/poses.js`](popup-book/poses/poses.js) |
-| **2. 1:1 A4 Die-Cut Sheets & Cricut / Laser Cut Files** | Runs a browser geometry pipeline (`Path2D` silhouette → Felzenszwalb–Huttenlocher exact 2D Euclidean Distance Transform → exterior flood-fill removing interior scissor snags → sub-pixel Marching Squares → Taubin smoothing + Ramer–Douglas–Peucker + Centripetal Catmull–Rom cubic Béziers) merged with dashed L-fold stand tabs. Print or save as A4 PDF via browser print dialog, or download the 1:1 SVG / hairline cutting-machine SVG directly. | [`castsheet/castsheet.js`](popup-book/castsheet/castsheet.js), [`take-home/takehome.js`](popup-book/take-home/takehome.js) |
-| **3. Zero-Drift Geometric Mood Posing** | Pure-JS outline sampler (2–16 ms per card) locates real contact seams (`head↔body`, `ear↔head`, `tail↔body`, `wing↔shoulder`) directly from F13 path coordinates—no hand-rigging—and rotates parts (±15°) per spread mood (`calm`, `happy`, `scared`, `brave`, `sleepy`). It is literally the exact same fox or dragon across all five spreads, never regenerated. | [`poses/poses.js`](popup-book/poses/poses.js) |
-| **4. Play-First Voiced Part Dialogue & Joint Wiggles** | Tap any named `.part` and it wiggles additively (`WAAPI composite: "add"`) around its real joint while speaking a part-, character-, mood-, and color-aware line both on-screen and aloud via **Gradium Realtime WebSocket TTS** (*"Careful, my baby dragon horns are brand new!"*, *"Ooh! My new ruby red scarf — I love it!"*). | [`book/dialogue.js`](popup-book/book/dialogue.js), [`book/book.js`](popup-book/book/book.js), [`voice/tts.mjs`](popup-book/voice/tts.mjs) |
-| **5. Instant Cross-Spread CIE-Lab Vector Repainting** | Recoloring Pip's scarf or Ember's wing shifts lightness in **CIE Lab** across every matching part cluster (`scarf` + `scarf fringe`, `wing membrane` + `strut` + `spike`), preserving F13's multi-tone shading across all 5 spreads, Dress-Up, and Print Sheets instantaneously with **zero model calls**. | [`src/paperize.js`](popup-book/src/paperize.js), [`book/book.js`](popup-book/book/book.js) |
-| **6. Contour-Fitted Vector Dress-Up & Head-Tilt Sync** | Pre-drawn F13 vector accessories (`crown`, `sun hat`, `daisy`) snap onto the upper contour of a character's head using relative SVG CTM transforms (`art.getCTM().inverse().multiply(anchor.getCTM())`), tilt with every mood pose, weave a gentle mention into the spread prose via Gemini, and get wrapped inside the final A4 outer die-cut line. | [`night/attach.js`](popup-book/night/attach.js), [`night/mention.mjs`](popup-book/night/mention.mjs) |
-| **7. Reversible ~560 ms Moonlit Night Mode (Zero SVG Filters)** | Interpolates every vector part's Lab fill into a moonlit palette (~560 ms) while selectively lighting lanterns, windows, cake candles, and moons, paired with a celestial starfield and night-faded birds—with **zero SVG `<filter>` primitives** and a detached off-DOM pre-built spread pool (~5–9 ms peak turn JS, ~51–76 ms Night↔Day recalc). | [`night/night.js`](popup-book/night/night.js), [`src/paper.css`](popup-book/src/paper.css) |
+| **1. Articulated Brass-Brad Movable Paper Puppets** | Automatically decomposes an F13 character's named `<g>` groups into separate printable limb pieces (`Body`, `Head`, `Wing`, `Tail`), synthesizes hidden neck/hinge overlap tabs so pieces never gap when rotated, stamps 2 mm `Pin A / B / C` brass-brad crosshairs, and prints a miniature Assembly Guide at exact **A4 1:1** millimeter scale. | [`castsheet/puppet.js`](castsheet/puppet.js), [`poses/poses.js`](poses/poses.js) |
+| **2. 1:1 A4 Die-Cut Sheets & Cricut / Laser Cut Files** | Runs a browser geometry pipeline (`Path2D` silhouette → Felzenszwalb–Huttenlocher exact 2D Euclidean Distance Transform → exterior flood-fill removing interior scissor snags → sub-pixel Marching Squares → Taubin smoothing + Ramer–Douglas–Peucker + Centripetal Catmull–Rom cubic Béziers) merged with dashed L-fold stand tabs. Print or save as A4 PDF via browser print dialog, or download the 1:1 SVG / hairline cutting-machine SVG directly. | [`castsheet/castsheet.js`](castsheet/castsheet.js), [`take-home/takehome.js`](take-home/takehome.js) |
+| **3. Zero-Drift Geometric Mood Posing** | Pure-JS outline sampler (2–16 ms per card) locates real contact seams (`head↔body`, `ear↔head`, `tail↔body`, `wing↔shoulder`) directly from F13 path coordinates—no hand-rigging—and rotates parts (±15°) per spread mood (`calm`, `happy`, `scared`, `brave`, `sleepy`). It is literally the exact same fox or dragon across all five spreads, never regenerated. | [`poses/poses.js`](poses/poses.js) |
+| **4. Play-First Voiced Part Dialogue & Joint Wiggles** | Tap any named `.part` and it wiggles additively (`WAAPI composite: "add"`) around its real joint while speaking a part-, character-, mood-, and color-aware line both on-screen and aloud via **Gradium Realtime WebSocket TTS** (*"Careful, my baby dragon horns are brand new!"*, *"Ooh! My new ruby red scarf — I love it!"*). | [`book/dialogue.js`](book/dialogue.js), [`book/book.js`](book/book.js), [`voice/tts.mjs`](voice/tts.mjs) |
+| **5. Instant Cross-Spread CIE-Lab Vector Repainting** | Recoloring Pip's scarf or Ember's wing shifts lightness in **CIE Lab** across every matching part cluster (`scarf` + `scarf fringe`, `wing membrane` + `strut` + `spike`), preserving F13's multi-tone shading across all 5 spreads, Dress-Up, and Print Sheets instantaneously with **zero model calls**. | [`src/paperize.js`](src/paperize.js), [`book/book.js`](book/book.js) |
+| **6. Contour-Fitted Vector Dress-Up & Head-Tilt Sync** | Pre-drawn F13 vector accessories (`crown`, `sun hat`, `daisy`) snap onto the upper contour of a character's head using relative SVG CTM transforms (`art.getCTM().inverse().multiply(anchor.getCTM())`), tilt with every mood pose, weave a gentle mention into the spread prose via Gemini, and get wrapped inside the final A4 outer die-cut line. | [`night/attach.js`](night/attach.js), [`night/mention.mjs`](night/mention.mjs) |
+| **7. Reversible ~560 ms Moonlit Night Mode (Zero SVG Filters)** | Interpolates every vector part's Lab fill into a moonlit palette (~560 ms) while selectively lighting lanterns, windows, cake candles, and moons, paired with a celestial starfield and night-faded birds—with **zero SVG `<filter>` primitives** and a detached off-DOM pre-built spread pool (~5–9 ms peak turn JS, ~51–76 ms Night↔Day recalc). | [`night/night.js`](night/night.js), [`src/paper.css`](src/paper.css) |
 
 ---
 
@@ -72,11 +72,11 @@ Every book open, vector part recolor, part-tap dialogue event, F13 draw latency 
 
 | Partner | Track / Side Challenge | Role in Paper Tales | Key Code & Endpoints |
 |---|---|---|---|
-| **F13 Espresso** | **Primary Track (€2,500)** | Native named-part SVG vector generator for all characters, scenery props, and dress-up accessories (`POST /chat/completions`, `model: "espresso"`). Parallel drawing queue, fallback retries, scenery stripping (`?clean=1`), and 260+ disk-cached SVGs. | [`popup-book/pipeline/f13.mjs`](popup-book/pipeline/f13.mjs), [`parts.mjs`](popup-book/pipeline/parts.mjs), [`night/accessories.mjs`](popup-book/night/accessories.mjs) |
-| **Gradium** | **Best Use of Voice (€500)** | **Gradium Realtime Voice API** primary WebSocket transport (`wss://api.gradium.ai/api/speech/tts`, pooled via `ws-pool.mjs`) with REST fallback, 4 storyteller voices (Abigail, Lydia, Haley, Austin), mood-tuned `padding_bonus` & `temp`, powering both full-page narration and **spoken part-tap character dialogue** (plus Realtime ASR & voice-edit demo at `/voice/`). | [`popup-book/voice/tts.mjs`](popup-book/voice/tts.mjs), [`ws-pool.mjs`](popup-book/voice/ws-pool.mjs), [`asr.mjs`](popup-book/voice/asr.mjs), [`routes.mjs`](popup-book/voice/routes.mjs) |
-| **ClickHouse (`chDB`)** | **Best Build (€500)** | Embedded in-process **ClickHouse `chDB` (`MergeTree`)** event store (`paper_tales.events`) tracking book opens, named-part recolors, part dialogue, F13 cached vs. fresh latency, Gemini plans, and prints—queried live on `/events/` across 5 SQL views (~4 ms per query). | [`popup-book/events/store.mjs`](popup-book/events/store.mjs), [`worker.py`](popup-book/events/worker.py), [`routes.mjs`](popup-book/events/routes.mjs), [`index.html`](popup-book/events/index.html) |
+| **F13 Espresso** | **Primary Track (€2,500)** | Native named-part SVG vector generator for all characters, scenery props, and dress-up accessories (`POST /chat/completions`, `model: "espresso"`). Parallel drawing queue, fallback retries, scenery stripping (`?clean=1`), and 260+ disk-cached SVGs. | [`pipeline/f13.mjs`](pipeline/f13.mjs), [`parts.mjs`](pipeline/parts.mjs), [`night/accessories.mjs`](night/accessories.mjs) |
+| **Gradium** | **Best Use of Voice (€500)** | **Gradium Realtime Voice API** primary WebSocket transport (`wss://api.gradium.ai/api/speech/tts`, pooled via `ws-pool.mjs`) with REST fallback, 4 storyteller voices (Abigail, Lydia, Haley, Austin), mood-tuned `padding_bonus` & `temp`, powering both full-page narration and **spoken part-tap character dialogue** (plus Realtime ASR & voice-edit demo at `/voice/`). | [`voice/tts.mjs`](voice/tts.mjs), [`ws-pool.mjs`](voice/ws-pool.mjs), [`asr.mjs`](voice/asr.mjs), [`routes.mjs`](voice/routes.mjs) |
+| **ClickHouse (`chDB`)** | **Best Build (€500)** | Embedded in-process **ClickHouse `chDB` (`MergeTree`)** event store (`paper_tales.events`) tracking book opens, named-part recolors, part dialogue, F13 cached vs. fresh latency, Gemini plans, and prints—queried live on `/events/` across 5 SQL views (~4 ms per query). | [`events/store.mjs`](events/store.mjs), [`worker.py`](events/worker.py), [`routes.mjs`](events/routes.mjs), [`index.html`](events/index.html) |
 | **Aikido Security** | **Most Secure Build (€1,000)** | Repository-level [`.aikido`](.aikido) policy, continuous GitHub Actions security workflow ([`aikido-security.yml`](.github/workflows/aikido-security.yml)), zero runtime npm dependencies, strict loopback server bind (`127.0.0.1`), path-traversal & HTML-escape hardening, zero wildcard CORS, and zero committed secrets. | [`.aikido`](.aikido), [`.github/workflows/aikido-security.yml`](.github/workflows/aikido-security.yml), [`docs/aikido.md`](docs/aikido.md) |
-| **Google Gemini** | Story Planning & Rewrites | `gemini-3.8-flash` (JSON mode) plans original 5-spread stories from any child's prompt (~10–17 s, reusing 75–90% of cached catalog scenery verbatim; <0.5 s on disk-cached repeats) and minimally weaves added dress-up accessories into spread prose. | [`popup-book/pipeline/planner.mjs`](popup-book/pipeline/planner.mjs), [`night/mention.mjs`](popup-book/night/mention.mjs) |
+| **Google Gemini** | Story Planning & Rewrites | `gemini-3.8-flash` (JSON mode) plans original 5-spread stories from any child's prompt (~10–17 s, reusing 75–90% of cached catalog scenery verbatim; <0.5 s on disk-cached repeats) and minimally weaves added dress-up accessories into spread prose. | [`pipeline/planner.mjs`](pipeline/planner.mjs), [`night/mention.mjs`](night/mention.mjs) |
 
 ---
 
@@ -85,7 +85,7 @@ Every book open, vector part recolor, part-tap dialogue event, F13 draw latency 
 Requires **Node.js ≥ 22** (zero `npm install` needed to run the app!) and **Chrome / Chromium** for CSS 3D `preserve-3d` rendering.
 
 ```bash
-node popup-book/pipeline/server.mjs
+node pipeline/server.mjs
 ```
 
 Open **http://localhost:5190/** (Library & live 3D frontispiece) or jump straight into:
@@ -94,28 +94,28 @@ Open **http://localhost:5190/** (Library & live 3D frontispiece) or jump straigh
 - **ClickHouse Live Event Ledger:** http://localhost:5190/events/
 - **Gradium Realtime Voice Sandbox:** http://localhost:5190/voice/
 
-All **12 starter books** and all **3 dress-up accessories** (`crown`, `hat`, `flower`) are pre-cached on disk in `popup-book/pipeline/cache/` and `popup-book/night/accessories/`, so every starter book opens immediately with **no API keys required**.
+All **12 starter books** and all **3 dress-up accessories** (`crown`, `hat`, `flower`) are pre-cached on disk in `pipeline/cache/` and `night/accessories/`, so every starter book opens immediately with **no API keys required**.
 
 ### Optional Setup: ClickHouse (`chDB`) Event Ledger on a Fresh Clone
 
 To enable the local embedded ClickHouse SQL query screen (`/events/`) on a fresh checkout:
 
 ```bash
-python3 -m venv popup-book/events/.venv
-popup-book/events/.venv/bin/pip install chdb
+python3 -m venv events/.venv
+events/.venv/bin/pip install chdb
 ```
 
 Without `.venv`, the app runs normally and simply skips event persistence.
 
 ### Optional Setup: Live Generation & Voice (`.env`)
 
-Copy [`.env.example`](.env.example) to `.env` (or `popup-book/.env`) to unlock live custom prompt folding and Gradium Realtime voice:
+Copy [`.env.example`](.env.example) to `.env` (or `.env`) to unlock live custom prompt folding and Gradium Realtime voice:
 
 | Variable | File | Unlocks |
 |---|---|---|
 | `ESPRESSO_API_KEY`, `ESPRESSO_BASE_URL` | `.env` | Live F13 Espresso SVG drawing for unseen prompt heroes & props (~15–40 s parallel draw; typical custom book ~45–60 s end-to-end) |
-| `GOOGLE_AI_STUDIO` (or `GEMINI_API_KEY`) | `popup-book/.env` | Live Gemini 5-spread story planning (~10–17 s; cached repeats <0.5 s) & accessory text mentions |
-| `GRADIUM_API_TOKEN` | `popup-book/.env` | Live Gradium Realtime WebSocket narration & spoken part dialogue (`wss://api.gradium.ai/api/speech/tts`) |
+| `GOOGLE_AI_STUDIO` (or `GEMINI_API_KEY`) | `.env` | Live Gemini 5-spread story planning (~10–17 s; cached repeats <0.5 s) & accessory text mentions |
+| `GRADIUM_API_TOKEN` | `.env` | Live Gradium Realtime WebSocket narration & spoken part dialogue (`wss://api.gradium.ai/api/speech/tts`) |
 
 ### Verification & Security Scripts
 
@@ -155,7 +155,7 @@ npm run verify           # Headless end-to-end check against running :5190 serve
 
 ---
 
-## API Reference (`popup-book/pipeline/server.mjs`)
+## API Reference (`pipeline/server.mjs`)
 
 | Method & Endpoint | Description |
 |---|---|
@@ -182,19 +182,19 @@ npm run verify           # Headless end-to-end check against running :5190 serve
 ├── docs/
 │   ├── aikido.md                          # Aikido Security setup & local pre-scan runbook
 │   └── screenshots/                       # Compressed showcase captures (01..09)
-└── popup-book/                            # Zero-dependency Paper Tales web app & Node server
-    ├── index.html & landing/              # Live 3D open-book landing frontispiece & 12-book library
-    ├── book/                              # 3D paper theatre reader, semantic dialogue & vector magic
-    ├── src/                               # Paper style engine (CIE-Lab harmonise) & 7 world themes
-    ├── poses/                             # Pure-JS SVG outline joint finder, mood poses & wiggles
-    ├── night/                             # Reversible Lab moonlight engine & contour-fitted dress-up
-    ├── polish/                            # 3D cloth hardcover, "The End" spread, WebAudio paper SFX
-    ├── castsheet/                         # 2D EDT + Marching Squares A4 cut-out, Cricut SVG & puppet engine
-    ├── take-home/                         # In-book print overlay & puppet/stand-up export bridge
-    ├── pipeline/                          # Loopback Node server, F13 Espresso client, Gemini planner, 12 starters & SVG cache
-    ├── voice/                             # Gradium Realtime WS TTS/ASR & mood-tuned storyteller client
-    ├── events/                            # Embedded ClickHouse (chDB) MergeTree store & /events/ SQL view
-    └── submission/                        # Hackathon form copy, stage demo script & submission checklist
+└──                             # Zero-dependency Paper Tales web app & Node server
+├── index.html & landing/              # Live 3D open-book landing frontispiece & 12-book library
+├── book/                              # 3D paper theatre reader, semantic dialogue & vector magic
+├── src/                               # Paper style engine (CIE-Lab harmonise) & 7 world themes
+├── poses/                             # Pure-JS SVG outline joint finder, mood poses & wiggles
+├── night/                             # Reversible Lab moonlight engine & contour-fitted dress-up
+├── polish/                            # 3D cloth hardcover, "The End" spread, WebAudio paper SFX
+├── castsheet/                         # 2D EDT + Marching Squares A4 cut-out, Cricut SVG & puppet engine
+├── take-home/                         # In-book print overlay & puppet/stand-up export bridge
+├── pipeline/                          # Loopback Node server, F13 Espresso client, Gemini planner, 12 starters & SVG cache
+├── voice/                             # Gradium Realtime WS TTS/ASR & mood-tuned storyteller client
+├── events/                            # Embedded ClickHouse (chDB) MergeTree store & /events/ SQL view
+└── submission/                        # Hackathon form copy, stage demo script & submission checklist
 ```
 
 ---

@@ -1,6 +1,6 @@
 // Screenshot the style test in headless Chromium. Usage: node shot.mjs <name> "<query string>" [mouseX,mouseY,clickPart]
 import { createRequire } from "node:module";
-const require = createRequire(new URL("../../package.json", import.meta.url));
+const require = createRequire(new URL("../package.json", import.meta.url));
 const puppeteer = require("puppeteer-core");
 const [, , name = "page", query = "", click] = process.argv;
 const browser = await puppeteer.launch({ executablePath: "/usr/bin/chromium", args: ["--no-sandbox", "--enable-gpu-rasterization"], defaultViewport: { width: 1440, height: 900, deviceScaleFactor: 1 } });

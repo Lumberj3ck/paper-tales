@@ -1,18 +1,18 @@
 # Aikido Security Setup & Hygiene Report — Paper Tales
 
-Paper Tales is built with **zero runtime npm dependencies** (`node popup-book/pipeline/server.mjs` uses Node.js ≥ 22 built-ins only), binds strictly to loopback (`127.0.0.1` by default), isolates all third-party API keys on the server side, and ships ready-to-run **Aikido Security** repository config and GitHub Actions automation.
+Paper Tales is built with **zero runtime npm dependencies** (`node pipeline/server.mjs` uses Node.js ≥ 22 built-ins only), binds strictly to loopback (`127.0.0.1` by default), isolates all third-party API keys on the server side, and ships ready-to-run **Aikido Security** repository config and GitHub Actions automation.
 
 ## What Is Configured in This Repo
 
 1. **[`.aikido`](../.aikido)** — Official Aikido YAML repository policy:
-   - Strictly scans all production JavaScript, Python, HTML, and CSS under `popup-book/`.
+   - Strictly scans all production JavaScript, Python, HTML, and CSS under ``.
    - Excludes only local runtime caches (`pipeline/cache`, `voice/cache`, `events/data`), virtualenvs (`events/.venv`), and rendered screenshots (`docs/screenshots`).
 2. **[`.github/workflows/aikido-security.yml`](../.github/workflows/aikido-security.yml)** — Continuous security workflow:
    - **Gitleaks secret scan** on the repository working tree.
    - **Static security hygiene check** verifying zero hardcoded API secrets, zero `0.0.0.0` server binds, and zero wildcard `Access-Control-Allow-Origin: *` headers across all JS/Python files.
    - **Dependency audit** (`npm audit`).
    - **Aikido Local Scanner job** (`aikidosecurity/local-scanner:latest`) activated automatically when `AIKIDO_API_KEY` is added to GitHub Actions secrets.
-3. **Hardening applied across the Paper Tales server (`popup-book/pipeline/server.mjs`, `voice/routes.mjs`, `events/routes.mjs`):**
+3. **Hardening applied across the Paper Tales server (`pipeline/server.mjs`, `voice/routes.mjs`, `events/routes.mjs`):**
    - Strict loopback default bind (`HOST = process.env.HOST || "127.0.0.1"`).
    - Path-traversal guard (`normalize(join(ROOT, rel))` + prefix assertion + dotfile rejection) and HTML-escaped directory listings.
    - Same-origin serving with `X-Content-Type-Options: nosniff` (zero wildcard CORS `*`).

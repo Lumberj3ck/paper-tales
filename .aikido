@@ -1,15 +1,15 @@
 # Aikido Security repository configuration for Paper Tales
 # Docs: https://help.aikido.dev/code-scanning/excluding-files-and-folders
 #
-# All production source code (popup-book/book, landing, src, poses, night, polish,
+# All production source code (book, landing, src, poses, night, polish,
 # castsheet, take-home, pipeline, voice, events) remains strictly scanned.
 # Only local runtime caches, Python virtualenvs, and generated media are excluded.
 
 exclude:
   paths:
     - node_modules
-    - popup-book/events/.venv
-    - popup-book/events/data
-    - popup-book/voice/cache
-    - popup-book/pipeline/cache
+    - events/.venv
+    - events/data
+    - voice/cache
+    - pipeline/cache
     - docs/screenshots

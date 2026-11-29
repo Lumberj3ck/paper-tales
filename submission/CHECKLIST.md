@@ -12,13 +12,13 @@
 
 | Requirement | Status | Action |
 |---|---|---|
-| Fresh build (28–29 Nov 2026) | **DONE** | Entire Paper Tales app freshly built in `popup-book/`. |
+| Fresh build (28–29 Nov 2026) | **DONE** | Entire Paper Tales app freshly built in ``. |
 | Team size ≤ 5 members | **READY** | Fill member names & emails in submission form. |
 | **≥ 4 Partner Technologies integrated** | **DONE (4+ Live)** | **1. F13 Espresso** (Live) · **2. Gradium Realtime Voice WS** (Live) · **3. ClickHouse `chDB`** (Live) · **4. Aikido Security** (In-repo config, CI workflow, security hardening & local pre-scan done — attach dashboard screenshot) · **5. Google Gemini** (Live). |
 | **Public GitHub repository** with clear `README.md`, screenshots & API docs | **READY TO PUSH** | Clean repo root `README.md`, 9 high-DPI showcase screenshots in `docs/screenshots/`, `.env.example`, zero secrets committed. Push to public GitHub repo and verify link in incognito. |
 | **Aikido Security final report screenshot** *(€1,000 Side Prize)* | **ACTION FOR LEAD** | Connect public GitHub repo at `app.aikido.dev` (2 min, Free Developer plan) OR run `aikido-local-scanner` with `AIKIDO_API_KEY`, then attach clean report screenshot to submission form. |
-| **2-minute demo video** (Loom / public link) | **ACTION FOR LEAD** | Follow `popup-book/submission/DEMO_SCRIPT.md`; record after restarting `node popup-book/pipeline/server.mjs` so `:5190` serves all 12 updated animal-first books. |
-| **Submission form text & track opt-in** | **READY TO PASTE** | Final copy ready in `popup-book/submission/SUBMISSION.md`. Opt into **F13 — Interactive Graphics** + **Gradium**, **ClickHouse**, and **Aikido** side challenges. |
+| **2-minute demo video** (Loom / public link) | **ACTION FOR LEAD** | Follow `submission/DEMO_SCRIPT.md`; record after restarting `node pipeline/server.mjs` so `:5190` serves all 12 updated animal-first books. |
+| **Submission form text & track opt-in** | **READY TO PASTE** | Final copy ready in `submission/SUBMISSION.md`. Opt into **F13 — Interactive Graphics** + **Gradium**, **ClickHouse**, and **Aikido** side challenges. |
 
 ---
 

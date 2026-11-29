@@ -9,7 +9,7 @@ import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { hashPrompt } from "../pipeline/f13.mjs";
 
-const require = createRequire(new URL("../../package.json", import.meta.url));
+const require = createRequire(new URL("../package.json", import.meta.url));
 const puppeteer = require("puppeteer-core");
 
 const DIR = fileURLToPath(new URL("./", import.meta.url));

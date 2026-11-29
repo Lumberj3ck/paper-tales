@@ -6,9 +6,9 @@ Lead with the physical paper cut-outs, articulated split-pin puppets, and zero-d
 
 ## Pre-Stage Checklist (5 minutes before walking up)
 
-- Server running locally: `node popup-book/pipeline/server.mjs` (`http://localhost:5190`).
+- Server running locally: `node pipeline/server.mjs` (`http://localhost:5190`).
 - Chrome open at `http://localhost:5190/` (1440×900 or 16:9, sound up for Gradium Realtime narration).
-- Verify all 12 heirloom starter books are cached (instant open, 0 waits) and Pip's narration WAVs are warmed in `popup-book/voice/cache/`.
+- Verify all 12 heirloom starter books are cached (instant open, 0 waits) and Pip's narration WAVs are warmed in `voice/cache/`.
 - Have **pre-printed cut-and-folded Pip (red scarf + crown)** AND a **brass-brad articulated Ember the Dragon paper puppet** in hand to pass to judges.
 - Keep a second tab ready on `http://localhost:5190/events/` (live ClickHouse `chDB` SQL ledger).
 

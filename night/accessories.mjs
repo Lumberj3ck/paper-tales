@@ -54,7 +54,7 @@ export async function ensureAccessories({ names = Object.keys(ACCESSORIES), forc
 /** Render accessory SVGs to PNGs in night/out/ for visual inspection. */
 export async function renderPreviews(names = Object.keys(ACCESSORIES)) {
   mkdirSync(OUT_DIR, { recursive: true });
-  const require = createRequire(new URL("../../package.json", import.meta.url));
+  const require = createRequire(new URL("../package.json", import.meta.url));
   const puppeteer = require("puppeteer-core");
   const browser = await puppeteer.launch({
     executablePath: "/usr/bin/chromium",

@@ -1,7 +1,7 @@
 // Drive the book headless: shoot each page, a mid-turn frame, and a recolour carried to the next page.
 // Needs the pipeline server: node pipeline/server.mjs  (port 5190). Usage: node book/shot.mjs [starter] [twist]
 import { createRequire } from "node:module";
-const require = createRequire(new URL("../../package.json", import.meta.url));
+const require = createRequire(new URL("../package.json", import.meta.url));
 const puppeteer = require("puppeteer-core");
 const [, , starter = "pip", twist = ""] = process.argv;
 const out = new URL("./shots/", import.meta.url).pathname;
