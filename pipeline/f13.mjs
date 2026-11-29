@@ -1,4 +1,4 @@
-// F13 Espresso client: one shared queue (max 2 in flight, starts >= 700 ms apart), retries on 429/5xx,
+// F13 Espresso client: one shared high-throughput queue (up to 12 in flight), retries on 429/5xx,
 // and a disk cache keyed by sha256(prompt) in ./cache/<hash>.svg. The API key is never printed or logged.
 import { createHash } from "node:crypto";
 import { readFileSync, existsSync, mkdirSync } from "node:fs";
@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 export const CACHE_DIR = fileURLToPath(new URL("./cache/", import.meta.url));
 const ENV_FILES = ["../../.env", "../.env"].map(p => fileURLToPath(new URL(p, import.meta.url))); // f13-vector-game/.env (F13), popup-book/.env (Google)
-const MAX_IN_FLIGHT = 2, GAP_MS = 700, TIMEOUT_MS = 300_000, MAX_ATTEMPTS = 6;
+const MAX_IN_FLIGHT = 12, GAP_MS = 80, TIMEOUT_MS = 300_000, MAX_ATTEMPTS = 6;
 
 // ---------- env: ../.env merged into process.env (never overrides, never logged) ----------
 let envLoaded = false;
