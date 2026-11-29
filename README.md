@@ -127,6 +127,14 @@ Click **API Keys** in the top bar (or inside the Book Studio modal) to paste key
 | `GOOGLE_AI_STUDIO` (or `GEMINI_API_KEY`) | `.env` | Live Gemini 5-spread story planning (~10–17 s; cached repeats <0.5 s) & accessory text mentions |
 | `GRADIUM_API_TOKEN` | `.env` | Live Gradium Realtime WebSocket narration & spoken part dialogue (`wss://api.gradium.ai/api/speech/tts`) |
 
+### How Long Does a New Story Take?
+
+| Scenario | Typical Time | What Happens |
+|---|---|---|
+| **12 starter books & previously generated stories** | **Instant (< 0.5 s)** | Loads directly from the local SVG & story disk cache (`99.5%` cache hit rate). |
+| **Brand-new story from a custom prompt** | **~45–60 s end-to-end** | **1.** Gemini plans the 5-spread story (~10–17 s), reusing 75–90% of cached catalog scenery verbatim.<br>**2.** F13 Espresso draws the 2–4 brand-new cast/hero SVGs **in parallel** (up to 12 in flight, ~24 s median / 15–40 s wall-clock) and pops each character onto the stage as soon as it arrives. |
+| **Repeating the same custom prompt** | **Instant (< 0.5 s)** | Served directly from `pipeline/cache/stories/` + `pipeline/cache/`. |
+
 ### Verification & Security Scripts
 
 ```bash
