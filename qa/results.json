@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-29T00:47:50.681Z",
+  "timestamp": "2026-11-29T00:53:11.087Z",
   "suites": {
     "B": {
       "cleanTurnMs": 1315,
@@ -1467,6 +1467,845 @@
           }
         ]
       }
+    },
+    "E": {
+      "afterNightMidTurn": {
+        "night": true,
+        "page": 1,
+        "bookHasNight": true,
+        "rootHasNight": true,
+        "cardNightAmounts": [
+          {
+            "asset": "ground",
+            "nightAmount": "1"
+          },
+          {
+            "asset": "hills",
+            "nightAmount": "1"
+          },
+          {
+            "asset": "grass",
+            "nightAmount": "1"
+          },
+          {
+            "asset": "grass",
+            "nightAmount": "1"
+          },
+          {
+            "asset": "fir",
+            "nightAmount": "1"
+          },
+          {
+            "asset": "owl",
+            "nightAmount": "1"
+          },
+          {
+            "asset": "pip",
+            "nightAmount": "1"
+          }
+        ]
+      },
+      "afterDayMidTurn": {
+        "night": false,
+        "page": 2,
+        "bookHasNight": false,
+        "cardNightAmounts": [
+          {
+            "asset": "ground",
+            "nightAmount": "none"
+          },
+          {
+            "asset": "hills",
+            "nightAmount": "none"
+          },
+          {
+            "asset": "grass",
+            "nightAmount": "none"
+          },
+          {
+            "asset": "grass",
+            "nightAmount": "none"
+          },
+          {
+            "asset": "fir",
+            "nightAmount": "none"
+          },
+          {
+            "asset": "bridge",
+            "nightAmount": "none"
+          },
+          {
+            "asset": "pip",
+            "nightAmount": "none"
+          }
+        ]
+      },
+      "nightRecolorTest": {
+        "scarfBeforeNightRecolor": [
+          {
+            "fill": "#344570",
+            "dayFill": "#746395",
+            "nightFill": "#344570"
+          },
+          {
+            "fill": "#354570",
+            "dayFill": "#756396",
+            "nightFill": "#354570"
+          },
+          {
+            "fill": "#344570",
+            "dayFill": "#736396",
+            "nightFill": "#344570"
+          }
+        ],
+        "scarfDuringNight": [
+          {
+            "fill": "#a3412c",
+            "dayFill": "#746395",
+            "nightFill": "#344570"
+          },
+          {
+            "fill": "#a3412c",
+            "dayFill": "#756396",
+            "nightFill": "#354570"
+          },
+          {
+            "fill": "#a3412c",
+            "dayFill": "#736396",
+            "nightFill": "#344570"
+          }
+        ],
+        "scarfAfterDayRestore": [
+          {
+            "fill": "#a3412c",
+            "dayFill": "#a3412c",
+            "nightFill": "#924b44"
+          },
+          {
+            "fill": "#a3412c",
+            "dayFill": "#a3412c",
+            "nightFill": "#924b44"
+          },
+          {
+            "fill": "#a3412c",
+            "dayFill": "#a3412c",
+            "nightFill": "#924b44"
+          }
+        ]
+      },
+      "pipLightParts": {
+        "pip": [],
+        "owl": [],
+        "bridge": [],
+        "fir": [],
+        "mushrooms": []
+      },
+      "afterRapidNightToggle": {
+        "night": false,
+        "bookHasNight": false,
+        "cardNightAmounts": [
+          {
+            "asset": "ground",
+            "amt": "0"
+          },
+          {
+            "asset": "hills",
+            "amt": "0"
+          },
+          {
+            "asset": "grass",
+            "amt": "0"
+          },
+          {
+            "asset": "grass",
+            "amt": "0"
+          },
+          {
+            "asset": "fir",
+            "amt": "0"
+          },
+          {
+            "asset": "bridge",
+            "amt": "0"
+          },
+          {
+            "asset": "pip",
+            "amt": "0"
+          }
+        ]
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarns": [],
+        "pageErrors": [],
+        "failedReqs": [],
+        "badStatuses": []
+      }
+    },
+    "F": {
+      "concurrentDoubleCrown": {
+        "accessoriesArrayLen": 2,
+        "accessoriesKinds": [
+          "pip:crown",
+          "pip:crown"
+        ],
+        "domCrowns": 1,
+        "text": "Pip the little fox, wearing her tiny crown, lived at the edge of the Whispering Wood. Every evening she counted the red toadstools on her way home."
+      },
+      "sequentialDoubleCrownNoop": true,
+      "stackedThreeAccessories": {
+        "accessories": [
+          "crown",
+          "crown",
+          "hat",
+          "flower"
+        ],
+        "text": "Pip the little fox, wearing her tiny crown, a little flower, and warm little hat, lived at the edge of the Whispering Wood. Every evening she counted the red toadstools on her way home.",
+        "domGroups": [
+          "crown",
+          "hat",
+          "flower"
+        ]
+      },
+      "accessoryAppearAfterTurnMs": 2400,
+      "mentionMidTurnRace": {
+        "p2TextBefore": "One morning, Old Owl brought exciting news: tea and honey cake on the other side of the river! Pip packed her satchel and skipped along the path.",
+        "p3TextAfter": {
+          "page": 2,
+          "displayedText": "One morning, Old Owl, wearing her little crown, brought exciting news: tea and honey cake on the other side of the river! Pip packed her satchel and skipped along the path.",
+          "expectedP3Text": "But the only way across was the wobbly bridge. It creaked and it swayed, and Pip's little paws froze."
+        }
+      },
+      "crownRecolorPersists": [
+        "#deaf38",
+        "#ddaf36",
+        "#d8a933",
+        "#deaf3a",
+        "#c8c7d1",
+        "#efcf84",
+        "#e3bb52",
+        "#e3b53b",
+        "#c4c6cf",
+        "#e0b23e",
+        "#ddaf3c",
+        "#c9c9d1",
+        "#bdbdc7",
+        "#cbcbd4",
+        "#bfc0cb",
+        "#e1b33b",
+        "#e0b23b",
+        "#c9cad1",
+        "#cbccd3",
+        "#deaf3a",
+        "#c9c9cf",
+        "#c9c9d1",
+        "#c8c9d1",
+        "#e1b53e",
+        "#e1b43a",
+        "#e3b73f",
+        "#e4bb4a",
+        "#e3b849",
+        "#c8c9d0",
+        "#cbcad2",
+        "#e1b540",
+        "#cccdd4",
+        "#c8c7cf",
+        "#c9cad2",
+        "#c6c7ce",
+        "#dfb13a",
+        "#e2b740",
+        "#dfb143",
+        "#bdbfc6",
+        "#c6c6cc",
+        "#babbc4",
+        "#cccdd4",
+        "#c9c9cf",
+        "#cecdd3",
+        "#e1b347",
+        "#cdcdd4",
+        "#dcb041",
+        "#cecdd3",
+        "#ccccd1",
+        "#cbc7cc",
+        "#cecdd4",
+        "#cbc8cd",
+        "#cdcdd4",
+        "#ccccd3",
+        "#ceced2",
+        "#cccbd1",
+        "#cecdd2",
+        "#cfced4",
+        "#ceccd1",
+        "#cecdd2",
+        "#cfcfd5",
+        "#cbc6c6",
+        "#cbc8cd",
+        "#cfcfd6",
+        "#cfcfd5",
+        "#cdcacd",
+        "#c6c6cd",
+        "#cfcfd7",
+        "#cdcdd3",
+        "#c6c6cf",
+        "#d1ab95",
+        "#cecdd1",
+        "#e4d9d7",
+        "#c2c4cc",
+        "#e8c057",
+        "#e4d6d2",
+        "#e3d6d4",
+        "#cecdd2",
+        "#cccad1",
+        "#dccaba",
+        "#c5c5cc",
+        "#ccccd1",
+        "#ceccd2",
+        "#cfcdd1",
+        "#c5c9d1",
+        "#c1c4ca",
+        "#e4bb43",
+        "#cccccd",
+        "#cecfd4",
+        "#e5d9d2"
+      ],
+      "logs": {
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ],
+        "consoleWarns": [],
+        "pageErrors": [],
+        "failedReqs": [],
+        "badStatuses": [
+          {
+            "url": "http://localhost:5190/favicon.ico",
+            "status": 404,
+            "method": "GET"
+          }
+        ]
+      }
+    },
+    "G": {
+      "afterSwitchToBramble": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "fit": "0.8333333333333334",
+        "page": 2,
+        "pagesTotal": 5,
+        "title": "Bramble and the Fallen Star",
+        "night": false,
+        "bookClasses": [
+          "book"
+        ],
+        "leafActive": [],
+        "status": "",
+        "barOverflow": false,
+        "bar": {
+          "x": 216,
+          "y": 840,
+          "w": 1008,
+          "h": 46,
+          "r": 1224,
+          "b": 886
+        },
+        "prev": {
+          "x": 22,
+          "y": 423,
+          "w": 54,
+          "h": 54,
+          "r": 76,
+          "b": 477
+        },
+        "next": {
+          "x": 1364,
+          "y": 423,
+          "w": 54,
+          "h": 54,
+          "r": 1418,
+          "b": 477
+        },
+        "bookRect": {
+          "x": 104,
+          "y": 318,
+          "w": 1233,
+          "h": 551,
+          "r": 1336,
+          "b": 869
+        },
+        "text": {
+          "x": 200,
+          "y": 679,
+          "w": 447,
+          "h": 83,
+          "r": 648,
+          "b": 762
+        },
+        "plate": {
+          "x": 902,
+          "y": 775,
+          "w": 352,
+          "h": 41,
+          "r": 1255,
+          "b": 815
+        },
+        "titleRect": {
+          "x": 236,
+          "y": 634,
+          "w": 0,
+          "h": 0,
+          "r": 236,
+          "b": 634
+        },
+        "folioL": {
+          "x": 179,
+          "y": 820,
+          "w": 13,
+          "h": 17,
+          "r": 193,
+          "b": 837
+        },
+        "folioR": {
+          "x": 1248,
+          "y": 820,
+          "w": 12,
+          "h": 17,
+          "r": 1261,
+          "b": 837
+        },
+        "textOverflow": false,
+        "pickerOpen": false,
+        "picker": null,
+        "pickerOffscreen": false,
+        "cardCount": 8,
+        "cards": [
+          {
+            "asset": "ground",
+            "flat": true,
+            "pending": false,
+            "parts": 1,
+            "rect": {
+              "x": 202,
+              "y": 326,
+              "w": 1035,
+              "h": 295
+            }
+          },
+          {
+            "asset": "hills",
+            "flat": false,
+            "pending": false,
+            "parts": 3,
+            "rect": {
+              "x": 272,
+              "y": 224,
+              "w": 894,
+              "h": 152
+            }
+          },
+          {
+            "asset": "grass",
+            "flat": false,
+            "pending": false,
+            "parts": 55,
+            "rect": {
+              "x": 1014,
+              "y": 527,
+              "w": 227,
+              "h": 120
+            }
+          },
+          {
+            "asset": "grass",
+            "flat": false,
+            "pending": false,
+            "parts": 55,
+            "rect": {
+              "x": 244,
+              "y": 497,
+              "w": 166,
+              "h": 87
+            }
+          },
+          {
+            "asset": "fir",
+            "flat": false,
+            "pending": false,
+            "parts": 49,
+            "rect": {
+              "x": 819,
+              "y": 221,
+              "w": 250,
+              "h": 209
+            }
+          },
+          {
+            "asset": "moon",
+            "flat": false,
+            "pending": false,
+            "parts": 7,
+            "rect": {
+              "x": 433,
+              "y": 275,
+              "w": 200,
+              "h": 134
+            }
+          },
+          {
+            "asset": "star",
+            "flat": false,
+            "pending": false,
+            "parts": 7,
+            "rect": {
+              "x": 653,
+              "y": 477,
+              "w": 100,
+              "h": 75
+            }
+          },
+          {
+            "asset": "bramble",
+            "flat": false,
+            "pending": false,
+            "parts": 15,
+            "rect": {
+              "x": 739,
+              "y": 439,
+              "w": 274,
+              "h": 136
+            }
+          }
+        ]
+      },
+      "readStillOnAfterSwitch": true,
+      "afterMidTurnSwitchToLulu": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "fit": "0.8333333333333334",
+        "page": 3,
+        "pagesTotal": 5,
+        "title": "Lulu's Little Boat",
+        "night": false,
+        "bookClasses": [
+          "book"
+        ],
+        "leafActive": [],
+        "status": "",
+        "barOverflow": false,
+        "bar": {
+          "x": 216,
+          "y": 840,
+          "w": 1008,
+          "h": 46,
+          "r": 1224,
+          "b": 886
+        },
+        "prev": {
+          "x": 22,
+          "y": 423,
+          "w": 54,
+          "h": 54,
+          "r": 76,
+          "b": 477
+        },
+        "next": {
+          "x": 1364,
+          "y": 423,
+          "w": 54,
+          "h": 54,
+          "r": 1418,
+          "b": 477
+        },
+        "bookRect": {
+          "x": 104,
+          "y": 318,
+          "w": 1233,
+          "h": 551,
+          "r": 1336,
+          "b": 869
+        },
+        "text": {
+          "x": 200,
+          "y": 679,
+          "w": 447,
+          "h": 83,
+          "r": 648,
+          "b": 762
+        },
+        "plate": {
+          "x": 1029,
+          "y": 775,
+          "w": 226,
+          "h": 41,
+          "r": 1255,
+          "b": 815
+        },
+        "titleRect": {
+          "x": 236,
+          "y": 634,
+          "w": 0,
+          "h": 0,
+          "r": 236,
+          "b": 634
+        },
+        "folioL": {
+          "x": 179,
+          "y": 820,
+          "w": 13,
+          "h": 17,
+          "r": 192,
+          "b": 837
+        },
+        "folioR": {
+          "x": 1248,
+          "y": 820,
+          "w": 12,
+          "h": 17,
+          "r": 1261,
+          "b": 837
+        },
+        "textOverflow": false,
+        "pickerOpen": false,
+        "picker": null,
+        "pickerOffscreen": false,
+        "cardCount": 9,
+        "cards": [
+          {
+            "asset": "ground",
+            "flat": true,
+            "pending": false,
+            "parts": 1,
+            "rect": {
+              "x": 202,
+              "y": 326,
+              "w": 1035,
+              "h": 295
+            }
+          },
+          {
+            "asset": "hills",
+            "flat": false,
+            "pending": false,
+            "parts": 3,
+            "rect": {
+              "x": 272,
+              "y": 224,
+              "w": 894,
+              "h": 152
+            }
+          },
+          {
+            "asset": "fir",
+            "flat": false,
+            "pending": false,
+            "parts": 49,
+            "rect": {
+              "x": 226,
+              "y": 220,
+              "w": 255,
+              "h": 197
+            }
+          },
+          {
+            "asset": "fir",
+            "flat": false,
+            "pending": false,
+            "parts": 49,
+            "rect": {
+              "x": 975,
+              "y": 234,
+              "w": 238,
+              "h": 192
+            }
+          },
+          {
+            "asset": "grass",
+            "flat": false,
+            "pending": false,
+            "parts": 55,
+            "rect": {
+              "x": 1011,
+              "y": 526,
+              "w": 229,
+              "h": 121
+            }
+          },
+          {
+            "asset": "grass",
+            "flat": false,
+            "pending": false,
+            "parts": 55,
+            "rect": {
+              "x": 244,
+              "y": 498,
+              "w": 164,
+              "h": 84
+            }
+          },
+          {
+            "asset": "lighthouse",
+            "flat": false,
+            "pending": false,
+            "parts": 42,
+            "rect": {
+              "x": 830,
+              "y": 159,
+              "w": 186,
+              "h": 274
+            }
+          },
+          {
+            "asset": "boat",
+            "flat": false,
+            "pending": false,
+            "parts": 45,
+            "rect": {
+              "x": 466,
+              "y": 412,
+              "w": 474,
+              "h": 102
+            }
+          },
+          {
+            "asset": "lulu",
+            "flat": false,
+            "pending": false,
+            "parts": 33,
+            "rect": {
+              "x": 394,
+              "y": 418,
+              "w": 233,
+              "h": 155
+            }
+          }
+        ]
+      },
+      "luluTurnAfterMidTurnSwitch": {
+        "before": 3,
+        "after": 4
+      },
+      "resizeResults": [
+        {
+          "viewport": "1280x720",
+          "fit": "0.6666666666666666",
+          "barOverflow": false,
+          "bar": {
+            "x": 136,
+            "y": 660,
+            "w": 1008,
+            "h": 46,
+            "r": 1144,
+            "b": 706
+          },
+          "pickerOpen": true,
+          "pickerOffscreen": true,
+          "picker": {
+            "x": 1046,
+            "y": 116,
+            "w": 240,
+            "h": 180,
+            "r": 1286,
+            "b": 297
+          }
+        },
+        {
+          "viewport": "1024x768",
+          "fit": "0.6666666666666666",
+          "barOverflow": false,
+          "bar": {
+            "x": 8,
+            "y": 708,
+            "w": 1008,
+            "h": 46,
+            "r": 1016,
+            "b": 754
+          },
+          "pickerOpen": true,
+          "pickerOffscreen": true,
+          "picker": {
+            "x": 1046,
+            "y": 117,
+            "w": 240,
+            "h": 180,
+            "r": 1286,
+            "b": 296
+          }
+        },
+        {
+          "viewport": "860x620",
+          "fit": "0.624390243902439",
+          "barOverflow": true,
+          "bar": {
+            "x": -74,
+            "y": 560,
+            "w": 1008,
+            "h": 46,
+            "r": 934,
+            "b": 606
+          },
+          "pickerOpen": true,
+          "pickerOffscreen": true,
+          "picker": {
+            "x": 1046,
+            "y": 117,
+            "w": 240,
+            "h": 180,
+            "r": 1286,
+            "b": 296
+          }
+        },
+        {
+          "viewport": "1440x900",
+          "fit": "0.8333333333333334",
+          "barOverflow": false,
+          "bar": {
+            "x": 216,
+            "y": 840,
+            "w": 1008,
+            "h": 46,
+            "r": 1224,
+            "b": 886
+          },
+          "pickerOpen": true,
+          "pickerOffscreen": false,
+          "picker": {
+            "x": 1046,
+            "y": 117,
+            "w": 240,
+            "h": 180,
+            "r": 1286,
+            "b": 296
+          }
+        }
+      ],
+      "logs": {
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ],
+        "consoleWarns": [],
+        "pageErrors": [],
+        "failedReqs": [
+          {
+            "url": "http://localhost:5190/api/narrate/stream",
+            "method": "POST",
+            "err": "net::ERR_ABORTED"
+          },
+          {
+            "url": "http://localhost:5190/api/narrate/stream",
+            "method": "POST",
+            "err": "net::ERR_ABORTED"
+          }
+        ],
+        "badStatuses": [
+          {
+            "url": "http://localhost:5190/favicon.ico",
+            "status": 404,
+            "method": "GET"
+          }
+        ]
+      }
     }
   },
   "anomalies": [
@@ -1509,6 +2348,122 @@
         "ok": false,
         "error": "Error: utterance is required",
         "status": "“”…"
+      }
+    },
+    {
+      "suite": "E",
+      "msg": "Pip starter has ZERO lamp/window/light parts across all assets (PLAN.md §9 says 'windows glow')",
+      "data": {
+        "pip": [],
+        "owl": [],
+        "bridge": [],
+        "fir": [],
+        "mushrooms": []
+      }
+    },
+    {
+      "suite": "F",
+      "msg": "Race condition: concurrent giveAccessory('pip','head','crown') pushed DUPLICATE entries & double-rewrote text!",
+      "data": {
+        "accessoriesArrayLen": 2,
+        "accessoriesKinds": [
+          "pip:crown",
+          "pip:crown"
+        ],
+        "domCrowns": 1,
+        "text": "Pip the little fox, wearing her tiny crown, lived at the edge of the Whispering Wood. Every evening she counted the red toadstools on her way home."
+      }
+    },
+    {
+      "suite": "F",
+      "msg": "Accessories take ~2400ms AFTER turn() resolves to pop onto Pip on the new page (visible naked Pip gap)!",
+      "data": {
+        "firstSeen": {
+          "t": 2400,
+          "cnt": 3
+        }
+      }
+    },
+    {
+      "suite": "F",
+      "msg": "CRITICAL: giveAccessory() while turning page overwrites the NEW page's text with the OLD page's text!",
+      "data": {
+        "page": 2,
+        "displayedText": "One morning, Old Owl, wearing her little crown, brought exciting news: tea and honey cake on the other side of the river! Pip packed her satchel and skipped along the path.",
+        "expectedP3Text": "But the only way across was the wobbly bridge. It creaked and it swayed, and Pip's little paws froze."
+      }
+    },
+    {
+      "suite": "G",
+      "msg": "Switching starter opened on page 3 instead of page 1 (stale ?page=3 query param!)",
+      "data": {
+        "page": 2
+      }
+    },
+    {
+      "suite": "G",
+      "msg": "Resize to 1280x720: barOverflow=false, pickerOffscreen=true",
+      "data": {
+        "bar": {
+          "x": 136,
+          "y": 660,
+          "w": 1008,
+          "h": 46,
+          "r": 1144,
+          "b": 706
+        },
+        "picker": {
+          "x": 1046,
+          "y": 116,
+          "w": 240,
+          "h": 180,
+          "r": 1286,
+          "b": 297
+        }
+      }
+    },
+    {
+      "suite": "G",
+      "msg": "Resize to 1024x768: barOverflow=false, pickerOffscreen=true",
+      "data": {
+        "bar": {
+          "x": 8,
+          "y": 708,
+          "w": 1008,
+          "h": 46,
+          "r": 1016,
+          "b": 754
+        },
+        "picker": {
+          "x": 1046,
+          "y": 117,
+          "w": 240,
+          "h": 180,
+          "r": 1286,
+          "b": 296
+        }
+      }
+    },
+    {
+      "suite": "G",
+      "msg": "Resize to 860x620: barOverflow=true, pickerOffscreen=true",
+      "data": {
+        "bar": {
+          "x": -74,
+          "y": 560,
+          "w": 1008,
+          "h": 46,
+          "r": 934,
+          "b": 606
+        },
+        "picker": {
+          "x": 1046,
+          "y": 117,
+          "w": 240,
+          "h": 180,
+          "r": 1286,
+          "b": 296
+        }
       }
     }
   ]

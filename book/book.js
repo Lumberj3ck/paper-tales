@@ -7,6 +7,9 @@ import { setNightMode, nightify } from "../night/night.js";
 import { attach } from "../night/attach.js";
 import { openTakeHome } from "../take-home/takehome.js";
 import { track, setBook } from "../events/track.js";
+import { initSound, sfx, createMuteButton } from "../polish/sound.js";
+import { attachCover } from "../polish/cover.js";
+import { showFolding, updateFolding, hideFolding } from "../polish/loading.js";
 import { playNarration, stopNarration, startListening, requestVoiceEdit, applyOps } from "../voice/client.js";
 
 const q = new URLSearchParams(location.search);
@@ -50,6 +53,8 @@ async function fetchAsset(id) { // poll until F13 has drawn it (the server answe
 }
 function onAssetReady(id) {
   updateStatus();
+  updateFolding(id, "done");
+  if (Object.keys(assetURL).every(k => sources[k])) hideFolding();
   if (busy || !story) return;
   const want = story.pages[page].cards.filter(c => c.asset === id);
   if (want.length && !cards.some(c => c.asset === id)) addCards(want.map(c => storyCard(c)), true);
@@ -132,7 +137,7 @@ async function renderPage(p, { content = true } = {}) {
   const pg = story.pages[p];
   if (content) { setSide("left", p); setSide("right", p); }
   track("page_view", { part: pg.mood, value: String(p + 1) });
-  $("prev").disabled = p === 0; $("next").disabled = p === story.pages.length - 1;
+  $("prev").disabled = p === 0; $("next").disabled = false; // the last page turns to The End
   $("dots").innerHTML = story.pages.map((_, i) => `<i class="${i === p ? "on" : ""}"></i>`).join("");
   addCards(await sceneFor(p), false);
   const mood = pg.mood, castIds = new Set(story.cast.map(a => a.id));
@@ -152,8 +157,13 @@ if (SLOW !== 1) document.documentElement.style.setProperty("--slow", SLOW);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 async function turn(dir) {
+  if (busy || !story) return;
+  if (cover?.isAtEnd()) { if (dir < 0) { sfx.flip(); cover.hideEnd(); } return; }
+  if (dir > 0 && page === story.pages.length - 1 && cover) { // after the last page: The End + take the cast home
+    sfx.flip(); cover.showEnd({ title: story.title, heroEl: cards.find(c => c.asset === story.cast[0]?.id)?.card.svg }); return;
+  }
   const to = page + dir;
-  if (busy || !story || to < 0 || to >= story.pages.length) return;
+  if (to < 0 || to >= story.pages.length) return;
   busy = true;
   picker.classList.remove("open");
   book.classList.add("folding"); book.classList.remove("up");            // 1. the pop-ups fold flat into the page
@@ -165,13 +175,13 @@ async function turn(dir) {
   setSide(from, to);                                                     //    revealed underneath as the leaf lifts
   setSide(land, to); leaf.querySelector(".back").innerHTML = sideHTML(land);
   setSide(land, page);                                                   //    keep the old half visible until the leaf covers it
-  leaf.classList.add("go");
+  leaf.classList.add("go"); sfx.flip();
   await wait(480 * SLOW);
   page = to; await renderPage(page, { content: false });                 //    new scene, still folded flat, while the leaf is upright
   await wait(470 * SLOW);
   setSide(land, page); leaf.classList.remove("go");                      //    the leaf has landed: the page underneath is identical
   book.classList.remove("folding");
-  requestAnimationFrame(() => requestAnimationFrame(() => book.classList.add("up"))); // 3. the new scene rises
+  requestAnimationFrame(() => requestAnimationFrame(() => { book.classList.add("up"); popSounds(); })); // 3. the new scene rises
   busy = false;
 }
 
@@ -196,7 +206,7 @@ book.addEventListener("click", e => {
   }
   e.stopPropagation();
   const c = cards.find(c => c.card.svg.contains(g));
-  wiggle(g);
+  wiggle(g); sfx.tap(g.dataset.part);
   picker.innerHTML = `<h4>${g.dataset.part}</h4>` + SWATCHES.map(s => `<span class="sw" data-c="${s}" style="background:${s}"></span>`).join("");
   const r = c.card.svg.getBoundingClientRect(), right = r.right + 266 < innerWidth;
   picker.style.left = (right ? r.right + 16 : Math.max(8, r.left - 266)) + "px";
@@ -206,7 +216,7 @@ book.addEventListener("click", e => {
     const hex = ev.target.dataset.c; if (!hex) return;
     recolours.push([c.asset, g.dataset.part, hex]);
     applyColour(c.asset, g.dataset.part, hex);
-    track("recolor", { asset: c.asset, part: g.dataset.part, value: hex });
+    track("recolor", { asset: c.asset, part: g.dataset.part, value: hex }); sfx.paint();
     cards.filter(x => x.asset === c.asset).forEach(x => x.card.svg.querySelectorAll(".part").forEach(p => sameThing(p.dataset.part, g.dataset.part) && wiggle(p)));
     picker.classList.remove("open");
   };
@@ -232,13 +242,27 @@ async function open(req) {
   if (night) await setNight(false);
   for (const r of q.getAll("recolor")) { const [ap, hex] = r.split(":"); const [a, ...n] = ap.split("."); recolours.push([a, n.join("."), hex]); }
   book.classList.remove("up");
-  await Promise.all(Object.keys(assetURL).map(id => fetchAsset(id).catch(() => {})).map(p => Promise.race([p, wait(800)]))); // cached ones land at once
+  const fetching = Object.keys(assetURL).map(id => fetchAsset(id).catch(() => {}));
+  await Promise.all(fetching.map(p => Promise.race([p, wait(800)]))); // cached ones land at once
+  const missing = Object.keys(assetURL).filter(id => !sources[id]);
+  if (missing.length) { showFolding(document.body, Object.keys(assetURL)); Object.keys(assetURL).forEach(id => sources[id] && updateFolding(id, "done")); }
   await renderPage(page);
-  requestAnimationFrame(() => requestAnimationFrame(() => book.classList.add("up")));
+  const hero = sources[story.cast[0]?.id];
+  if (!cover) cover = attachCover(book, { // the book starts closed on its cloth cover; opening it raises the first spread
+    title: story.title, heroSvg: hero, startClosed: !q.has("page") && q.get("cover") !== "0",
+    onOpening: () => { initSound(); sfx.coverOpen?.(); },
+    onOpen: () => popSounds(),
+    onTakeHome: () => $("takehome").click(),
+    onReadAgain: () => turn(-page),
+  });
+  else { cover.setTitle(story.title); if (hero) cover.setHero(hero); }
+  if (!book.classList.contains("pt-closed")) requestAnimationFrame(() => requestAnimationFrame(() => { book.classList.add("up"); popSounds(); }));
   updateStatus();
   track("book_open", { value: req.twist ? `twist:${req.twist}` : "starter", ms: Math.round(performance.now() - tOpen) });
   window.__ready = true;
 }
+new MutationObserver(() => { $("next").disabled = book.classList.contains("pt-at-end"); }).observe(book, { attributes: true, attributeFilter: ["class"] }); // no › on The End
+document.querySelector(".bar").append(createMuteButton()); // 🔈 paper sounds on/off (remembered)
 fetch("/api/voices").catch(() => {}); // pre-warm Gradium Realtime sockets so the first read starts fast
 const starters = await (await fetch("/api/starters")).json();
 $("starter").innerHTML = starters.map(s => `<option value="${s.id}">${s.title}</option>`).join("");
@@ -250,16 +274,20 @@ window.turn = turn;
 
 // ---------- night mode + accessories (night/): both follow the book onto every page ----------
 let night = false;
+let cover = null;
+const popSounds = () => cards.filter(c => !c.flat).slice(0, 10).forEach((c, i) => setTimeout(() => sfx.pop(i), (parseFloat(c.slot.style.getPropertyValue("--delay")) || 0) * 1000 + 260));
+addEventListener("pointerdown", initSound, { once: true, passive: true });
+addEventListener("keydown", initSound, { once: true });
 function attachAll(c) { for (const acc of accessories) if (acc.asset === c.asset && !c.card.svg.querySelector(`[data-accessory="${acc.kind}"]`)) attach(c.card, acc.anchor, acc.svg, { kind: acc.kind, scale: ACC_SCALE }); }
 const ACC_SCALE = 1.7; // readable from across the room (attach.js default is sized for a close-up)
 const accessories = []; // {asset, anchor, kind, svg}
 const textOverride = {}; // page index → text that mentions an accessory
-async function setNight(on) { if (on === night) return; night = on; track("night", { value: on ? "on" : "off" }); await setNightMode(book, cards, on); }
+async function setNight(on) { if (on === night) return; night = on; track("night", { value: on ? "on" : "off" }); sfx.night(on); await setNightMode(book, cards, on); }
 async function giveAccessory(asset, anchor = "head", kind = "crown") {
   if (!["crown", "hat", "flower"].includes(kind) || accessories.some(a => a.asset === asset && a.kind === kind)) return;
   const svg = await getText(`../night/accessories/${kind}.svg`);
   accessories.push({ asset, anchor, kind, svg });
-  track("attach", { asset, part: anchor, value: kind });
+  track("attach", { asset, part: anchor, value: kind }); sfx.twinkle();
   cards.filter(c => c.asset === asset).forEach(c => { attach(c.card, anchor, svg, { kind, scale: ACC_SCALE }); c.card.svg.querySelectorAll(`[data-part^="${kind}"]`).forEach(g => partReact(c.card, g)); });
   const who = [...story.cast].find(a => a.id === asset);
   const r = await fetch("/api/mention", { method: "POST", headers: { "Content-Type": "application/json" },
@@ -280,7 +308,7 @@ const partsByAsset = () => Object.fromEntries(Object.entries(sources).map(([id, 
 const hooks = {
   recolor: (asset, part, color) => {
     recolours.push([asset, part, color]); applyColour(asset, part, color);
-    track("recolor", { asset, part, value: color });
+    track("recolor", { asset, part, value: color }); sfx.paint();
     cards.filter(c => c.asset === asset).forEach(c => c.card.svg.querySelectorAll(".part").forEach(g => sameThing(g.dataset.part, part) && wiggle(g)));
   },
   attach: (asset, anchor, accessory) => giveAccessory(asset, anchor, accessory),

@@ -34,7 +34,7 @@
     {
       "text": "The tea was warm, and the stars came out one by one. Pip curled her fluffy tail around her nose. Goodnight, brave little fox.",
       "mood": "sleepy",
-      "cards": [{ "asset": "fir", "x": 0.79, "depth": 0.2 }, { "asset": "mushrooms", "x": 0.18, "depth": 0.64 }, { "asset": "owl", "x": 0.66, "depth": 0.56 }, { "asset": "pip", "x": 0.38, "depth": 0.85 }]
+      "cards": [{ "asset": "fir", "x": 0.77, "depth": 0.2 }, { "asset": "mushrooms", "x": 0.18, "depth": 0.64 }, { "asset": "owl", "x": 0.66, "depth": 0.56 }, { "asset": "pip", "x": 0.38, "depth": 0.85 }]
     }
   ]
 }

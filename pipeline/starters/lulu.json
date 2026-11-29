@@ -15,7 +15,7 @@
     {
       "text": "Lulu the bunny had a little wooden boat. Every morning she rowed it gently around the lily pond.",
       "mood": "calm",
-      "cards": [{ "asset": "reeds", "x": 0.22, "depth": 0.28 }, { "asset": "lilypad", "x": 0.76, "depth": 0.62 }, { "asset": "boat", "x": 0.54, "depth": 0.58 }, { "asset": "lulu", "x": 0.28, "depth": 0.85 }]
+      "cards": [{ "asset": "reeds", "x": 0.2, "depth": 0.26 }, { "asset": "lilypad", "x": 0.78, "depth": 0.48 }, { "asset": "boat", "x": 0.52, "depth": 0.66 }, { "asset": "lulu", "x": 0.24, "depth": 0.86 }]
     },
     {
       "text": "\"Come and see the lighthouse on the far shore!\" croaked Frog from his lily pad. Lulu clapped her paws and grabbed her oars.",
@@ -25,12 +25,12 @@
     {
       "text": "Halfway across, a grey fog rolled in and Lulu could not see the shore. The water went splish-splash against her little boat.",
       "mood": "scared",
-      "cards": [{ "asset": "reeds", "x": 0.2, "depth": 0.24 }, { "asset": "boat", "x": 0.56, "depth": 0.6 }, { "asset": "lulu", "x": 0.36, "depth": 0.85 }]
+      "cards": [{ "asset": "reeds", "x": 0.2, "depth": 0.24 }, { "asset": "boat", "x": 0.6, "depth": 0.6 }, { "asset": "lulu", "x": 0.3, "depth": 0.86 }]
     },
     {
       "text": "Then she saw a tiny light, blinking through the fog. Lulu held her oars tight and rowed straight towards it.",
       "mood": "brave",
-      "cards": [{ "asset": "lighthouse", "x": 0.76, "depth": 0.22 }, { "asset": "boat", "x": 0.48, "depth": 0.58 }, { "asset": "lulu", "x": 0.26, "depth": 0.85 }]
+      "cards": [{ "asset": "lighthouse", "x": 0.76, "depth": 0.22 }, { "asset": "boat", "x": 0.52, "depth": 0.58 }, { "asset": "lulu", "x": 0.26, "depth": 0.85 }]
     },
     {
       "text": "The lighthouse glowed warm and golden while Lulu and Frog watched the stars. Then she rowed home, yawning, to her cosy bed.",
