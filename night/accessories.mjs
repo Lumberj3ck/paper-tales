@@ -5,6 +5,7 @@
 //   node night/accessories.mjs --force           bypass cache for the selected accessories
 //   node night/accessories.mjs --no-render       skip PNG preview rendering
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { draw } from "../pipeline/f13.mjs";
@@ -28,17 +29,35 @@ export const ACCESSORIES = {
 export const DIR = fileURLToPath(new URL("./accessories/", import.meta.url));
 const OUT_DIR = fileURLToPath(new URL("./out/", import.meta.url));
 
+function safeBasename(name) {
+  const clean = path.basename(String(name || "").trim());
+  if (!/^[a-z0-9_-]{1,64}$/i.test(clean)) {
+    throw new Error(`Invalid accessory name: ${clean}`);
+  }
+  return clean;
+}
+
+function resolveContained(baseDir, filename) {
+  const root = path.resolve(baseDir);
+  const target = path.resolve(root, filename);
+  if (!target.startsWith(root + path.sep)) {
+    throw new Error(`Blocked path outside ${root}`);
+  }
+  return target;
+}
+
 /** Draw one accessory sequentially through the pipeline queue/cache and write night/accessories/<name>.svg. */
 export async function drawAccessory(name, { prompt, force = false, clean = true } = {}) {
-  const spec = ACCESSORIES[name];
-  const p = (prompt || spec?.prompt || name).trim();
+  const safeName = safeBasename(name);
+  const spec = ACCESSORIES[safeName];
+  const p = (prompt || spec?.prompt || safeName).trim();
   mkdirSync(DIR, { recursive: true });
   const { svg: raw, hash, cached, ms } = await draw(p, { force });
   const info = summarize(raw, p);
   const svg = clean && info.scenery.length ? stripScenery(raw, { prompt: p }).svg : raw;
-  const outPath = `${DIR}${name}.svg`;
+  const outPath = resolveContained(DIR, `${safeName}.svg`);
   writeFileSync(outPath, svg, "utf8");
-  return { name, prompt: p, hash, cached, ms, outPath, ...info, cleaned: clean && info.scenery.length > 0 };
+  return { name: safeName, prompt: p, hash, cached, ms, outPath, ...info, cleaned: clean && info.scenery.length > 0 };
 }
 
 /** Ensure all default accessories exist on disk (draws sequentially, one at a time). */
@@ -64,14 +83,15 @@ export async function renderPreviews(names = Object.keys(ACCESSORIES)) {
   try {
     const page = await browser.newPage();
     for (const name of names) {
-      const svgPath = `${DIR}${name}.svg`;
+      const safeName = safeBasename(name);
+      const svgPath = resolveContained(DIR, `${safeName}.svg`);
       if (!existsSync(svgPath)) continue;
       const svg = readFileSync(svgPath, "utf8");
       await page.setContent(`<!doctype html><html><body style="margin:0;background:#f4ead5;display:grid;place-items:center;height:100vh;overflow:hidden">
         <div style="width:360px;height:360px;display:grid;place-items:center;border:1px dashed #b9a482">${svg}</div>
         <style>svg{max-width:340px;max-height:340px;width:100%;height:100%}</style>
       </body></html>`);
-      const pngPath = `${OUT_DIR}acc-${name}.png`;
+      const pngPath = resolveContained(OUT_DIR, `acc-${safeName}.png`);
       await page.screenshot({ path: pngPath });
       console.log(`preview ${pngPath}`);
     }

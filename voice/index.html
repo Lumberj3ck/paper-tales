@@ -286,7 +286,12 @@ const hooks = {
     const badge = document.createElement("div");
     badge.className = "accessory";
     badge.dataset.accessory = accessory;
-    badge.innerHTML = ACCESSORY_SVG[accessory] || "";
+    const accMarkup = Object.prototype.hasOwnProperty.call(ACCESSORY_SVG, accessory) ? ACCESSORY_SVG[accessory] : "";
+    if (accMarkup) {
+      const parsed = new DOMParser().parseFromString(accMarkup, "image/svg+xml");
+      const svgEl = parsed.querySelector("svg");
+      if (svgEl) badge.append(document.importNode(svgEl, true));
+    }
     if (g) {
       const sr = card.svg.getBoundingClientRect();
       const gr = g.getBoundingClientRect();

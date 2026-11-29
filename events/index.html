@@ -259,63 +259,171 @@ function formatBytes(n) {
 }
 
 function renderCell(col, val, queryId) {
+  const td = document.createElement("td");
   if (val === null || val === undefined || val === "" || (typeof val === "number" && Number.isNaN(val))) {
-    return `<td class="${NUM_COLS.has(col) ? "num " : ""}mono" style="color:#a88c6c">—</td>`;
+    td.className = `${NUM_COLS.has(col) ? "num " : ""}mono`;
+    td.style.color = "#a88c6c";
+    td.textContent = "—";
+    return td;
   }
   if (col === "colours" && Array.isArray(val)) {
-    const chips = val.filter(hex => /^#[0-9a-f]{3,8}$/i.test(hex)).map(hex => {
-      return `<span class="swatch-chip"><i class="swatch-dot" style="background:${hex}"></i>${esc(hex)}</span>`;
-    }).join("");
-    return `<td><div class="swatch-list">${chips || "—"}</div></td>`;
+    const list = document.createElement("div");
+    list.className = "swatch-list";
+    const valid = val.filter(hex => /^#[0-9a-f]{3,8}$/i.test(hex));
+    if (!valid.length) {
+      list.textContent = "—";
+    } else {
+      for (const hex of valid) {
+        const chip = document.createElement("span");
+        chip.className = "swatch-chip";
+        const dot = document.createElement("i");
+        dot.className = "swatch-dot";
+        dot.style.background = hex;
+        chip.append(dot, document.createTextNode(hex));
+        list.append(chip);
+      }
+    }
+    td.append(list);
+    return td;
   }
   if (col === "source" && queryId === "f13_latency") {
-    const cls = val === "fresh" ? "fresh" : "cached";
-    return `<td><span class="source-tag ${cls}">${esc(val)}</span></td>`;
+    const tag = document.createElement("span");
+    tag.className = `source-tag ${val === "fresh" ? "fresh" : "cached"}`;
+    tag.textContent = String(val);
+    td.append(tag);
+    return td;
   }
   if (col === "ops" && queryId === "voice_ops") {
-    const pills = String(val).split(/,\s*/).filter(Boolean).map(p => `<span class="op-pill">${esc(p)}</span>`).join("");
-    return `<td>${pills || "—"}</td>`;
+    const pills = String(val).split(/,\s*/).filter(Boolean);
+    if (!pills.length) {
+      td.textContent = "—";
+    } else {
+      for (const p of pills) {
+        const pill = document.createElement("span");
+        pill.className = "op-pill";
+        pill.textContent = p;
+        td.append(pill);
+      }
+    }
+    return td;
   }
   if (col === "utterance") {
-    return `<td class="utterance">“${esc(val)}”</td>`;
+    td.className = "utterance";
+    td.textContent = `“${val}”`;
+    return td;
   }
   if (col === "kind") {
-    return `<td><span class="kind-pill">${esc(val)}</span></td>`;
+    const pill = document.createElement("span");
+    pill.className = "kind-pill";
+    pill.textContent = String(val);
+    td.append(pill);
+    return td;
   }
   if (MS_COLS.has(col)) {
+    td.className = "num mono";
     const n = Number(val);
-    if (!Number.isFinite(n)) return `<td class="num mono" style="color:#a88c6c">—</td>`;
-    return `<td class="num mono">${n.toLocaleString("en-US")} ms</td>`;
+    if (!Number.isFinite(n)) {
+      td.style.color = "#a88c6c";
+      td.textContent = "—";
+    } else {
+      td.textContent = `${n.toLocaleString("en-US")} ms`;
+    }
+    return td;
   }
   if (NUM_COLS.has(col)) {
+    td.className = "num mono";
     const n = Number(val);
-    return `<td class="num mono">${Number.isFinite(n) ? n.toLocaleString("en-US") : esc(val)}</td>`;
+    td.textContent = Number.isFinite(n) ? n.toLocaleString("en-US") : String(val);
+    return td;
   }
-  return `<td class="${col === "time" ? "mono" : ""}">${esc(val)}</td>`;
+  if (col === "time") td.className = "mono";
+  td.textContent = String(val);
+  return td;
+}
+
+function appendHighlightedSql(codeEl, sql) {
+  const str = String(sql || "");
+  const tokenRe = /('[^']*'|\b(?:SELECT|FROM|WHERE|GROUP BY|ORDER BY|LIMIT|AS|AND|OR|IN|DESC|ASC|HAVING|WITH|OVER|PARTITION BY|NOT|IS|NULL|DISTINCT)\b|\b(?:count|countIf|avg|min|max|round|quantile|uniqExact|groupUniqArray|arrayJoin|formatDateTime|toDateTime64|toInt32|toFloat64|now|toStartOfMinute)\b(?=\s*\())/gi;
+  let last = 0;
+  for (const m of str.matchAll(tokenRe)) {
+    const idx = m.index ?? 0;
+    if (idx > last) codeEl.append(document.createTextNode(str.slice(last, idx)));
+    const tok = m[0];
+    const span = document.createElement("span");
+    if (tok.startsWith("'")) span.className = "str";
+    else if (str[idx + tok.length] === "(") span.className = "fn";
+    else span.className = "kw";
+    span.textContent = tok;
+    codeEl.append(span);
+    last = idx + tok.length;
+  }
+  if (last < str.length) codeEl.append(document.createTextNode(str.slice(last)));
 }
 
 function renderQuery(item, idx) {
   const cols = item.columns || [];
   const rows = item.rows || [];
-  let tableHtml = `<div class="empty">0 rows returned from paper_tales.events</div>`;
-  if (rows.length) {
-    const head = cols.map(c => `<th class="${NUM_COLS.has(c) ? "num" : ""}">${esc(c)}</th>`).join("");
-    const body = rows.map(r => `<tr>${cols.map(c => renderCell(c, r[c], item.id)).join("")}</tr>`).join("");
-    tableHtml = `<table class="res"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+  const article = document.createElement("article");
+  article.className = "query-plate";
+  article.dataset.query = String(item.id || "");
+
+  const left = document.createElement("div");
+  const kicker = document.createElement("div");
+  kicker.className = "q-kicker";
+  const qNum = document.createElement("span");
+  qNum.textContent = `Query ${roman(idx + 1)}`;
+  const qMs = document.createElement("span");
+  qMs.className = "q-ms";
+  qMs.textContent = `${item.elapsed_ms} ms · ${rows.length} row${rows.length === 1 ? "" : "s"}`;
+  kicker.append(qNum, qMs);
+
+  const title = document.createElement("h2");
+  title.className = "q-title";
+  title.textContent = String(item.title || "");
+
+  const note = document.createElement("p");
+  note.className = "q-note";
+  note.textContent = String(item.note || "");
+
+  const pre = document.createElement("pre");
+  pre.className = "sql";
+  const code = document.createElement("code");
+  appendHighlightedSql(code, item.sql);
+  pre.append(code);
+
+  left.append(kicker, title, note, pre);
+
+  const resWrap = document.createElement("div");
+  resWrap.className = "result-wrap";
+  if (!rows.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "0 rows returned from paper_tales.events";
+    resWrap.append(empty);
+  } else {
+    const table = document.createElement("table");
+    table.className = "res";
+    const thead = document.createElement("thead");
+    const htr = document.createElement("tr");
+    for (const c of cols) {
+      const th = document.createElement("th");
+      if (NUM_COLS.has(c)) th.className = "num";
+      th.textContent = String(c);
+      htr.append(th);
+    }
+    thead.append(htr);
+    const tbody = document.createElement("tbody");
+    for (const r of rows) {
+      const tr = document.createElement("tr");
+      for (const c of cols) tr.append(renderCell(c, r[c], item.id));
+      tbody.append(tr);
+    }
+    table.append(thead, tbody);
+    resWrap.append(table);
   }
-  return `
-    <article class="query-plate" data-query="${esc(item.id)}">
-      <div>
-        <div class="q-kicker">
-          <span>Query ${roman(idx + 1)}</span>
-          <span class="q-ms">${item.elapsed_ms} ms · ${rows.length} row${rows.length === 1 ? "" : "s"}</span>
-        </div>
-        <h2 class="q-title">${esc(item.title)}</h2>
-        <p class="q-note">${esc(item.note)}</p>
-        <pre class="sql"><code>${highlightSql(item.sql)}</code></pre>
-      </div>
-      <div class="result-wrap">${tableHtml}</div>
-    </article>`;
+
+  article.append(left, resWrap);
+  return article;
 }
 
 async function load() {
@@ -327,14 +435,23 @@ async function load() {
     if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
     const s = data.summary || {};
     const st = data.storage || {};
-    $("engineLine").innerHTML = `Engine: <b>${esc(data.engine)}</b> · Table: <b>${esc(data.table)}</b>`;
+    const bEngine = document.createElement("b");
+    bEngine.textContent = String(data.engine || "");
+    const bTable = document.createElement("b");
+    bTable.textContent = String(data.table || "");
+    $("engineLine").replaceChildren(
+      document.createTextNode("Engine: "), bEngine,
+      document.createTextNode(" · Table: "), bTable
+    );
     $("sEvents").textContent = Number(s.total_events || 0).toLocaleString("en-US");
     $("sSessions").textContent = Number(s.sessions || 0).toLocaleString("en-US");
     $("sBooks").textContent = Number(s.books || 0).toLocaleString("en-US");
     $("sParts").textContent = Number(st.active_parts || 0).toLocaleString("en-US");
     $("diskStats").textContent = `system.parts: ${st.rows_on_disk ?? 0} rows · ${formatBytes(st.bytes_on_disk)} on disk`;
-    $("plates").innerHTML = (data.queries || []).map(renderQuery).join("");
-    $("updatedAt").innerHTML = `Queried live at <code>${new Date(data.generated_at).toLocaleTimeString()}</code>`;
+    $("plates").replaceChildren(...(data.queries || []).map(renderQuery));
+    const tsCode = document.createElement("code");
+    tsCode.textContent = new Date(data.generated_at).toLocaleTimeString();
+    $("updatedAt").replaceChildren(document.createTextNode("Queried live at "), tsCode);
     window.__eventsReady = true;
   } catch (e) {
     errEl.textContent = `Could not reach ${statsUrl}: ${e.message}`;

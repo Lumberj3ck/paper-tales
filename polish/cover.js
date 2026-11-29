@@ -19,14 +19,24 @@ function resolvePalette(palette) {
   return PALETTES.forest;
 }
 
+function toSameOriginPath(rawUrl) {
+  const u = new URL(String(rawUrl || ""), location.href);
+  if (u.origin !== location.origin) throw new Error("Cross-origin asset blocked");
+  return u.pathname.replace(/^\/+/, "") + u.search;
+}
+
 function renderPaperArt(svgText, displaySize = 240, palette = "forest", doc = document) {
   try {
     const card = paperize(svgText, { displaySize, palette: resolvePalette(palette), blend: 0.5, borderPx: 5 });
     return doc !== document ? doc.adoptNode(card.svg) : card.svg;
   } catch {
-    const wrap = doc.createElement("div");
-    wrap.innerHTML = svgText;
-    return wrap.querySelector("svg") || wrap;
+    const parsed = new DOMParser().parseFromString(String(svgText || ""), "image/svg+xml");
+    const svg = parsed.querySelector("svg");
+    if (svg) {
+      svg.querySelectorAll("script, foreignObject").forEach(n => n.remove());
+      return doc.importNode(svg, true);
+    }
+    return doc.createElement("div");
   }
 }
 
@@ -193,8 +203,8 @@ export function attachCover(bookEl, opts = {}) {
   if (opts.heroSvg) {
     setHero(opts.heroSvg, cfg.palette);
   } else {
-    const url = opts.heroUrl || DEFAULT_HERO_URL;
-    fetch(url).then(r => (r.ok ? r.text() : null)).then(txt => txt && setHero(txt, cfg.palette)).catch(() => {});
+    const rel = toSameOriginPath(opts.heroUrl || DEFAULT_HERO_URL);
+    fetch(`/${rel}`).then(r => (r.ok ? r.text() : null)).then(txt => txt && setHero(txt, cfg.palette)).catch(() => {});
   }
 
   function applyClosedClasses() {

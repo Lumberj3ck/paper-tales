@@ -69,8 +69,15 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const roman = n => ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][n - 1] || n;
 const escHtml = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+function toSameOriginPath(rawUrl) {
+  const u = new URL(String(rawUrl || ""), location.href);
+  if (u.origin !== location.origin) throw new Error("Cross-origin fetch blocked");
+  return u.pathname.replace(/^\/+/, "") + u.search;
+}
+
 async function getText(url) {
-  const r = await fetch(url);
+  const rel = toSameOriginPath(url);
+  const r = await fetch(`/${rel}`);
   if (!r.ok) throw new Error(url + " " + r.status);
   return r.text();
 }
@@ -96,7 +103,8 @@ const failedAssets = new Set();
 async function fetchAsset(id, gen = bookGen) {
   for (let i = 0; i < 160; i++) {
     if (gen !== bookGen) return;
-    const r = await fetch(assetURL[id] + "?clean=1");
+    const rel = toSameOriginPath(`${assetURL[id]}?clean=1`);
+    const r = await fetch(`/${rel}`);
     if (gen !== bookGen) return;
     if (r.status === 200) {
       sources[id] = await r.text();
@@ -260,23 +268,38 @@ function build(item, i) {
   const lift = item.lift || 0;
   const jit = item.isBackdrop ? 0 : ((i * 37) % 7 - 3) * 0.35;
   const shadowW = Math.min(w * 0.85, 420);
-  const shadowHtml = (item.isBackdrop || item.isFloating)
-    ? ""
-    : `<div class="shadow" style="width:${shadowW}px;left:${-shadowW / 2}px"></div>
-       <div class="contact" style="width:${w * 0.68}px;left:${-w * 0.34}px"></div>`;
-  const floatCls = item.isFloating ? " pt-float" : "";
-  const lifeStyles = [];
-  if (lift) lifeStyles.push(`height:${h}px`);
+  const children = [];
+  if (!(item.isBackdrop || item.isFloating)) {
+    const sh = document.createElement("div");
+    sh.className = "shadow";
+    sh.style.width = `${shadowW}px`;
+    sh.style.left = `${-shadowW / 2}px`;
+    const ct = document.createElement("div");
+    ct.className = "contact";
+    ct.style.width = `${w * 0.68}px`;
+    ct.style.left = `${-w * 0.34}px`;
+    children.push(sh, ct);
+  }
+  const cardEl = document.createElement("div");
+  cardEl.className = "card";
+  cardEl.style.width = `${w}px`;
+  cardEl.style.height = `${h + lift}px`;
+  cardEl.style.left = `${-w / 2}px`;
+  cardEl.style.setProperty("--jit", `${jit}deg`);
+
+  const lifeEl = document.createElement("div");
+  lifeEl.className = item.isFloating ? "pt-life pt-float" : "pt-life";
+  if (lift) lifeEl.style.height = `${h}px`;
   if (item.isFloating) {
     const floatDur = (5.2 + ((i * 19) % 18) * 0.1).toFixed(1);
     const floatDelay = (-((i * 1.37) % 4.5)).toFixed(2);
-    lifeStyles.push(`--float-dur:${floatDur}s`, `--float-delay:${floatDelay}s`);
+    lifeEl.style.setProperty("--float-dur", `${floatDur}s`);
+    lifeEl.style.setProperty("--float-delay", `${floatDelay}s`);
   }
-  const lifeStyle = lifeStyles.length ? ` style="${lifeStyles.join(";")}"` : "";
-
-  slot.innerHTML = `${shadowHtml}
-    <div class="card" style="width:${w}px;height:${h + lift}px;left:${-w / 2}px;--jit:${jit}deg"><div class="pt-life${floatCls}"${lifeStyle}></div></div>`;
-  slot.querySelector(".pt-life").append(card.svg);
+  lifeEl.append(card.svg);
+  cardEl.append(lifeEl);
+  children.push(cardEl);
+  slot.replaceChildren(...children);
 
   if (item.flip) {
     card.svg.style.transform = "scaleX(-1)";
@@ -615,27 +638,52 @@ function setSide(side, p) {
     $("bookTitle").textContent = p === 0 ? story.title : "";
     $("folioL").textContent = 2 * p + 2;
   } else {
-    $("plate").innerHTML = `<b>Plate ${roman(p + 1)}</b>${escHtml(story.title)}`;
+    const b = document.createElement("b");
+    b.textContent = `Plate ${roman(p + 1)}`;
+    $("plate").replaceChildren(b, document.createTextNode(story.title || ""));
     $("folioR").textContent = 2 * p + 3;
   }
 }
 
-function buildSideHTML(side, p) {
+function populateSide(container, side, p) {
   if (side === "left") {
     const str = textOverride[p] || story.pages[p].text || "";
-    const cls = `text${str.length > 165 ? " long" : ""}${str.length > 220 ? " very-long" : ""}`;
-    const title = p === 0 ? escHtml(story.title) : "";
-    return `<div class="title-line">${title}</div><p class="${cls}">${escHtml(str)}</p><div class="folio" style="left:68px">${2 * p + 2}</div>`;
+    const titleEl = document.createElement("div");
+    titleEl.className = "title-line";
+    titleEl.textContent = p === 0 ? (story.title || "") : "";
+    const textEl = document.createElement("p");
+    textEl.className = `text${str.length > 165 ? " long" : ""}${str.length > 220 ? " very-long" : ""}`;
+    textEl.textContent = str;
+    const folioEl = document.createElement("div");
+    folioEl.className = "folio";
+    folioEl.style.left = "68px";
+    folioEl.textContent = String(2 * p + 2);
+    container.replaceChildren(titleEl, textEl, folioEl);
+    return;
   }
-  return `<div class="plate"><b>Plate ${roman(p + 1)}</b>${escHtml(story.title)}</div><div class="folio" style="right:68px">${2 * p + 3}</div>`;
+  const plateEl = document.createElement("div");
+  plateEl.className = "plate";
+  const b = document.createElement("b");
+  b.textContent = `Plate ${roman(p + 1)}`;
+  plateEl.append(b, document.createTextNode(story.title || ""));
+  const folioEl = document.createElement("div");
+  folioEl.className = "folio";
+  folioEl.style.right = "68px";
+  folioEl.textContent = String(2 * p + 3);
+  container.replaceChildren(plateEl, folioEl);
 }
 
 function buildPageDots() {
   const dotsEl = $("dots");
-  dotsEl.innerHTML = story.pages
-    .map((_, i) => `<button type="button" data-page="${i}" aria-label="Go to page ${i + 1}"></button>`)
-    .join("");
-  dotButtons = [...dotsEl.querySelectorAll("button[data-page]")];
+  const btns = story.pages.map((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.page = String(i);
+    b.setAttribute("aria-label", `Go to page ${i + 1}`);
+    return b;
+  });
+  dotsEl.replaceChildren(...btns);
+  dotButtons = btns;
 }
 
 function syncPageChrome(p) {
@@ -789,8 +837,8 @@ async function turnTo(targetPage) {
   const from = dir > 0 ? "right" : "left";
   const land = dir > 0 ? "left" : "right";
   const prevPage = page;
-  leaf.querySelector(".front").innerHTML = buildSideHTML(from, prevPage);
-  leaf.querySelector(".back").innerHTML = buildSideHTML(land, to);
+  populateSide(leaf.querySelector(".front"), from, prevPage);
+  populateSide(leaf.querySelector(".back"), land, to);
   setSide(from, to);
 
   // Swap pre-built spread BEFORE the leaf starts turning so the entire 460ms flip is 100% GPU-only
@@ -1011,22 +1059,69 @@ function openColorPicker(c, g, partName) {
   const hasReset = hasCustomRecolour(c.asset, partName);
   const swatches = activeWorld.swatches || WORLDS.forest.swatches;
 
-  picker.innerHTML =
-    `<h4>` +
-      `<span class="picker-title"><strong>${escHtml(assetLabel)}</strong><span class="picker-sep"> · </span>${escHtml(partLabel)}</span>` +
-      `<small class="picker-hint"${hasReset ? " hidden" : ""}>Repaint</small>` +
-      `<button type="button" class="picker-reset" id="pickerReset"${hasReset ? "" : " hidden"}>Reset</button>` +
-    `</h4>` +
-    `<div class="picker-swatches">` +
-      swatches.map(s => `<span class="sw${s.toLowerCase() === curHex ? " active" : ""}" data-c="${s}" style="background:${s}" title="${s}"></span>`).join("") +
-    `</div>` +
-    `<div class="picker-custom-row">` +
-      `<label class="sw sw-custom" style="--custom-col:${curHex}" title="Pick any colour">` +
-        `<input type="color" id="pickerCustom" value="${curHex}" aria-label="Custom colour for ${escHtml(assetLabel)} ${escHtml(partLabel)}">` +
-      `</label>` +
-      `<label class="picker-custom-meta" for="pickerCustom"><b>Spectrum</b><small>Preserves shading</small></label>` +
-      `<code class="picker-hex" id="pickerHex">${curHex}</code>` +
-    `</div>`;
+  const h4 = document.createElement("h4");
+  const titleSpan = document.createElement("span");
+  titleSpan.className = "picker-title";
+  const strong = document.createElement("strong");
+  strong.textContent = assetLabel;
+  const sep = document.createElement("span");
+  sep.className = "picker-sep";
+  sep.textContent = " · ";
+  titleSpan.append(strong, sep, document.createTextNode(partLabel));
+
+  const hintSmall = document.createElement("small");
+  hintSmall.className = "picker-hint";
+  hintSmall.hidden = hasReset;
+  hintSmall.textContent = "Repaint";
+
+  const resetEl = document.createElement("button");
+  resetEl.type = "button";
+  resetEl.className = "picker-reset";
+  resetEl.id = "pickerReset";
+  resetEl.hidden = !hasReset;
+  resetEl.textContent = "Reset";
+  h4.append(titleSpan, hintSmall, resetEl);
+
+  const swWrap = document.createElement("div");
+  swWrap.className = "picker-swatches";
+  for (const s of swatches) {
+    const sw = document.createElement("span");
+    sw.className = s.toLowerCase() === curHex ? "sw active" : "sw";
+    sw.dataset.c = s;
+    sw.style.background = s;
+    sw.title = s;
+    swWrap.append(sw);
+  }
+
+  const customRow = document.createElement("div");
+  customRow.className = "picker-custom-row";
+  const customLabel = document.createElement("label");
+  customLabel.className = "sw sw-custom";
+  customLabel.style.setProperty("--custom-col", curHex);
+  customLabel.title = "Pick any colour";
+  const colorInput = document.createElement("input");
+  colorInput.type = "color";
+  colorInput.id = "pickerCustom";
+  colorInput.value = curHex;
+  colorInput.setAttribute("aria-label", `Custom colour for ${assetLabel} ${partLabel}`);
+  customLabel.append(colorInput);
+
+  const metaLabel = document.createElement("label");
+  metaLabel.className = "picker-custom-meta";
+  metaLabel.htmlFor = "pickerCustom";
+  const bSpec = document.createElement("b");
+  bSpec.textContent = "Spectrum";
+  const smPres = document.createElement("small");
+  smPres.textContent = "Preserves shading";
+  metaLabel.append(bSpec, smPres);
+
+  const hexCode = document.createElement("code");
+  hexCode.className = "picker-hex";
+  hexCode.id = "pickerHex";
+  hexCode.textContent = curHex;
+
+  customRow.append(customLabel, metaLabel, hexCode);
+  picker.replaceChildren(h4, swWrap, customRow);
 
   const r = c.card.svg.getBoundingClientRect();
   const right = r.right + 266 < innerWidth;
@@ -1276,15 +1371,23 @@ function syncDressupUI() {
   const whoEl = $("dressupWho");
   if (cast.length > 1) {
     whoEl.style.display = "flex";
-    whoEl.innerHTML = cast
-      .map(c => {
-        const hasAcc = accessories.some(a => a.asset === c.id);
-        return `<button type="button" class="pt-who-chip ${c.id === dressupTarget ? "on" : ""} ${hasAcc ? "has-acc" : ""}" data-who="${c.id}"><span>${c.id.replace(/-/g, " ")}</span><i aria-hidden="true"></i></button>`;
-      })
-      .join("");
+    const chips = cast.map(c => {
+      const hasAcc = accessories.some(a => a.asset === c.id);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `pt-who-chip${c.id === dressupTarget ? " on" : ""}${hasAcc ? " has-acc" : ""}`;
+      b.dataset.who = c.id;
+      const sp = document.createElement("span");
+      sp.textContent = c.id.replace(/-/g, " ");
+      const dot = document.createElement("i");
+      dot.setAttribute("aria-hidden", "true");
+      b.append(sp, dot);
+      return b;
+    });
+    whoEl.replaceChildren(...chips);
   } else {
     whoEl.style.display = "none";
-    whoEl.innerHTML = "";
+    whoEl.replaceChildren();
   }
   const targetHasAny = accessories.some(a => a.asset === dressupTarget);
   const clearBtn = $("dressupClear");
@@ -1472,9 +1575,19 @@ function renderWorldPills() {
   const pills = [{ key: "", label: "Auto", cloth: "#8a8278" }].concat(
     WORLD_KEYS.map(k => ({ key: k, label: WORLDS[k].label, cloth: WORLDS[k].cloth }))
   );
-  wrap.innerHTML = pills
-    .map(p => `<button type="button" class="pt-world-pill ${chosenWorld === p.key ? "on" : ""}" data-world="${p.key}"><i style="background:${p.cloth}"></i><span>${p.label}</span></button>`)
-    .join("");
+  const nodes = pills.map(p => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = `pt-world-pill${chosenWorld === p.key ? " on" : ""}`;
+    b.dataset.world = p.key;
+    const dot = document.createElement("i");
+    dot.style.background = p.cloth;
+    const sp = document.createElement("span");
+    sp.textContent = p.label;
+    b.append(dot, sp);
+    return b;
+  });
+  wrap.replaceChildren(...nodes);
 }
 
 const SURPRISE_IDEAS = [
@@ -1487,42 +1600,62 @@ const SURPRISE_IDEAS = [
 function renderStudioShelf() {
   const shelf = $("studioShelf");
   if (!startersList.length) {
-    shelf.innerHTML = `<div style="color:#8a8278;font-size:13px;padding:6px 0">Loading library…</div>`;
+    const msg = document.createElement("div");
+    msg.style.cssText = "color:#8a8278;font-size:13px;padding:6px 0";
+    msg.textContent = "Loading library…";
+    shelf.replaceChildren(msg);
     return;
   }
 
-  const tileHTML = s => {
+  const makeTile = s => {
     const wKey = s.palette && WORLDS[s.palette]
       ? s.palette
       : inferWorld({ title: s.title, palette: s.palette, cast: (s.assets || []).map(id => ({ id, prompt: "" })), props: [] });
     const w = getWorld(wKey);
     const swatch = s.coverColor || w.cloth;
     const isCur = currentStarterId === s.id;
-    return `<button type="button" class="pt-book-tile ${isCur ? "active" : ""}" data-starter="${s.id}" title="${s.title}">
-      <span class="pt-spine-swatch" style="background:${swatch}"></span>
-      <span class="pt-book-tile-info">
-        <div class="pt-book-tile-title">${s.title}</div>
-        <div class="pt-book-tile-meta">${w.label} · ${s.pages} spreads</div>
-      </span>
-    </button>`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `pt-book-tile${isCur ? " active" : ""}`;
+    btn.dataset.starter = s.id;
+    btn.title = s.title;
+    const sw = document.createElement("span");
+    sw.className = "pt-spine-swatch";
+    sw.style.background = swatch;
+    const info = document.createElement("span");
+    info.className = "pt-book-tile-info";
+    const t = document.createElement("div");
+    t.className = "pt-book-tile-title";
+    t.textContent = s.title;
+    const m = document.createElement("div");
+    m.className = "pt-book-tile-meta";
+    m.textContent = `${w.label} · ${s.pages} spreads`;
+    info.append(t, m);
+    btn.append(sw, info);
+    return btn;
+  };
+
+  const makeSection = (heading, items) => {
+    const head = document.createElement("div");
+    head.className = "pt-shelf-cat-head";
+    const s1 = document.createElement("span");
+    s1.textContent = heading;
+    const s2 = document.createElement("span");
+    s2.className = "pt-shelf-cat-count";
+    s2.textContent = String(items.length);
+    head.append(s1, s2);
+    const grid = document.createElement("div");
+    grid.className = "pt-shelf-grid";
+    grid.append(...items.map(makeTile));
+    return [head, grid];
   };
 
   const classics = startersList.filter(s => s.category === "classic");
   const originals = startersList.filter(s => s.category !== "classic");
-  const sections = [];
-  if (classics.length) {
-    sections.push(
-      `<div class="pt-shelf-cat-head"><span>Classics</span><span class="pt-shelf-cat-count">${classics.length}</span></div>` +
-      `<div class="pt-shelf-grid">${classics.map(tileHTML).join("")}</div>`
-    );
-  }
-  if (originals.length) {
-    sections.push(
-      `<div class="pt-shelf-cat-head"><span>Originals</span><span class="pt-shelf-cat-count">${originals.length}</span></div>` +
-      `<div class="pt-shelf-grid">${originals.map(tileHTML).join("")}</div>`
-    );
-  }
-  shelf.innerHTML = sections.join("");
+  const out = [];
+  if (classics.length) out.push(...makeSection("Classics", classics));
+  if (originals.length) out.push(...makeSection("Originals", originals));
+  shelf.replaceChildren(...out);
 }
 
 function openStudio() {

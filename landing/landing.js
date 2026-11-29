@@ -633,10 +633,18 @@ function fitViewBox(svgEl) {
   } catch { return null; }
 }
 
+function toSameOriginPath(rawUrl) {
+  const u = new URL(String(rawUrl || ""), location.href);
+  if (u.origin !== location.origin) throw new Error("Cross-origin asset blocked");
+  return u.pathname.replace(/^\/+/, "") + u.search;
+}
+
 async function fetchSvg(url) {
   if (!url) return null;
   if (svgCache.has(url)) return svgCache.get(url);
-  const res = await fetch(url);
+  let rel;
+  try { rel = toSameOriginPath(url); } catch { svgCache.set(url, null); return null; }
+  const res = await fetch(`/${rel}`);
   if (!res.ok) { svgCache.set(url, null); return null; }
   const text = await res.text();
   if (!text.includes("<svg")) { svgCache.set(url, null); return null; }
@@ -861,7 +869,12 @@ function sceneLayer(markup) {
   const el = document.createElement("div");
   el.className = "cover-layer";
   el.setAttribute("aria-hidden", "true");
-  el.innerHTML = markup;
+  const parsed = new DOMParser().parseFromString(String(markup || ""), "image/svg+xml");
+  const svg = parsed.querySelector("svg");
+  if (svg) {
+    svg.querySelectorAll("script, foreignObject").forEach(n => n.remove());
+    el.append(document.importNode(svg, true));
+  }
   return el;
 }
 

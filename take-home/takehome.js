@@ -931,11 +931,15 @@ export function openTakeHome(state, opts = {}) {
     return first.length >= 3 && raw.length > 13 ? first : raw;
   };
 
-  const charSwitcherHtml = characters.length > 1
-    ? `<div class="th-seg th-char-seg" role="tablist" aria-label="Choose puppet character" ${currentMode === "puppet" ? "" : "hidden"}>
-        ${characters.map((c, idx) => `<button type="button" class="${idx === selectedCharIdx ? "on" : ""}" data-char-idx="${idx}" data-char-id="${escapeHtml(c.id)}" role="tab" aria-selected="${idx === selectedCharIdx}">${escapeHtml(shortCharLabel(c))}</button>`).join("")}
-      </div>`
-    : "";
+  const parseSvgNode = (svgMarkup) => {
+    const parsed = new DOMParser().parseFromString(String(svgMarkup || ""), "image/svg+xml");
+    const svg = parsed.querySelector("svg");
+    if (!svg) return null;
+    svg.querySelectorAll("script, foreignObject").forEach(n => n.remove());
+    return document.importNode(svg, true);
+  };
+
+  const makeSvgIcon = (markup) => parseSvgNode(markup);
 
   const initialSvg = currentView === "cut" ? getCutSvg() : getSheetSvg();
   const brandSubtitleText = () => {
@@ -946,46 +950,123 @@ export function openTakeHome(state, opts = {}) {
     return `${storyTitle} · ${paper} 1:1`;
   };
 
-  overlay.innerHTML = `
-    <div class="th-backdrop"></div>
-    <header class="th-toolbar">
-      <div class="th-brand">
-        <strong>Cut-Out Sheet</strong>
-        <span data-role="brand-sub">${escapeHtml(brandSubtitleText())}</span>
-      </div>
-      <span class="th-sep" aria-hidden="true"></span>
-      <div class="th-controls">
-        <div class="th-seg" data-group="mode" role="tablist" aria-label="Cut-out mode">
-          <button type="button" class="${currentMode === "standup" ? "on" : ""}" data-mode="standup" role="tab" aria-selected="${currentMode === "standup"}">Stand-Up Cast</button>
-          <button type="button" class="${currentMode === "puppet" ? "on" : ""}" data-mode="puppet" role="tab" aria-selected="${currentMode === "puppet"}">Movable Puppet</button>
-        </div>
-        ${charSwitcherHtml}
-        <div class="th-seg" data-group="view" role="tablist" aria-label="Sheet view">
-          <button type="button" class="${currentView === "sheet" ? "on" : ""}" data-view="sheet" role="tab" aria-selected="${currentView === "sheet"}">Sheet</button>
-          <button type="button" class="${currentView === "cut" ? "on" : ""}" data-view="cut" role="tab" aria-selected="${currentView === "cut"}">Cut File</button>
-        </div>
-        <span class="th-sep" aria-hidden="true"></span>
-        <button type="button" class="th-btn primary" data-action="print">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
-          <span>Print ${paper}</span>
-        </button>
-        <button type="button" class="th-btn" data-action="cut" title="Download cutting-machine SVG">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.3 8.6L20 17"/><path d="M8.3 15.4L20 7"/></svg>
-          <span>Cut file</span>
-        </button>
-        <button type="button" class="th-btn" data-action="svg" title="Download printable SVG">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
-          <span>SVG</span>
-        </button>
-        <button type="button" class="th-btn ghost" data-action="close" aria-label="Close">×</button>
-      </div>
-    </header>
-    <main class="th-stage">
-      <div class="th-sheet-frame${currentView === "cut" ? " cut-mode" : ""}" id="th-sheet-frame">${initialSvg}</div>
-    </main>
-    <div class="th-fly-layer" aria-hidden="true"></div>
-    <div class="th-hint">Lifting your cast onto paper… click to skip</div>
-  `;
+  const mk = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  };
+
+  const backdrop = mk("div", "th-backdrop");
+  const toolbar = mk("header", "th-toolbar");
+
+  const brand = mk("div", "th-brand");
+  brand.append(mk("strong", "", "Cut-Out Sheet"));
+  const brandSubEl = mk("span", "", brandSubtitleText());
+  brandSubEl.dataset.role = "brand-sub";
+  brand.append(brandSubEl);
+
+  const sep1 = mk("span", "th-sep");
+  sep1.setAttribute("aria-hidden", "true");
+
+  const controls = mk("div", "th-controls");
+
+  const modeSeg = mk("div", "th-seg");
+  modeSeg.dataset.group = "mode";
+  modeSeg.setAttribute("role", "tablist");
+  modeSeg.setAttribute("aria-label", "Cut-out mode");
+  for (const [m, label] of [["standup", "Stand-Up Cast"], ["puppet", "Movable Puppet"]]) {
+    const b = mk("button", currentMode === m ? "on" : "", label);
+    b.type = "button";
+    b.dataset.mode = m;
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", String(currentMode === m));
+    modeSeg.append(b);
+  }
+  controls.append(modeSeg);
+
+  if (characters.length > 1) {
+    const charSegEl = mk("div", "th-seg th-char-seg");
+    charSegEl.setAttribute("role", "tablist");
+    charSegEl.setAttribute("aria-label", "Choose puppet character");
+    charSegEl.hidden = currentMode !== "puppet";
+    characters.forEach((c, idx) => {
+      const b = mk("button", idx === selectedCharIdx ? "on" : "", shortCharLabel(c));
+      b.type = "button";
+      b.dataset.charIdx = String(idx);
+      b.dataset.charId = String(c.id || "");
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", String(idx === selectedCharIdx));
+      charSegEl.append(b);
+    });
+    controls.append(charSegEl);
+  }
+
+  const viewSeg = mk("div", "th-seg");
+  viewSeg.dataset.group = "view";
+  viewSeg.setAttribute("role", "tablist");
+  viewSeg.setAttribute("aria-label", "Sheet view");
+  for (const [v, label] of [["sheet", "Sheet"], ["cut", "Cut File"]]) {
+    const b = mk("button", currentView === v ? "on" : "", label);
+    b.type = "button";
+    b.dataset.view = v;
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", String(currentView === v));
+    viewSeg.append(b);
+  }
+  controls.append(viewSeg);
+
+  const sep2 = mk("span", "th-sep");
+  sep2.setAttribute("aria-hidden", "true");
+  controls.append(sep2);
+
+  const makeActionBtn = (cls, action, label, iconSvg, title) => {
+    const b = mk("button", cls);
+    b.type = "button";
+    b.dataset.action = action;
+    if (title) b.title = title;
+    const icon = iconSvg ? makeSvgIcon(iconSvg) : null;
+    if (icon) b.append(icon);
+    b.append(mk("span", "", label));
+    return b;
+  };
+
+  controls.append(
+    makeActionBtn(
+      "th-btn primary", "print", `Print ${paper}`,
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>'
+    ),
+    makeActionBtn(
+      "th-btn", "cut", "Cut file",
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.3 8.6L20 17"/><path d="M8.3 15.4L20 7"/></svg>',
+      "Download cutting-machine SVG"
+    ),
+    makeActionBtn(
+      "th-btn", "svg", "SVG",
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>',
+      "Download printable SVG"
+    )
+  );
+  const closeBtn = mk("button", "th-btn ghost", "×");
+  closeBtn.type = "button";
+  closeBtn.dataset.action = "close";
+  closeBtn.setAttribute("aria-label", "Close");
+  controls.append(closeBtn);
+
+  toolbar.append(brand, sep1, controls);
+
+  const stage = mk("main", "th-stage");
+  const sheetFrame = mk("div", `th-sheet-frame${currentView === "cut" ? " cut-mode" : ""}`);
+  sheetFrame.id = "th-sheet-frame";
+  const initNode = parseSvgNode(initialSvg);
+  if (initNode) sheetFrame.append(initNode);
+  stage.append(sheetFrame);
+
+  const flyLayerEl = mk("div", "th-fly-layer");
+  flyLayerEl.setAttribute("aria-hidden", "true");
+  const hintEl = mk("div", "th-hint", "Lifting your cast onto paper… click to skip");
+
+  overlay.replaceChildren(backdrop, toolbar, stage, flyLayerEl, hintEl);
 
   // Capture live cast cards on the 3D book BEFORE mounting the overlay
   const liveByAsset = new Map();
@@ -1013,7 +1094,9 @@ export function openTakeHome(state, opts = {}) {
 
   const renderFrame = () => {
     frame.classList.toggle("cut-mode", currentView === "cut");
-    frame.innerHTML = currentView === "cut" ? getCutSvg() : getSheetSvg();
+    const svgNode = parseSvgNode(currentView === "cut" ? getCutSvg() : getSheetSvg());
+    if (svgNode) frame.replaceChildren(svgNode);
+    else frame.replaceChildren();
     if (brandSub) brandSub.textContent = brandSubtitleText();
     if (charSeg) charSeg.hidden = currentMode !== "puppet";
 
