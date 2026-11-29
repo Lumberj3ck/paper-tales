@@ -615,7 +615,7 @@ function setSide(side, p) {
     $("bookTitle").textContent = p === 0 ? story.title : "";
     $("folioL").textContent = 2 * p + 2;
   } else {
-    $("plate").innerHTML = `<b>Plate ${roman(p + 1)}</b>${story.title}`;
+    $("plate").innerHTML = `<b>Plate ${roman(p + 1)}</b>${escHtml(story.title)}`;
     $("folioR").textContent = 2 * p + 3;
   }
 }

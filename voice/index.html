@@ -260,7 +260,7 @@ const realParts = {
   fir: ["branch", "trunk", "cone"],
   mushrooms: ["cap", "stem", "ring", "cap underside"],
 };
-$("partsList").innerHTML = `<strong>pip real parts (${pipParts.length}):</strong> ${pipParts.join(", ")}`;
+$("partsList").textContent = `pip real parts (${pipParts.length}): ${pipParts.join(", ")}`;
 
 // Live hooks demonstrating integration with book.js
 const logs = [];

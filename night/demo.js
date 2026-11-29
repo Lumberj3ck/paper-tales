@@ -196,7 +196,10 @@ book.addEventListener("click", e => {
   e.stopPropagation();
   const c = cards.find(c => c.card.svg.contains(g));
   wiggle(g);
-  picker.innerHTML = `<h4>${g.dataset.part}</h4>` + SWATCHES.map(s => `<span class="sw" data-c="${s}" style="background:${s}"></span>`).join("");
+  const h4 = document.createElement("h4");
+  h4.textContent = g.dataset.part || "";
+  picker.innerHTML = SWATCHES.map(s => `<span class="sw" data-c="${s}" style="background:${s}"></span>`).join("");
+  picker.prepend(h4);
   const r = c.card.svg.getBoundingClientRect(), right = r.right + 266 < innerWidth;
   picker.style.left = (right ? r.right + 16 : Math.max(8, r.left - 266)) + "px";
   picker.style.top = Math.max(8, Math.min(r.top - 40, innerHeight - 190)) + "px";

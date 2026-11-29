@@ -110,7 +110,10 @@ book.addEventListener("click", e => {
   e.stopPropagation();
   const c = cards.find(c => c.card.svg.contains(g));
   wiggle(g);
-  picker.innerHTML = `<h4>${g.dataset.part}</h4>` + SWATCHES.map(s => `<span class="sw" data-c="${s}" style="background:${s}"></span>`).join("");
+  const h4 = document.createElement("h4");
+  h4.textContent = g.dataset.part || "";
+  picker.innerHTML = SWATCHES.map(s => `<span class="sw" data-c="${s}" style="background:${s}"></span>`).join("");
+  picker.prepend(h4);
   const r = c.card.svg.getBoundingClientRect(); // open beside the tapped card, never on top of it
   const right = r.right + 16 + 250 < innerWidth;
   picker.style.left = (right ? r.right + 16 : Math.max(8, r.left - 266)) + "px";

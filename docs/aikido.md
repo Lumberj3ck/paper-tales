@@ -1,6 +1,6 @@
 # Aikido Security Setup & Hygiene Report — Paper Tales
 
-Paper Tales is built with **zero runtime npm dependencies** (`node pipeline/server.mjs` uses Node.js ≥ 22 built-ins only), binds strictly to loopback (`127.0.0.1` by default), isolates all third-party API keys on the server side, and ships ready-to-run **Aikido Security** repository config and GitHub Actions automation.
+Paper Tales is designed as **self-hostable, local-first software** with **zero runtime npm dependencies** (`node pipeline/server.mjs` uses Node.js ≥ 22 built-ins only), binds strictly to loopback (`127.0.0.1` by default — never exposed to the public internet), isolates all third-party API keys on the server side, has **0 npm vulnerabilities** (even across devDependencies), and ships ready-to-run **Aikido Security** repository config and GitHub Actions automation.
 
 ## What Is Configured in This Repo
 

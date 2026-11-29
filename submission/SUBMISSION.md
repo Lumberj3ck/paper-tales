@@ -19,7 +19,7 @@ Paper Tales turns bedtime stories into a 3D paper theatre built on F13's named-p
 
 Screen stories are passive. A child taps "next", the story ends, and the screen goes dark with nothing left in their hands.
 
-**Paper Tales** turns a bedtime story into a tactile **3D paper theatre** built directly on **F13 Espresso's named-part SVGs**. Every character and prop is generated once as structured vector art (`<!--head-->`, `<!--ear-->`, `<!--scarf-->`, `<!--wing membrane-->`, `<!--tail tip-->`), harmonized in CIE Lab into warm cut-paper stock, and reused across all five spreads of a 3D storybook across **7 worlds** (`Forest`, `Meadow`, `Sea`, `Desert`, `Snow`, `Wonderland`, `Night`) and **12 heirloom starter volumes**—plus instant prompt-to-book folding for any child's original idea.
+**Paper Tales** is a **self-hostable, local-first 3D paper theatre** built directly on **F13 Espresso's named-part SVGs**. Families, classrooms, and libraries can run it privately on a single laptop or home server (`127.0.0.1:5190`, zero cloud database, zero child accounts, 12 built-in offline volumes, BYO API keys). Every character and prop is generated once as structured vector art (`<!--head-->`, `<!--ear-->`, `<!--scarf-->`, `<!--wing membrane-->`, `<!--tail tip-->`), harmonized in CIE Lab into warm cut-paper stock, and reused across all five spreads of a 3D storybook across **7 worlds** (`Forest`, `Meadow`, `Sea`, `Desert`, `Snow`, `Wonderland`, `Night`) and **12 illustrated starter volumes**—plus live prompt-to-book folding for any child's original idea.
 
 Because every illustration is real named vector geometry rather than flat pixels, children can play with the story and then carry it off the screen:
 
