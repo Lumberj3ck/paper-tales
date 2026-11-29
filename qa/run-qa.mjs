@@ -129,6 +129,7 @@ try {
   // =========================================================================
   // SUITE A: Multi-starter & Multi-viewport layout & spread audit
   // =========================================================================
+  if (runSuite("A")) {
   console.log("\n=== SUITE A: Multi-starter & Multi-viewport ===");
   report.suites.A = [];
 
@@ -179,10 +180,13 @@ try {
     console.log(`  ${tag}: ready=${readyMs}ms, pagesChecked=${maxP}, barOverflow=${pages.some(x => x.barOverflow)}, errors=${logs.consoleErrors.length + logs.pageErrors.length + logs.badStatuses.length}`);
     await page.close();
   }
+  await saveReport();
+  }
 
   // =========================================================================
   // SUITE B: Rapid page turns, double-clicks, arrow spam, bare-paper clicks, stale pose timers
   // =========================================================================
+  if (runSuite("B")) {
   console.log("\n=== SUITE B: Rapid turns & stress ===");
   {
     const { page, logs } = await openBook(browser, { starter: "pip", width: 1440, height: 900 });
@@ -267,10 +271,13 @@ try {
     console.log(`  cleanTurn=${bRes.cleanTurnMs}ms, postStressTurnWorked=${bRes.postStressTurnWorked}, wrongMoodHit=${!!wrongMoodHit}`);
     await page.close();
   }
+  await saveReport();
+  }
 
   // =========================================================================
   // SUITE C: Tap-to-recolour & Swatch Picker stress (1440x900 & 1024x768)
   // =========================================================================
+  if (runSuite("C")) {
   console.log("\n=== SUITE C: Tap parts & Swatch Picker ===");
   {
     const cRes = { viewports: {} };
@@ -370,10 +377,13 @@ try {
     }
     report.suites.C = cRes;
   }
+  await saveReport();
+  }
 
   // =========================================================================
   // SUITE D: window.voiceEdit(...) with 12 varied utterances
   // =========================================================================
+  if (runSuite("D")) {
   console.log("\n=== SUITE D: window.voiceEdit (12 utterances) ===");
   {
     const { page, logs } = await openBook(browser, { starter: "pip", width: 1440, height: 900 });
@@ -424,10 +434,13 @@ try {
     report.suites.D = { results, logs };
     await page.close();
   }
+  await saveReport();
+  }
 
   // =========================================================================
   // SUITE E: Night mode toggling mid-turn, rapid toggling, night + recolour, glowing windows check
   // =========================================================================
+  if (runSuite("E")) {
   console.log("\n=== SUITE E: Night mode stress & interactions ===");
   {
     const { page, logs } = await openBook(browser, { starter: "pip", width: 1440, height: 900 });
@@ -543,10 +556,13 @@ try {
     report.suites.E = eRes;
     await page.close();
   }
+  await saveReport();
+  }
 
   // =========================================================================
   // SUITE F: window.giveAccessory(...) twice, concurrent race, stacking, page-turn mention race, pronoun
   // =========================================================================
+  if (runSuite("F")) {
   console.log("\n=== SUITE F: giveAccessory stress & edge cases ===");
   {
     const { page, logs } = await openBook(browser, { starter: "pip", width: 1440, height: 900 });
@@ -657,10 +673,13 @@ try {
     report.suites.F = fRes;
     await page.close();
   }
+  await saveReport();
+  }
 
   // =========================================================================
   // SUITE G: Switch starter mid-way & Dynamic Window Resize
   // =========================================================================
+  if (runSuite("G")) {
   console.log("\n=== SUITE G: Starter switch mid-way & Resize ===");
   {
     const { page, logs } = await openBook(browser, { starter: "pip", width: 1440, height: 900, queryExtra: "&page=3" });
@@ -739,10 +758,13 @@ try {
     report.suites.G = gRes;
     await page.close();
   }
+  await saveReport();
+  }
 
   // =========================================================================
   // SUITE H: Stage Demo Script Walk (PLAN.md §9) + Narration + Castsheet Check
   // =========================================================================
+  if (runSuite("H")) {
   console.log("\n=== SUITE H: Stage Demo Script Walk (PLAN.md §9) ===");
   {
     const { page, logs, readyMs } = await openBook(browser, { starter: "pip", width: 1440, height: 900 });
@@ -861,8 +883,10 @@ try {
     report.suites.H.castsheetStandalone = { title: await csPage.title(), logs: csLogs };
     await csPage.close();
   }
+  await saveReport();
+  }
 
-  await writeFile(new URL("./results.json", import.meta.url), JSON.stringify(report, null, 2));
+  await saveReport();
   console.log(`\nQA complete. Total anomalies noted: ${report.anomalies.length}. Saved qa/results.json`);
 } finally {
   await browser.close();

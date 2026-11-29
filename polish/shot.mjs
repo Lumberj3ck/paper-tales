@@ -51,15 +51,19 @@ try {
   });
   await page.mouse.click(coverCenter.x, coverCenter.y);
 
-  await sleep(310);
+  await sleep(230);
   await page.screenshot({ path: `${OUT}cover-swing-1.png` });
   console.log("shot cover-swing-1.png");
 
-  await sleep(390);
+  // Re-close cleanly and trigger a fresh swing to capture the 2nd half (inner Ex Libris endpaper ~125deg)
+  await page.evaluate(() => window.__polish.cover.close({ instant: true }));
+  await sleep(120);
+  await page.mouse.click(coverCenter.x, coverCenter.y);
+  await sleep(440);
   await page.screenshot({ path: `${OUT}cover-swing-2.png` });
   console.log("shot cover-swing-2.png");
 
-  await sleep(1750); // cover finishes + pop-up cards rise completely
+  await sleep(1800); // cover finishes + pop-up cards rise completely
   await page.screenshot({ path: `${OUT}cover-open.png` });
   const isOpen = await page.evaluate(() => window.__polish.cover.isOpen());
   console.log("shot cover-open.png | isOpen =", isOpen);

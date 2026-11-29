@@ -5,6 +5,8 @@ import { paperize, hexToLab, labToHex, grain, PALETTES } from "../src/paperize.j
 import { pose, wiggle as partReact } from "../poses/poses.js";
 import { setNightMode, nightify } from "../night/night.js";
 import { attach } from "../night/attach.js";
+import { openTakeHome } from "../take-home/takehome.js";
+import { track, setBook } from "../events/track.js";
 import { playNarration, stopNarration, startListening, requestVoiceEdit, applyOps } from "../voice/client.js";
 
 const q = new URLSearchParams(location.search);
@@ -115,6 +117,7 @@ async function renderPage(p) {
   cards.forEach(c => c.slot.remove()); cards = [];
   const pg = story.pages[p];
   $("text").textContent = textOverride[p] || pg.text;
+  track("page_view", { part: pg.mood, value: String(p + 1) });
   $("bookTitle").textContent = p === 0 ? story.title : "";
   $("plate").innerHTML = `<b>Plate ${roman(p + 1)}</b>${story.title}`;
   $("folioL").textContent = 2 * p + 2; $("folioR").textContent = 2 * p + 3;
@@ -129,6 +132,7 @@ async function renderPage(p) {
     setTimeout(() => cast.forEach(attachAll), 1100);
   }, 1500 * SLOW);
   cards.filter(c => !castIds.has(c.asset)).forEach(attachAll);
+  if (reading) track("narrate", { part: pg.mood, value: `page ${p + 1}` });
   if (reading) playNarration(textOverride[p] || pg.text, pg.mood).catch(() => {});
 }
 const roman = n => ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][n - 1] || n;
@@ -184,6 +188,7 @@ book.addEventListener("click", e => {
     const hex = ev.target.dataset.c; if (!hex) return;
     recolours.push([c.asset, g.dataset.part, hex]);
     applyColour(c.asset, g.dataset.part, hex);
+    track("recolor", { asset: c.asset, part: g.dataset.part, value: hex });
     cards.filter(x => x.asset === c.asset).forEach(x => x.card.svg.querySelectorAll(".part").forEach(p => sameThing(p.dataset.part, g.dataset.part) && wiggle(p)));
     picker.classList.remove("open");
   };
@@ -211,7 +216,8 @@ async function open(req) {
   const r = await fetch("/api/book", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(req) });
   const b = await r.json();
   if (!r.ok) { $("status").textContent = b.error || "failed"; return; }
-  story = b.story; assetURL = b.assets; page = Math.min(Math.max(0, (+q.get("page") || 1) - 1), story.pages.length - 1);
+  const tOpen = performance.now();
+  story = b.story; assetURL = b.assets; setBook(req.starter || story.title); page = Math.min(Math.max(0, (+q.get("page") || 1) - 1), story.pages.length - 1);
   for (const k of Object.keys(sources)) delete sources[k];
   recolours.length = 0; accessories.length = 0; for (const k in textOverride) delete textOverride[k];
   if (night) await setNight(false);
@@ -221,6 +227,7 @@ async function open(req) {
   await renderPage(page);
   requestAnimationFrame(() => requestAnimationFrame(() => book.classList.add("up")));
   updateStatus();
+  track("book_open", { value: req.twist ? `twist:${req.twist}` : "starter", ms: Math.round(performance.now() - tOpen) });
   window.__ready = true;
 }
 fetch("/api/voices").catch(() => {}); // pre-warm Gradium Realtime sockets so the first read starts fast
@@ -238,11 +245,12 @@ function attachAll(c) { for (const acc of accessories) if (acc.asset === c.asset
 const ACC_SCALE = 1.7; // readable from across the room (attach.js default is sized for a close-up)
 const accessories = []; // {asset, anchor, kind, svg}
 const textOverride = {}; // page index → text that mentions an accessory
-async function setNight(on) { if (on === night) return; night = on; await setNightMode(book, cards, on); }
+async function setNight(on) { if (on === night) return; night = on; track("night", { value: on ? "on" : "off" }); await setNightMode(book, cards, on); }
 async function giveAccessory(asset, anchor = "head", kind = "crown") {
   if (!["crown", "hat", "flower"].includes(kind) || accessories.some(a => a.asset === asset && a.kind === kind)) return;
   const svg = await getText(`../night/accessories/${kind}.svg`);
   accessories.push({ asset, anchor, kind, svg });
+  track("attach", { asset, part: anchor, value: kind });
   cards.filter(c => c.asset === asset).forEach(c => { attach(c.card, anchor, svg, { kind, scale: ACC_SCALE }); c.card.svg.querySelectorAll(`[data-part^="${kind}"]`).forEach(g => partReact(c.card, g)); });
   const who = [...story.cast].find(a => a.id === asset);
   const r = await fetch("/api/mention", { method: "POST", headers: { "Content-Type": "application/json" },
@@ -250,6 +258,7 @@ async function giveAccessory(asset, anchor = "head", kind = "crown") {
   if (r.ok) { const { text } = await r.json(); textOverride[page] = text; $("text").textContent = text; }
 }
 window.setNight = setNight; window.giveAccessory = giveAccessory;
+$("takehome").onclick = () => { track("take_home", { part: "pdf", value: story.cast.map(c => c.id).join(",") }); openTakeHome(window.bookState()); }; // ✂ the cast as the kid left it → A4 cut-out sheet
 window.bookState = () => ({ story, sources, recolours, accessories, night, page, cards }); // read-only view for take-home/, events/ and tests
 
 // ---------- voice: read aloud (Gradium) + hold-to-talk edits (ASR → Gemini → edit ops on the REAL part names) ----------
@@ -262,6 +271,7 @@ const partsByAsset = () => Object.fromEntries(Object.entries(sources).map(([id, 
 const hooks = {
   recolor: (asset, part, color) => {
     recolours.push([asset, part, color]); applyColour(asset, part, color);
+    track("recolor", { asset, part, value: color });
     cards.filter(c => c.asset === asset).forEach(c => c.card.svg.querySelectorAll(".part").forEach(g => sameThing(g.dataset.part, part) && wiggle(g)));
   },
   attach: (asset, anchor, accessory) => giveAccessory(asset, anchor, accessory),
@@ -270,7 +280,9 @@ const hooks = {
 
 async function voiceEdit(utterance) {
   $("status").textContent = `“${utterance}”…`;
+  const t0 = performance.now();
   const ops = await requestVoiceEdit(utterance, { story, parts: partsByAsset() });
+  track("voice_edit", { asset: ops[0]?.asset || "", part: ops.map(o => o.op === "recolor" ? `recolor:${o.asset}.${o.part}=${o.color}` : o.op === "attach" ? `attach:${o.asset}.${o.accessory}` : `mood:${o.palette}`).join(", ") || "none", value: utterance, ms: Math.round(performance.now() - t0) });
   applyOps(ops, hooks);
   $("status").textContent = ops.length ? ops.map(o => o.op === "recolor" ? `${o.part} → ${o.color}` : o.op === "attach" ? `+ ${o.accessory}` : o.palette).join(", ") : "didn't catch that";
   return ops;

@@ -14,7 +14,8 @@ import { draw, hashPrompt, isCached, readCached, readMeta, jobStatus, queueStats
 import { plan, starters, assetsOf } from "./planner.mjs";
 import { parts, stripScenery, summarize } from "./parts.mjs";
 import { mentionAccessory } from "../night/mention.mjs";
-import { handleVoice } from "../voice/routes.mjs"; // /api/narrate, /api/voice-edit, /api/asr, /api/voices
+import { handleVoice } from "../voice/routes.mjs";
+import { handleEvents, recordEvent } from "../events/routes.mjs"; // ClickHouse (chDB) event log + /events/ query screen // /api/narrate, /api/voice-edit, /api/asr, /api/voices
 
 loadEnv();
 const PORT = Number(process.env.PORT) || 5190;
@@ -53,7 +54,11 @@ function startBook(story, source, note) {
   for (const a of assetsOf(story)) {
     const hash = hashPrompt(a.prompt);
     assets[a.id] = hash;
-    if (!isCached(hash)) { pending.push(a.id); draw(a.prompt).catch(() => {}); } // errors surface via /status
+    if (isCached(hash)) { recordEvent({ book: story.title, kind: "f13_draw", asset: a.id, part: "cached", value: a.prompt.slice(0, 120), ms: 0 }); continue; }
+    pending.push(a.id);
+    const t0 = Date.now();
+    draw(a.prompt).then(() => recordEvent({ book: story.title, kind: "f13_draw", asset: a.id, part: "fresh", value: a.prompt.slice(0, 120), ms: Date.now() - t0 }))
+      .catch(() => {}); // errors surface via /status
   }
   books.set(id, { id, story, source, assets, created: Date.now() });
   const urls = Object.fromEntries(Object.entries(assets).map(([k, h]) => [k, `/api/asset/${h}`]));
@@ -88,6 +93,7 @@ async function serveStatic(req, res, pathname) {
 async function route(req, res) {
   const url = new URL(req.url, "http://x"), p = url.pathname;
   if (await handleVoice(req, res, url)) return;
+  if (await handleEvents(req, res, url)) return;
   if (req.method === "OPTIONS") return send(res, 204, "", "text/plain", { "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type" });
   let m;
   if (req.method === "GET" && p === "/api/starters") {
@@ -107,7 +113,9 @@ async function route(req, res) {
   if (req.method === "POST" && p === "/api/book") {
     const body = await readJson(req);
     if (!body.starter && !body.twist) return send(res, 400, { error: 'send {starter:"pip"} or {twist:"..."}' });
+    const tPlan = Date.now();
     const { story, source, note } = await plan(body);
+    if (body.twist) recordEvent({ book: story.title, kind: "gemini_plan", part: source, value: String(body.twist).slice(0, 200), ms: Date.now() - tPlan });
     return send(res, 200, startBook(story, source, note));
   }
   if (req.method === "GET" && (m = p.match(/^\/api\/book\/([\w-]+)\/status$/))) {

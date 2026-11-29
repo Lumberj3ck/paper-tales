@@ -14,27 +14,27 @@
     {
       "text": "Pip the little fox lived at the edge of the Whispering Wood. Every evening she counted the red toadstools on her way home.",
       "mood": "calm",
-      "cards": [{ "asset": "fir", "x": 0.15, "depth": 0.2 }, { "asset": "mushrooms", "x": 0.72, "depth": 0.6 }, { "asset": "pip", "x": 0.42, "depth": 0.85 }]
+      "cards": [{ "asset": "fir", "x": 0.14, "depth": 0.22 }, { "asset": "mushrooms", "x": 0.68, "depth": 0.65 }, { "asset": "pip", "x": 0.36, "depth": 0.85 }]
     },
     {
-      "text": "One morning, Old Owl brought exciting news: tea and honey cake, on the other side of the river! Pip packed her satchel and skipped along the path.",
+      "text": "One morning, Old Owl brought exciting news: tea and honey cake on the other side of the river! Pip packed her satchel and skipped along the path.",
       "mood": "happy",
-      "cards": [{ "asset": "fir", "x": 0.85, "depth": 0.25 }, { "asset": "owl", "x": 0.22, "depth": 0.5 }, { "asset": "pip", "x": 0.55, "depth": 0.85 }]
+      "cards": [{ "asset": "fir", "x": 0.85, "depth": 0.22 }, { "asset": "owl", "x": 0.7, "depth": 0.54 }, { "asset": "pip", "x": 0.34, "depth": 0.85 }]
     },
     {
       "text": "But the only way across was the wobbly bridge. It creaked and it swayed, and Pip's little paws froze.",
       "mood": "scared",
-      "cards": [{ "asset": "fir", "x": 0.1, "depth": 0.2 }, { "asset": "bridge", "x": 0.58, "depth": 0.5 }, { "asset": "pip", "x": 0.3, "depth": 0.85 }]
+      "cards": [{ "asset": "fir", "x": 0.12, "depth": 0.2 }, { "asset": "bridge", "x": 0.6, "depth": 0.48 }, { "asset": "pip", "x": 0.28, "depth": 0.86 }]
     },
     {
       "text": "\"One step, then another,\" hooted Owl softly. Pip took a deep breath and walked all the way across.",
       "mood": "brave",
-      "cards": [{ "asset": "bridge", "x": 0.45, "depth": 0.45 }, { "asset": "owl", "x": 0.82, "depth": 0.3 }, { "asset": "pip", "x": 0.6, "depth": 0.85 }]
+      "cards": [{ "asset": "bridge", "x": 0.38, "depth": 0.46 }, { "asset": "owl", "x": 0.76, "depth": 0.5 }, { "asset": "pip", "x": 0.56, "depth": 0.85 }]
     },
     {
-      "text": "The tea was warm and the stars came out one by one. Pip curled her fluffy tail around her nose. Goodnight, brave little fox.",
+      "text": "The tea was warm, and the stars came out one by one. Pip curled her fluffy tail around her nose. Goodnight, brave little fox.",
       "mood": "sleepy",
-      "cards": [{ "asset": "fir", "x": 0.82, "depth": 0.2 }, { "asset": "mushrooms", "x": 0.22, "depth": 0.55 }, { "asset": "owl", "x": 0.62, "depth": 0.5 }, { "asset": "pip", "x": 0.42, "depth": 0.85 }]
+      "cards": [{ "asset": "fir", "x": 0.79, "depth": 0.2 }, { "asset": "mushrooms", "x": 0.18, "depth": 0.64 }, { "asset": "owl", "x": 0.66, "depth": 0.56 }, { "asset": "pip", "x": 0.38, "depth": 0.85 }]
     }
   ]
 }

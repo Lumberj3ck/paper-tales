@@ -1,0 +1,908 @@
+{
+  "timestamp": "2026-11-29T00:41:00.677Z",
+  "suites": {
+    "B": {
+      "cleanTurnMs": 1315,
+      "afterDoubleClickNext": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "fit": "0.8333333333333334",
+        "page": 3,
+        "pagesTotal": 5,
+        "title": "Pip and the Wobbly Bridge",
+        "night": false,
+        "bookClasses": [
+          "book"
+        ],
+        "leafActive": [],
+        "status": "",
+        "barOverflow": false,
+        "bar": {
+          "x": 216,
+          "y": 840,
+          "w": 1008,
+          "h": 46,
+          "r": 1224,
+          "b": 886
+        },
+        "prev": {
+          "x": 22,
+          "y": 423,
+          "w": 54,
+          "h": 54,
+          "r": 76,
+          "b": 477
+        },
+        "next": {
+          "x": 1364,
+          "y": 423,
+          "w": 54,
+          "h": 54,
+          "r": 1418,
+          "b": 477
+        },
+        "bookRect": {
+          "x": 108,
+          "y": 312,
+          "w": 1233,
+          "h": 568,
+          "r": 1341,
+          "b": 880
+        },
+        "text": {
+          "x": 203,
+          "y": 680,
+          "w": 448,
+          "h": 91,
+          "r": 651,
+          "b": 771
+        },
+        "plate": {
+          "x": 936,
+          "y": 765,
+          "w": 323,
+          "h": 46,
+          "r": 1259,
+          "b": 812
+        },
+        "titleRect": {
+          "x": 236,
+          "y": 642,
+          "w": 0,
+          "h": 0,
+          "r": 236,
+          "b": 642
+        },
+        "folioL": {
+          "x": 184,
+          "y": 829,
+          "w": 13,
+          "h": 17,
+          "r": 197,
+          "b": 847
+        },
+        "folioR": {
+          "x": 1251,
+          "y": 810,
+          "w": 14,
+          "h": 17,
+          "r": 1265,
+          "b": 827
+        },
+        "textOverflow": false,
+        "pickerOpen": false,
+        "picker": null,
+        "pickerOffscreen": false,
+        "cardCount": 9,
+        "cards": [
+          {
+            "asset": "ground",
+            "flat": true,
+            "pending": false,
+            "parts": 4,
+            "rect": {
+              "x": 202,
+              "y": 320,
+              "w": 1035,
+              "h": 309
+            }
+          },
+          {
+            "asset": "hills",
+            "flat": false,
+            "pending": false,
+            "parts": 3,
+            "rect": {
+              "x": 266,
+              "y": 219,
+              "w": 893,
+              "h": 163
+            }
+          },
+          {
+            "asset": "fir",
+            "flat": false,
+            "pending": false,
+            "parts": 49,
+            "rect": {
+              "x": 220,
+              "y": 225,
+              "w": 252,
+              "h": 198
+            }
+          },
+          {
+            "asset": "fir",
+            "flat": false,
+            "pending": false,
+            "parts": 49,
+            "rect": {
+              "x": 966,
+              "y": 232,
+              "w": 241,
+              "h": 188
+            }
+          },
+          {
+            "asset": "grass",
+            "flat": false,
+            "pending": false,
+            "parts": 55,
+            "rect": {
+              "x": 1010,
+              "y": 520,
+              "w": 230,
+              "h": 123
+            }
+          },
+          {
+            "asset": "grass",
+            "flat": false,
+            "pending": false,
+            "parts": 55,
+            "rect": {
+              "x": 243,
+              "y": 504,
+              "w": 163,
+              "h": 87
+            }
+          },
+          {
+            "asset": "bridge",
+            "flat": false,
+            "pending": false,
+            "parts": 52,
+            "rect": {
+              "x": 401,
+              "y": 360,
+              "w": 552,
+              "h": 124
+            }
+          },
+          {
+            "asset": "owl",
+            "flat": false,
+            "pending": false,
+            "parts": 18,
+            "rect": {
+              "x": 859,
+              "y": 303,
+              "w": 218,
+              "h": 146
+            }
+          },
+          {
+            "asset": "pip",
+            "flat": false,
+            "pending": false,
+            "parts": 37,
+            "rect": {
+              "x": 679,
+              "y": 434,
+              "w": 259,
+              "h": 142
+            }
+          }
+        ]
+      },
+      "afterArrowRightSpam": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "fit": "0.8333333333333334",
+        "page": 4,
+        "pagesTotal": 5,
+        "title": "Pip and the Wobbly Bridge",
+        "night": false,
+        "bookClasses": [
+          "book",
+          "up"
+        ],
+        "leafActive": [],
+        "status": "",
+        "barOverflow": false,
+        "bar": {
+          "x": 216,
+          "y": 840,
+          "w": 1008,
+          "h": 46,
+          "r": 1224,
+          "b": 886
+        },
+        "prev": {
+          "x": 22,
+          "y": 423,
+          "w": 54,
+          "h": 54,
+          "r": 76,
+          "b": 477
+        },
+        "next": {
+          "x": 1362,
+          "y": 421,
+          "w": 58,
+          "h": 58,
+          "r": 1420,
+          "b": 479
+        },
+        "bookRect": {
+          "x": 110,
+          "y": 310,
+          "w": 1232,
+          "h": 576,
+          "r": 1343,
+          "b": 886
+        },
+        "text": {
+          "x": 198,
+          "y": 681,
+          "w": 455,
+          "h": 124,
+          "r": 653,
+          "b": 805
+        },
+        "plate": {
+          "x": 938,
+          "y": 761,
+          "w": 322,
+          "h": 48,
+          "r": 1260,
+          "b": 810
+        },
+        "titleRect": {
+          "x": 236,
+          "y": 646,
+          "w": 0,
+          "h": 0,
+          "r": 236,
+          "b": 646
+        },
+        "folioL": {
+          "x": 186,
+          "y": 833,
+          "w": 20,
+          "h": 18,
+          "r": 207,
+          "b": 851
+        },
+        "folioR": {
+          "x": 1249,
+          "y": 806,
+          "w": 18,
+          "h": 17,
+          "r": 1267,
+          "b": 823
+        },
+        "textOverflow": false,
+        "pickerOpen": false,
+        "picker": null,
+        "pickerOffscreen": false,
+        "cardCount": 8,
+        "cards": [
+          {
+            "asset": "ground",
+            "flat": true,
+            "pending": false,
+            "parts": 1,
+            "rect": {
+              "x": 202,
+              "y": 318,
+              "w": 1035,
+              "h": 316
+            }
+          },
+          {
+            "asset": "hills",
+            "flat": false,
+            "pending": false,
+            "parts": 3,
+            "rect": {
+              "x": 264,
+              "y": 217,
+              "w": 893,
+              "h": 168
+            }
+          },
+          {
+            "asset": "grass",
+            "flat": false,
+            "pending": false,
+            "parts": 55,
+            "rect": {
+              "x": 1012,
+              "y": 519,
+              "w": 229,
+              "h": 121
+            }
+          },
+          {
+            "asset": "grass",
+            "flat": false,
+            "pending": false,
+            "parts": 55,
+            "rect": {
+              "x": 243,
+              "y": 507,
+              "w": 164,
+              "h": 86
+            }
+          },
+          {
+            "asset": "fir",
+            "flat": false,
+            "pending": false,
+            "parts": 49,
+            "rect": {
+              "x": 828,
+              "y": 216,
+              "w": 259,
+              "h": 212
+            }
+          },
+          {
+            "asset": "mushrooms",
+            "flat": false,
+            "pending": false,
+            "parts": 13,
+            "rect": {
+              "x": 421,
+              "y": 449,
+              "w": 122,
+              "h": 61
+            }
+          },
+          {
+            "asset": "owl",
+            "flat": false,
+            "pending": false,
+            "parts": 18,
+            "rect": {
+              "x": 716,
+              "y": 342,
+              "w": 204,
+              "h": 149
+            }
+          },
+          {
+            "asset": "pip",
+            "flat": false,
+            "pending": false,
+            "parts": 37,
+            "rect": {
+              "x": 521,
+              "y": 434,
+              "w": 258,
+              "h": 147
+            }
+          }
+        ]
+      },
+      "afterArrowLeftSpam": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "fit": "0.8333333333333334",
+        "page": 3,
+        "pagesTotal": 5,
+        "title": "Pip and the Wobbly Bridge",
+        "night": false,
+        "bookClasses": [
+          "book",
+          "up"
+        ],
+        "leafActive": [],
+        "status": "",
+        "barOverflow": false,
+        "bar": {
+          "x": 216,
+          "y": 840,
+          "w": 1008,
+          "h": 46,
+          "r": 1224,
+          "b": 886
+        },
+        "prev": {
+          "x": 22,
+          "y": 423,
+          "w": 54,
+          "h": 54,
+          "r": 76,
+          "b": 477
+        },
+        "next": {
+          "x": 1362,
+          "y": 421,
+          "w": 58,
+          "h": 58,
+          "r": 1420,
+          "b": 479
+        },
+        "bookRect": {
+          "x": 115,
+          "y": 305,
+          "w": 1231,
+          "h": 590,
+          "r": 1346,
+          "b": 895
+        },
+        "text": {
+          "x": 208,
+          "y": 681,
+          "w": 449,
+          "h": 101,
+          "r": 657,
+          "b": 782
+        },
+        "plate": {
+          "x": 942,
+          "y": 754,
+          "w": 321,
+          "h": 53,
+          "r": 1263,
+          "b": 806
+        },
+        "titleRect": {
+          "x": 236,
+          "y": 652,
+          "w": 0,
+          "h": 0,
+          "r": 236,
+          "b": 652
+        },
+        "folioL": {
+          "x": 191,
+          "y": 841,
+          "w": 12,
+          "h": 18,
+          "r": 203,
+          "b": 859
+        },
+        "folioR": {
+          "x": 1256,
+          "y": 798,
+          "w": 14,
+          "h": 17,
+          "r": 1270,
+          "b": 815
+        },
+        "textOverflow": false,
+        "pickerOpen": false,
+        "picker": null,
+        "pickerOffscreen": false,
+        "cardCount": 9,
+        "cards": [
+          {
+            "asset": "ground",
+            "flat": true,
+            "pending": false,
+            "parts": 4,
+            "rect": {
+              "x": 202,
+              "y": 313,
+              "w": 1034,
+              "h": 327
+            }
+          },
+          {
+            "asset": "hills",
+            "flat": false,
+            "pending": false,
+            "parts": 3,
+            "rect": {
+              "x": 259,
+              "y": 213,
+              "w": 893,
+              "h": 177
+            }
+          },
+          {
+            "asset": "fir",
+            "flat": false,
+            "pending": false,
+            "parts": 49,
+            "rect": {
+              "x": 214,
+              "y": 229,
+              "w": 248,
+              "h": 204
+            }
+          },
+          {
+            "asset": "fir",
+            "flat": false,
+            "pending": false,
+            "parts": 49,
+            "rect": {
+              "x": 956,
+              "y": 225,
+              "w": 245,
+              "h": 189
+            }
+          },
+          {
+            "asset": "grass",
+            "flat": false,
+            "pending": false,
+            "parts": 55,
+            "rect": {
+              "x": 1008,
+              "y": 511,
+              "w": 232,
+              "h": 126
+            }
+          },
+          {
+            "asset": "grass",
+            "flat": false,
+            "pending": false,
+            "parts": 55,
+            "rect": {
+              "x": 242,
+              "y": 510,
+              "w": 162,
+              "h": 91
+            }
+          },
+          {
+            "asset": "bridge",
+            "flat": false,
+            "pending": false,
+            "parts": 52,
+            "rect": {
+              "x": 398,
+              "y": 356,
+              "w": 552,
+              "h": 133
+            }
+          },
+          {
+            "asset": "owl",
+            "flat": false,
+            "pending": false,
+            "parts": 18,
+            "rect": {
+              "x": 851,
+              "y": 298,
+              "w": 221,
+              "h": 148
+            }
+          },
+          {
+            "asset": "pip",
+            "flat": false,
+            "pending": false,
+            "parts": 37,
+            "rect": {
+              "x": 676,
+              "y": 430,
+              "w": 262,
+              "h": 146
+            }
+          }
+        ]
+      },
+      "afterPaperClick": {
+        "viewport": {
+          "vw": 1440,
+          "vh": 900
+        },
+        "fit": "0.8333333333333334",
+        "page": 4,
+        "pagesTotal": 5,
+        "title": "Pip and the Wobbly Bridge",
+        "night": false,
+        "bookClasses": [
+          "book"
+        ],
+        "leafActive": [],
+        "status": "",
+        "barOverflow": false,
+        "bar": {
+          "x": 216,
+          "y": 840,
+          "w": 1008,
+          "h": 46,
+          "r": 1224,
+          "b": 886
+        },
+        "prev": {
+          "x": 22,
+          "y": 423,
+          "w": 54,
+          "h": 54,
+          "r": 76,
+          "b": 477
+        },
+        "next": {
+          "x": 1362,
+          "y": 421,
+          "w": 58,
+          "h": 58,
+          "r": 1420,
+          "b": 479
+        },
+        "bookRect": {
+          "x": 115,
+          "y": 305,
+          "w": 1232,
+          "h": 591,
+          "r": 1347,
+          "b": 896
+        },
+        "text": {
+          "x": 202,
+          "y": 681,
+          "w": 457,
+          "h": 132,
+          "r": 659,
+          "b": 813
+        },
+        "plate": {
+          "x": 944,
+          "y": 751,
+          "w": 321,
+          "h": 53,
+          "r": 1264,
+          "b": 805
+        },
+        "titleRect": {
+          "x": 236,
+          "y": 653,
+          "w": 0,
+          "h": 0,
+          "r": 236,
+          "b": 653
+        },
+        "folioL": {
+          "x": 191,
+          "y": 842,
+          "w": 20,
+          "h": 18,
+          "r": 211,
+          "b": 860
+        },
+        "folioR": {
+          "x": 1253,
+          "y": 795,
+          "w": 18,
+          "h": 17,
+          "r": 1271,
+          "b": 812
+        },
+        "textOverflow": false,
+        "pickerOpen": false,
+        "picker": null,
+        "pickerOffscreen": false,
+        "cardCount": 8,
+        "cards": [
+          {
+            "asset": "ground",
+            "flat": true,
+            "pending": false,
+            "parts": 1,
+            "rect": {
+              "x": 202,
+              "y": 313,
+              "w": 1034,
+              "h": 328
+            }
+          },
+          {
+            "asset": "hills",
+            "flat": false,
+            "pending": false,
+            "parts": 3,
+            "rect": {
+              "x": 258,
+              "y": 214,
+              "w": 892,
+              "h": 178
+            }
+          },
+          {
+            "asset": "grass",
+            "flat": false,
+            "pending": false,
+            "parts": 55,
+            "rect": {
+              "x": 1011,
+              "y": 511,
+              "w": 230,
+              "h": 122
+            }
+          },
+          {
+            "asset": "grass",
+            "flat": false,
+            "pending": false,
+            "parts": 55,
+            "rect": {
+              "x": 242,
+              "y": 512,
+              "w": 163,
+              "h": 88
+            }
+          },
+          {
+            "asset": "fir",
+            "flat": false,
+            "pending": false,
+            "parts": 49,
+            "rect": {
+              "x": 820,
+              "y": 213,
+              "w": 262,
+              "h": 212
+            }
+          },
+          {
+            "asset": "mushrooms",
+            "flat": false,
+            "pending": false,
+            "parts": 13,
+            "rect": {
+              "x": 420,
+              "y": 452,
+              "w": 121,
+              "h": 63
+            }
+          },
+          {
+            "asset": "owl",
+            "flat": false,
+            "pending": false,
+            "parts": 18,
+            "rect": {
+              "x": 711,
+              "y": 340,
+              "w": 207,
+              "h": 151
+            }
+          },
+          {
+            "asset": "pip",
+            "flat": false,
+            "pending": false,
+            "parts": 37,
+            "rect": {
+              "x": 521,
+              "y": 434,
+              "w": 258,
+              "h": 150
+            }
+          }
+        ]
+      },
+      "postStressTurnWorked": false,
+      "staleTimerTimeline": [
+        {
+          "t": 0,
+          "page": 2,
+          "expectedMood": "scared",
+          "actualMood": ""
+        },
+        {
+          "t": 250,
+          "page": 2,
+          "expectedMood": "scared",
+          "actualMood": ""
+        },
+        {
+          "t": 500,
+          "page": 2,
+          "expectedMood": "scared",
+          "actualMood": ""
+        },
+        {
+          "t": 750,
+          "page": 2,
+          "expectedMood": "scared",
+          "actualMood": ""
+        },
+        {
+          "t": 1000,
+          "page": 2,
+          "expectedMood": "scared",
+          "actualMood": ""
+        },
+        {
+          "t": 1250,
+          "page": 2,
+          "expectedMood": "scared",
+          "actualMood": "scared"
+        },
+        {
+          "t": 1500,
+          "page": 2,
+          "expectedMood": "scared",
+          "actualMood": "scared"
+        },
+        {
+          "t": 1750,
+          "page": 2,
+          "expectedMood": "scared",
+          "actualMood": "scared"
+        },
+        {
+          "t": 2000,
+          "page": 2,
+          "expectedMood": "scared",
+          "actualMood": "scared"
+        },
+        {
+          "t": 2250,
+          "page": 2,
+          "expectedMood": "scared",
+          "actualMood": "scared"
+        },
+        {
+          "t": 2500,
+          "page": 2,
+          "expectedMood": "scared",
+          "actualMood": "scared"
+        },
+        {
+          "t": 2750,
+          "page": 2,
+          "expectedMood": "scared",
+          "actualMood": "scared"
+        },
+        {
+          "t": 3000,
+          "page": 2,
+          "expectedMood": "scared",
+          "actualMood": "scared"
+        }
+      ],
+      "logs": {
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ],
+        "consoleWarns": [],
+        "pageErrors": [],
+        "failedReqs": [],
+        "badStatuses": [
+          {
+            "url": "http://localhost:5190/favicon.ico",
+            "status": 404,
+            "method": "GET"
+          }
+        ]
+      }
+    }
+  },
+  "anomalies": [
+    {
+      "suite": "B",
+      "msg": "busy flag appears STUCK after rapid turns",
+      "data": {
+        "beforePage": 4,
+        "afterPage": 4
+      }
+    }
+  ]
+}

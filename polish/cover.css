@@ -49,9 +49,9 @@ body:has(.book.pt-closed) .nav {
 .book.pt-closed .edge,
 .book.pt-opening:not(.pt-halfway) .edge {
   left: 50%;
-  bottom: -2px;
-  height: 20px;
-  transform: translateZ(20px) rotateX(-90deg);
+  bottom: -18px;
+  height: 18px;
+  transform: translateZ(2px) rotateX(-90deg);
 }
 .book.pt-closed .page.left,
 .book.pt-opening:not(.pt-halfway) .page.left {

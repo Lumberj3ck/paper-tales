@@ -231,7 +231,7 @@ export function attachCover(bookEl, opts = {}) {
       // Mid-swing: as the front board passes vertical (~90deg), reveal the open left spread underneath
       later(() => {
         bookEl.classList.add("pt-halfway");
-      }, 610);
+      }, 405);
 
       // Swing complete: settle flat, then trigger pop-up cards to rise
       later(() => {
