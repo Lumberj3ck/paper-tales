@@ -156,7 +156,8 @@ async function readCachedStory({ starter, twist, world }) {
     if (!existsSync(file)) continue;
     try {
       const parsed = JSON.parse(await readFile(file, "utf8"));
-      const target = parsed?.targetKey ? JSON.parse(await readFile(join(STORY_CACHE_DIR, `${parsed.targetKey}.json`), "utf8")) : parsed;
+      const targetRef = parsed?.targetHash || parsed?.targetKey;
+      const target = targetRef ? JSON.parse(await readFile(join(STORY_CACHE_DIR, `${targetRef}.json`), "utf8")) : parsed;
       if (target?.story) {
         return { story: validateStory(target.story, { normalize: false }), source: target.source || "gemini", cachedStory: true };
       }
@@ -179,7 +180,7 @@ async function writeCachedStory({ starter, twist, world }, story, source) {
     });
     // Also point the twist-only alias at this story so /book/?twist=... without world param hits it cleanly
     const aliasPath = join(STORY_CACHE_DIR, `alias-${storyCacheKey(starter, normTwist, "")}.json`);
-    await atomicJsonWrite(aliasPath, { targetKey: key, palette: story.palette, savedAt: new Date().toISOString() });
+    await atomicJsonWrite(aliasPath, { targetHash: key, palette: story.palette, savedAt: new Date().toISOString() });
   } catch (e) {
     console.error("story cache write failed:", e.message);
   }
