@@ -1,0 +1,41 @@
+{
+  "title": "Bramble and the Fallen Star",
+  "palette": "forest",
+  "cast": [
+    { "id": "bramble", "prompt": "a small round hedgehog with soft brown spines, big shiny eyes and a tiny pink nose, wearing a knitted hat, cute and charming, side view", "size": "small" },
+    { "id": "star", "prompt": "a little golden star with a sweet smiling face, storybook style, isolated object", "size": "tiny" }
+  ],
+  "props": [
+    { "id": "fir", "prompt": "a tall fir tree", "size": "huge" },
+    { "id": "moon", "prompt": "a smiling crescent moon, storybook style, isolated object", "size": "medium" },
+    { "id": "ladder", "prompt": "a tall wooden ladder, storybook style, side view, isolated object", "size": "large" },
+    { "id": "mushrooms", "prompt": "a group of three small red toadstool mushrooms", "size": "tiny" }
+  ],
+  "pages": [
+    {
+      "text": "Bramble the hedgehog loved the quiet of the night. She liked to sit under the tall fir tree and say hello to the moon.",
+      "mood": "calm",
+      "cards": [{ "asset": "fir", "x": 0.2, "depth": 0.25 }, { "asset": "moon", "x": 0.78, "depth": 0.1 }, { "asset": "bramble", "x": 0.5, "depth": 0.85 }]
+    },
+    {
+      "text": "Plink! A tiny star tumbled down and landed among the toadstools. \"Hello,\" it twinkled. \"I fell out of the sky!\"",
+      "mood": "happy",
+      "cards": [{ "asset": "mushrooms", "x": 0.42, "depth": 0.55 }, { "asset": "star", "x": 0.6, "depth": 0.7 }, { "asset": "bramble", "x": 0.25, "depth": 0.85 }]
+    },
+    {
+      "text": "The sky was so very high, and Bramble was so very small. Her spines trembled just thinking about it.",
+      "mood": "scared",
+      "cards": [{ "asset": "fir", "x": 0.3, "depth": 0.3 }, { "asset": "moon", "x": 0.82, "depth": 0.1 }, { "asset": "bramble", "x": 0.55, "depth": 0.85 }]
+    },
+    {
+      "text": "Bramble found a long wooden ladder and climbed up, up, up, with the star tucked safely in her hat. \"I can do this,\" she whispered.",
+      "mood": "brave",
+      "cards": [{ "asset": "fir", "x": 0.18, "depth": 0.25 }, { "asset": "ladder", "x": 0.5, "depth": 0.5 }, { "asset": "star", "x": 0.68, "depth": 0.6 }, { "asset": "bramble", "x": 0.45, "depth": 0.85 }]
+    },
+    {
+      "text": "The star sparkled back into its place, right beside the moon. Bramble yawned a big yawn and curled up under the fir. Goodnight, little star.",
+      "mood": "sleepy",
+      "cards": [{ "asset": "moon", "x": 0.7, "depth": 0.1 }, { "asset": "star", "x": 0.85, "depth": 0.15 }, { "asset": "fir", "x": 0.2, "depth": 0.3 }, { "asset": "bramble", "x": 0.45, "depth": 0.85 }]
+    }
+  ]
+}

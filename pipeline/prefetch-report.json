@@ -1,0 +1,867 @@
+{
+ "date": "2026-11-28T22:09:25.115Z",
+ "results": [
+  {
+   "prompt": "a small round hedgehog with soft brown spines, big shiny eyes and a tiny pink nose, wearing a knitted hat, cute and charming, side view",
+   "uses": [
+    "bramble/bramble"
+   ],
+   "ok": true,
+   "cached": true,
+   "seconds": 0,
+   "groups": 15,
+   "named": 15,
+   "unnamed": 0,
+   "parts": [
+    {
+     "name": "quill back",
+     "count": 1
+    },
+    {
+     "name": "body",
+     "count": 1
+    },
+    {
+     "name": "hat",
+     "count": 1
+    },
+    {
+     "name": "hat brim",
+     "count": 1
+    },
+    {
+     "name": "head quill",
+     "count": 1
+    },
+    {
+     "name": "foreleg",
+     "count": 2
+    },
+    {
+     "name": "snout",
+     "count": 1
+    },
+    {
+     "name": "pom-pom",
+     "count": 1
+    },
+    {
+     "name": "ear",
+     "count": 1
+    },
+    {
+     "name": "hind leg",
+     "count": 1
+    },
+    {
+     "name": "eye patch",
+     "count": 1
+    },
+    {
+     "name": "eye",
+     "count": 1
+    },
+    {
+     "name": "nose",
+     "count": 1
+    },
+    {
+     "name": "quill",
+     "count": 1
+    }
+   ],
+   "scenery": [],
+   "isScene": false,
+   "bytes": 24908,
+   "hash": "c5af2916ac0595178eca7eb7c606f8f740ab5a96d33c1d74b41a81198587eea1"
+  },
+  {
+   "prompt": "a little golden star with a sweet smiling face, storybook style, isolated object",
+   "uses": [
+    "bramble/star"
+   ],
+   "ok": true,
+   "cached": true,
+   "seconds": 0,
+   "groups": 8,
+   "named": 6,
+   "unnamed": 2,
+   "parts": [
+    {
+     "name": "star",
+     "count": 1
+    },
+    {
+     "name": "eye",
+     "count": 2
+    },
+    {
+     "name": "blush",
+     "count": 2
+    },
+    {
+     "name": "mouth",
+     "count": 1
+    }
+   ],
+   "scenery": [],
+   "isScene": false,
+   "bytes": 4208,
+   "hash": "83b482ea67e5f08623e82448969cfb2e19980ccebf0be7cbdfaf5736d2b2c648"
+  },
+  {
+   "prompt": "a tall fir tree",
+   "uses": [
+    "bramble/fir",
+    "pip/fir"
+   ],
+   "ok": true,
+   "cached": true,
+   "seconds": 0,
+   "groups": 63,
+   "named": 60,
+   "unnamed": 3,
+   "parts": [
+    {
+     "name": "branch",
+     "count": 26
+    },
+    {
+     "name": "trunk",
+     "count": 8
+    },
+    {
+     "name": "cone",
+     "count": 26
+    }
+   ],
+   "scenery": [],
+   "isScene": false,
+   "bytes": 65062,
+   "hash": "9e37626ef00354fbf62d33723f2ee8b405e48d3247aef185a912a97a5e3dda43"
+  },
+  {
+   "prompt": "a smiling crescent moon, storybook style, isolated object",
+   "uses": [
+    "bramble/moon"
+   ],
+   "ok": true,
+   "cached": true,
+   "seconds": 0,
+   "groups": 1,
+   "named": 1,
+   "unnamed": 0,
+   "parts": [
+    {
+     "name": "crescent moon",
+     "count": 1
+    }
+   ],
+   "scenery": [],
+   "isScene": false,
+   "bytes": 1000,
+   "hash": "69990dfab7a85a5f6641f502ee09a79b5ccc786af9e6a7d43b11b8c1cb3859b4"
+  },
+  {
+   "prompt": "a tall wooden ladder, storybook style, side view, isolated object",
+   "uses": [
+    "bramble/ladder"
+   ],
+   "ok": true,
+   "cached": true,
+   "seconds": 0,
+   "groups": 43,
+   "named": 43,
+   "unnamed": 0,
+   "parts": [
+    {
+     "name": "side rail",
+     "count": 7
+    },
+    {
+     "name": "tread",
+     "count": 21
+    },
+    {
+     "name": "riser",
+     "count": 10
+    },
+    {
+     "name": "hinge",
+     "count": 4
+    },
+    {
+     "name": "foot",
+     "count": 1
+    }
+   ],
+   "scenery": [],
+   "isScene": false,
+   "bytes": 20695,
+   "hash": "d4056b5e3c87e96c61085b4c48a92efe74a0a52ed2f9cebb9774f94e6d9e0589"
+  },
+  {
+   "prompt": "a group of three small red toadstool mushrooms",
+   "uses": [
+    "bramble/mushrooms",
+    "pip/mushrooms"
+   ],
+   "ok": true,
+   "cached": true,
+   "seconds": 0,
+   "groups": 14,
+   "named": 14,
+   "unnamed": 0,
+   "parts": [
+    {
+     "name": "cap",
+     "count": 3
+    },
+    {
+     "name": "stem",
+     "count": 3
+    },
+    {
+     "name": "ring",
+     "count": 5
+    },
+    {
+     "name": "cap underside",
+     "count": 3
+    }
+   ],
+   "scenery": [],
+   "isScene": false,
+   "bytes": 9647,
+   "hash": "23676c3104e01855728978a00c472a78125be332ca919f7b888261d02d94f88a"
+  },
+  {
+   "prompt": "a small fluffy bunny with long floppy ears and big shiny eyes, wearing a yellow raincoat, cute and charming, side view",
+   "uses": [
+    "lulu/lulu"
+   ],
+   "ok": true,
+   "cached": true,
+   "seconds": 0,
+   "groups": 34,
+   "named": 34,
+   "unnamed": 0,
+   "parts": [
+    {
+     "name": "coat body",
+     "count": 2
+    },
+    {
+     "name": "head",
+     "count": 1
+    },
+    {
+     "name": "body",
+     "count": 1
+    },
+    {
+     "name": "coat sleeve",
+     "count": 1
+    },
+    {
+     "name": "front paw",
+     "count": 1
+    },
+    {
+     "name": "tail",
+     "count": 1
+    },
+    {
+     "name": "coat collar",
+     "count": 2
+    },
+    {
+     "name": "rear ear",
+     "count": 1
+    },
+    {
+     "name": "coat hem",
+     "count": 1
+    },
+    {
+     "name": "inner ear",
+     "count": 1
+    },
+    {
+     "name": "front leg",
+     "count": 1
+    },
+    {
+     "name": "hind paw",
+     "count": 1
+    },
+    {
+     "name": "sleeve cuff",
+     "count": 1
+    },
+    {
+     "name": "sleeve opening",
+     "count": 2
+    },
+    {
+     "name": "coat front panel",
+     "count": 1
+    },
+    {
+     "name": "chest fur",
+     "count": 1
+    },
+    {
+     "name": "hind leg",
+     "count": 1
+    },
+    {
+     "name": "coat seam",
+     "count": 1
+    },
+    {
+     "name": "eye",
+     "count": 1
+    },
+    {
+     "name": "coat toggle",
+     "count": 3
+    },
+    {
+     "name": "coat button",
+     "count": 3
+    },
+    {
+     "name": "blue clasp",
+     "count": 2
+    },
+    {
+     "name": "mouth",
+     "count": 1
+    },
+    {
+     "name": "eye outline",
+     "count": 1
+    },
+    {
+     "name": "nose",
+     "count": 1
+    },
+    {
+     "name": "eye highlight",
+     "count": 1
+    }
+   ],
+   "scenery": [],
+   "isScene": false,
+   "bytes": 31317,
+   "hash": "0b8344cb56ff3e82e9717689c200a628f13c4f69ab43c62792d173c85f306541"
+  },
+  {
+   "prompt": "a small round green frog with big shiny eyes and a wide smile, sitting, cute and charming, side view",
+   "uses": [
+    "lulu/frog"
+   ],
+   "ok": true,
+   "cached": true,
+   "seconds": 0,
+   "groups": 23,
+   "named": 23,
+   "unnamed": 0,
+   "parts": [
+    {
+     "name": "body",
+     "count": 1
+    },
+    {
+     "name": "hind leg",
+     "count": 1
+    },
+    {
+     "name": "belly",
+     "count": 1
+    },
+    {
+     "name": "foreleg",
+     "count": 2
+    },
+    {
+     "name": "lower chest",
+     "count": 1
+    },
+    {
+     "name": "upper chest",
+     "count": 1
+    },
+    {
+     "name": "foot",
+     "count": 3
+    },
+    {
+     "name": "front thigh",
+     "count": 1
+    },
+    {
+     "name": "iris",
+     "count": 1
+    },
+    {
+     "name": "toe",
+     "count": 2
+    },
+    {
+     "name": "eye",
+     "count": 2
+    },
+    {
+     "name": "tympanum",
+     "count": 1
+    },
+    {
+     "name": "eyelid",
+     "count": 1
+    },
+    {
+     "name": "foreleg joint",
+     "count": 2
+    },
+    {
+     "name": "toe pad",
+     "count": 1
+    },
+    {
+     "name": "tympanum fold",
+     "count": 1
+    },
+    {
+     "name": "nostril",
+     "count": 1
+    }
+   ],
+   "scenery": [],
+   "isScene": false,
+   "bytes": 25140,
+   "hash": "d44e5c4eed394c6259a42b30a2b9dbdf10d3fbb7f971c0c2ade382aa6ec81be0"
+  },
+  {
+   "prompt": "a small wooden rowing boat, storybook style, side view, isolated object",
+   "uses": [
+    "lulu/boat"
+   ],
+   "ok": true,
+   "cached": true,
+   "seconds": 0,
+   "groups": 41,
+   "named": 38,
+   "unnamed": 3,
+   "parts": [
+    {
+     "name": "hull",
+     "count": 3
+    },
+    {
+     "name": "interior hull",
+     "count": 22
+    },
+    {
+     "name": "gunwale",
+     "count": 2
+    },
+    {
+     "name": "thwart",
+     "count": 8
+    },
+    {
+     "name": "rib",
+     "count": 3
+    }
+   ],
+   "scenery": [],
+   "isScene": false,
+   "bytes": 12245,
+   "hash": "a6ab1b50ac5136036c0dd1e1c110ebc22dcf7cf588f5f740d08e5906d57cf68a"
+  },
+  {
+   "prompt": "a round green lily pad with one pink water lily flower, isolated object",
+   "uses": [
+    "lulu/lilypad"
+   ],
+   "ok": true,
+   "cached": true,
+   "seconds": 0,
+   "groups": 60,
+   "named": 59,
+   "unnamed": 1,
+   "parts": [
+    {
+     "name": "lily pad",
+     "count": 20
+    },
+    {
+     "name": "petal",
+     "count": 36
+    },
+    {
+     "name": "sepal",
+     "count": 1
+    },
+    {
+     "name": "stamen",
+     "count": 2
+    }
+   ],
+   "scenery": [],
+   "isScene": false,
+   "bytes": 44496,
+   "hash": "8f0bc33525f43b675d06f25143d339fa09e43d020e0c795db6ce14603b3b185c"
+  },
+  {
+   "prompt": "a clump of tall cattail reeds, storybook style, isolated object",
+   "uses": [
+    "lulu/reeds"
+   ],
+   "ok": true,
+   "cached": true,
+   "seconds": 0,
+   "groups": 65,
+   "named": 65,
+   "unnamed": 0,
+   "parts": [
+    {
+     "name": "stem",
+     "count": 35
+    },
+    {
+     "name": "leaf",
+     "count": 19
+    },
+    {
+     "name": "cattail head",
+     "count": 11
+    }
+   ],
+   "scenery": [],
+   "isScene": false,
+   "bytes": 34731,
+   "hash": "d3e6f0e258ef39d56506bfbcb169f0aa31bb16f70bd387ea30725447c3d1020f"
+  },
+  {
+   "prompt": "a little red and white striped lighthouse, storybook style, isolated object",
+   "uses": [
+    "lulu/lighthouse"
+   ],
+   "ok": true,
+   "cached": true,
+   "seconds": 0,
+   "groups": 45,
+   "named": 45,
+   "unnamed": 0,
+   "parts": [
+    {
+     "name": "rock",
+     "count": 1
+    },
+    {
+     "name": "tower wall",
+     "count": 4
+    },
+    {
+     "name": "red stripe",
+     "count": 1
+    },
+    {
+     "name": "door",
+     "count": 1
+    },
+    {
+     "name": "gallery wall",
+     "count": 2
+    },
+    {
+     "name": "roof",
+     "count": 1
+    },
+    {
+     "name": "plinth",
+     "count": 2
+    },
+    {
+     "name": "gallery deck",
+     "count": 1
+    },
+    {
+     "name": "lantern glass",
+     "count": 5
+    },
+    {
+     "name": "step",
+     "count": 3
+    },
+    {
+     "name": "door lintel",
+     "count": 1
+    },
+    {
+     "name": "orb",
+     "count": 1
+    },
+    {
+     "name": "window pane",
+     "count": 7
+    },
+    {
+     "name": "corbel",
+     "count": 6
+    },
+    {
+     "name": "window lintel",
+     "count": 3
+    },
+    {
+     "name": "window sill",
+     "count": 3
+    },
+    {
+     "name": "lantern bar",
+     "count": 2
+    },
+    {
+     "name": "finial",
+     "count": 1
+    }
+   ],
+   "scenery": [
+    "rock"
+   ],
+   "isScene": false,
+   "bytes": 21263,
+   "hash": "9379ec992d08beb6f3b7205c64c96efa312c314c2d85ee4a54aa364074096ccf"
+  },
+  {
+   "prompt": "a small chubby fox kit with a fluffy tail and big shiny eyes, wearing a scarf and a satchel, cute and charming, side view",
+   "uses": [
+    "pip/pip"
+   ],
+   "ok": true,
+   "cached": true,
+   "seconds": 0,
+   "groups": 49,
+   "named": 47,
+   "unnamed": 2,
+   "parts": [
+    {
+     "name": "body",
+     "count": 1
+    },
+    {
+     "name": "head",
+     "count": 1
+    },
+    {
+     "name": "tail tip",
+     "count": 1
+    },
+    {
+     "name": "scarf",
+     "count": 2
+    },
+    {
+     "name": "satchel flap",
+     "count": 2
+    },
+    {
+     "name": "cheek",
+     "count": 1
+    },
+    {
+     "name": "front paw",
+     "count": 2
+    },
+    {
+     "name": "hind paw",
+     "count": 2
+    },
+    {
+     "name": "chest",
+     "count": 1
+    },
+    {
+     "name": "belly",
+     "count": 2
+    },
+    {
+     "name": "inner ear",
+     "count": 3
+    },
+    {
+     "name": "satchel body",
+     "count": 4
+    },
+    {
+     "name": "scarf fringe",
+     "count": 1
+    },
+    {
+     "name": "ear",
+     "count": 3
+    },
+    {
+     "name": "foreleg",
+     "count": 1
+    },
+    {
+     "name": "satchel strap",
+     "count": 4
+    },
+    {
+     "name": "hind leg",
+     "count": 1
+    },
+    {
+     "name": "buckle",
+     "count": 3
+    },
+    {
+     "name": "eye",
+     "count": 1
+    },
+    {
+     "name": "nose",
+     "count": 1
+    },
+    {
+     "name": "mouth",
+     "count": 1
+    },
+    {
+     "name": "satchel clasp",
+     "count": 1
+    },
+    {
+     "name": "shoulder",
+     "count": 1
+    },
+    {
+     "name": "eyelid",
+     "count": 1
+    },
+    {
+     "name": "whisker",
+     "count": 5
+    },
+    {
+     "name": "eyebrow",
+     "count": 1
+    }
+   ],
+   "scenery": [],
+   "isScene": false,
+   "bytes": 33811,
+   "hash": "76b56fbd9cff52371b33ced02132b98ff76c6ca8046db5d3f4beefe56aad4efa"
+  },
+  {
+   "prompt": "a small round owl with fluffy feathers and big shiny eyes, perched, cute and charming, side view",
+   "uses": [
+    "pip/owl"
+   ],
+   "ok": true,
+   "cached": false,
+   "seconds": 13.9,
+   "groups": 19,
+   "named": 19,
+   "unnamed": 0,
+   "parts": [
+    {
+     "name": "body",
+     "count": 1
+    },
+    {
+     "name": "wing",
+     "count": 1
+    },
+    {
+     "name": "head",
+     "count": 1
+    },
+    {
+     "name": "facial disc",
+     "count": 1
+    },
+    {
+     "name": "tail",
+     "count": 2
+    },
+    {
+     "name": "foot",
+     "count": 2
+    },
+    {
+     "name": "pupil",
+     "count": 2
+    },
+    {
+     "name": "undertail",
+     "count": 1
+    },
+    {
+     "name": "beak",
+     "count": 1
+    },
+    {
+     "name": "talon",
+     "count": 5
+    },
+    {
+     "name": "eye reflection",
+     "count": 2
+    }
+   ],
+   "scenery": [],
+   "isScene": false,
+   "bytes": 32655,
+   "hash": "c3a4d49b422f6cea9657d6ae47b09b748bf9a07d96e9a7904a7529e8a74fa091"
+  },
+  {
+   "prompt": "a small arched wooden footbridge, storybook style, side view, isolated object",
+   "uses": [
+    "pip/bridge"
+   ],
+   "ok": true,
+   "cached": true,
+   "seconds": 0,
+   "groups": 54,
+   "named": 52,
+   "unnamed": 2,
+   "parts": [
+    {
+     "name": "handrail",
+     "count": 5
+    },
+    {
+     "name": "side beam",
+     "count": 2
+    },
+    {
+     "name": "railing post",
+     "count": 10
+    },
+    {
+     "name": "end beam",
+     "count": 2
+    },
+    {
+     "name": "walkway plank",
+     "count": 27
+    },
+    {
+     "name": "bracket",
+     "count": 6
+    }
+   ],
+   "scenery": [],
+   "isScene": false,
+   "bytes": 15595,
+   "hash": "dbe25da4297b70786fa3ab71714ed2cdb6751652688e5ebd8aa0cbecca377552"
+  }
+ ]
+}

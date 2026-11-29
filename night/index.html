@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Tales · Night &amp; Accessories</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/paper.css">
+<style>
+  .panel {
+    position: fixed; right: 16px; top: 16px; z-index: 6; color: #e9dcc0;
+    font: 13px/1.45 ui-sans-serif, system-ui, sans-serif;
+    background: rgba(10, 16, 24, .64); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px; padding: 10px 12px; backdrop-filter: blur(6px);
+  }
+  .panel .row { display: flex; gap: 6px; align-items: center; margin: 5px 0; flex-wrap: wrap; }
+  .panel .lbl { opacity: .72; font-size: 12px; min-width: 68px; }
+  .panel button {
+    font: inherit; background: #263344; color: #e9dcc0; border: 1px solid #485b75;
+    border-radius: 6px; padding: 4px 10px; cursor: pointer; transition: background .15s, border-color .15s;
+  }
+  .panel button:hover { background: #364860; }
+  .panel button.on { background: #c8632f; border-color: #e0893f; color: #fff; }
+  .panel .hint { opacity: .6; font-size: 11px; margin-top: 4px; }
+  .hide-ui .panel { display: none; }
+</style>
+</head>
+<body>
+<div class="panel" id="panel">
+  <div class="row">
+    <span class="lbl">Time</span>
+    <button data-time="day" class="on">Day</button>
+    <button data-time="night">Night</button>
+  </div>
+  <div class="row">
+    <span class="lbl">Accessory</span>
+    <button data-acc="crown">Crown</button>
+    <button data-acc="hat">Hat</button>
+    <button data-acc="flower">Flower</button>
+    <button data-acc="none" class="on">None</button>
+  </div>
+  <div class="row">
+    <span class="lbl">Head pose</span>
+    <button data-head="0" class="on">Level</button>
+    <button data-head="-10">Tilt -10°</button>
+    <button data-head="10">Tilt +10°</button>
+  </div>
+  <div class="hint">Tap any part (including crown!) to wiggle &amp; recolour</div>
+</div>
+
+<div class="scene"><div class="book" id="book">
+  <div class="cover"></div><div class="stack"></div><div class="edge"></div>
+  <div class="page left"></div><div class="page right"></div>
+  <p class="text" id="text"></p>
+  <div class="folio" style="left:70px">4</div><div class="folio" style="right:70px">5</div>
+  <div class="plate"><b>Plate II</b>The Wobbly Bridge</div>
+</div></div>
+
+<div class="picker" id="picker"></div>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>

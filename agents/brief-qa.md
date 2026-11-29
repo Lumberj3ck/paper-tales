@@ -1,0 +1,8 @@
+YOUR FOLDER: ./qa/  (READ-ONLY everywhere else — you must not edit any other file; you report, the lead fixes)
+
+Task: red-team QA of the live app before the demo. Judges: creativity 70%, real problem 30%; the demo script is PLAN.md §9.
+1. Drive the real book headless with puppeteer (http://localhost:5190/book/?starter=pip, also bramble and lulu), at 1440×900 and at 1280×720 and a tablet 1024×768: open, turn every page forwards and back fast (double-clicks, spamming arrow keys mid-turn), tap many parts (recolour via the swatch picker), `window.voiceEdit(...)` with 10 varied utterances (including odd ones), `window.setNight(true/false)` toggling mid-turn, `window.giveAccessory("pip","head","crown"|"hat"|"flower")` twice, switch starter mid-way, resize the window. Collect console errors, failed requests, visual glitches (take screenshots of every anomaly), stuck states (busy flag never reset, cards that never rise, picker stuck open), and timings (time to first spread, turn duration, voice-edit latency).
+2. Performance: measure frames per second during a page turn and during mouse tilt (use CDP Performance metrics or requestAnimationFrame counting in the page) at 1440×900; list the heaviest elements (SVG filters, number of cards/paths).
+3. Walk the demo script (PLAN.md §9) step by step and flag anything that can fail on stage.
+4. Write qa/REPORT.md: a ranked list (severity: blocker / major / minor / polish), each with exact repro steps, screenshot path and a suggested fix (file + what to change). Keep it factual; don't pad. Also note what works well.
+Do not call F13 (another agent is drawing). Gemini/Gradium calls through the app's endpoints are fine.

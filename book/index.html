@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Tales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/paper.css">
+<style>
+  /* page turns: cards fold down fast (no stagger), a paper leaf flips over the spine, new cards rise */
+  .book.folding .card { transition: transform calc(.42s * var(--slow, 1)) cubic-bezier(.5, 0, .75, .3) 0s; }
+  .book.folding .shadow, .book.folding .contact { transition: opacity .3s ease 0s, transform .42s ease 0s; }
+  .up .slot.pending .card { --lean: 0deg; } .up .slot.pending .shadow { opacity: 0; transform: none; } /* drawn late: rise on arrival */
+  .page-content { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+  .page-content > * { transition: opacity .25s ease; }
+  .book.swapping .page-content > * { opacity: 0; }
+  .leaf {
+    position: absolute; top: 0; width: 50%; height: 100%; transform-style: preserve-3d; pointer-events: none;
+    background-color: var(--paper); background-image: linear-gradient(rgba(255,251,240,.5), rgba(255,251,240,.5)), var(--grain), linear-gradient(to left, #efe2c6, var(--paper) 10%, var(--paper-2) 85%, var(--gutter));
+    background-blend-mode: normal, multiply, normal; background-size: auto, 256px 256px, auto; display: none;
+  }
+  .leaf.next { left: 50%; transform-origin: 0 50%; }
+  .leaf.prev { left: 0; transform-origin: 100% 50%; }
+  .leaf.go { display: block; }
+  .leaf.next.go { animation: flipNext calc(.8s * var(--slow, 1)) cubic-bezier(.45, .05, .35, 1) forwards; }
+  .leaf.prev.go { animation: flipPrev calc(.8s * var(--slow, 1)) cubic-bezier(.45, .05, .35, 1) forwards; }
+  @keyframes flipNext { from { transform: translateZ(9px) rotateY(0) } to { transform: translateZ(9px) rotateY(-180deg) } }
+  @keyframes flipPrev { from { transform: translateZ(9px) rotateY(0) } to { transform: translateZ(9px) rotateY(180deg) } }
+
+  .nav { position: fixed; top: 50%; z-index: 4; width: 54px; height: 54px; margin-top: -27px; border-radius: 50%; border: 0; cursor: pointer;
+    background: #fbf4e2 var(--grain); background-blend-mode: multiply; color: #7b2f2b; font: 600 28px/54px "Fraunces", serif;
+    box-shadow: 0 6px 18px rgba(0,0,0,.35); transition: transform .2s, opacity .2s; }
+  .nav:hover { transform: scale(1.08); }
+  .nav[disabled] { opacity: 0; pointer-events: none; }
+  #prev { left: 22px; } #next { right: 22px; }
+  .bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 4; display: flex; gap: 10px; align-items: center;
+    font: 13px/1 ui-sans-serif, system-ui, sans-serif; color: #e9dcc0; background: rgba(10,16,15,.5); padding: 7px 10px; border-radius: 99px; backdrop-filter: blur(4px); }
+  .bar select, .bar input, .bar button { font: inherit; background: #2e3a38; color: #e9dcc0; border: 1px solid #50605c; border-radius: 99px; padding: 5px 10px; }
+  .bar input { width: 230px; } .bar button { white-space: nowrap; } .bar { white-space: nowrap; }
+  .bar button { cursor: pointer; } .bar button.on { background: #c8632f; border-color: #c8632f; color: #fff; } .bar button:hover { background: #c8632f; border-color: #c8632f; }
+  .dots { display: flex; gap: 5px; } .dots i { width: 7px; height: 7px; border-radius: 50%; background: #50605c; } .dots i.on { background: #e0893f; }
+  .status { opacity: .75; min-width: 120px; }
+  .title-line { position: absolute; left: 70px; top: 540px; transform: translateZ(8px); font-size: 15px; letter-spacing: .3em; font-variant-caps: all-small-caps; color: #a88c6c; }
+  .hide-ui .bar, .hide-ui .nav { display: none; }
+</style>
+</head>
+<body>
+<div class="scene"><div class="book" id="book">
+  <div class="cover"></div><div class="stack"></div><div class="edge"></div>
+  <div class="page left"></div><div class="page right"></div>
+  <div class="page-content">
+    <div class="title-line" id="bookTitle"></div>
+    <p class="text" id="text"></p>
+    <div class="folio" id="folioL" style="left:70px"></div><div class="folio" id="folioR" style="right:70px"></div>
+    <div class="plate" id="plate"></div>
+  </div>
+  <div class="leaf next" id="leafNext"></div><div class="leaf prev" id="leafPrev"></div>
+</div></div>
+<button class="nav" id="prev" aria-label="Previous page">‹</button>
+<button class="nav" id="next" aria-label="Next page">›</button>
+<div class="bar">
+  <select id="starter"></select>
+  <input id="twist" placeholder="or tell a twist… (e.g. a firefly helps Pip home)">
+  <button id="go">Make it</button>
+  <button id="read" title="Read aloud">🔊 read</button>
+  <button id="mic" title="Hold to talk: “make her scarf red”">🎤 talk</button>
+  <span class="dots" id="dots"></span>
+  <span class="status" id="status"></span>
+</div>
+<div class="picker" id="picker"></div>
+<script type="module" src="./book.js"></script>
+</body>
+</html>

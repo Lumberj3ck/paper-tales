@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Tales · Take Home Test Harness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: radial-gradient(120% 90% at 50% 35%, #34494a, #172120);
+    color: #fbf4e2; font-family: "Fraunces", Georgia, serif;
+  }
+  .card {
+    background: rgba(16, 24, 23, 0.78); border: 1px solid rgba(235, 218, 185, 0.2);
+    border-radius: 14px; padding: 26px 32px; max-width: 480px; text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  h1 { margin: 0 0 8px; font-size: 22px; }
+  p { margin: 0 0 18px; color: #c7b597; font-size: 14.5px; line-height: 1.5; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  button {
+    font: 600 13.5px/1 ui-sans-serif, system-ui, sans-serif; padding: 10px 16px;
+    border-radius: 99px; border: 1px solid rgba(235, 218, 185, 0.25);
+    background: #2b3a38; color: #f6ecd6; cursor: pointer;
+  }
+  button.primary { background: #c8632f; border-color: #df7d49; color: #fff; }
+  button:hover { filter: brightness(1.08); }
+  #log { margin-top: 14px; font: 12px/1.4 ui-monospace, monospace; color: #b5a387; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>✂ Take the Cast Home — Test</h1>
+  <p>Loads Pip &amp; Owl from the running pipeline, applies a red scarf + crown, and triggers <code>openTakeHome(state)</code>.</p>
+  <div class="row">
+    <button class="primary" id="run-crown">Pip (red scarf + crown) + Owl</button>
+    <button id="run-hat">Pip (blue scarf + hat) + Owl</button>
+    <button id="run-flower">Pip (flower) + Owl</button>
+  </div>
+  <div id="log">Loading Pip story from /api/book…</div>
+</div>
+<script type="module">
+  import { openTakeHome, castFromBook } from "./takehome.js";
+
+  const log = msg => (document.getElementById("log").textContent = msg);
+  const res = await fetch("/api/book", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ starter: "pip" }),
+  });
+  const book = await res.json();
+  const sources = {};
+  for (const c of book.story.cast) {
+    sources[c.id] = await (await fetch(book.assets[c.id] + "?clean=1")).text();
+  }
+  const accSvgs = {};
+  for (const kind of ["crown", "hat", "flower"]) {
+    accSvgs[kind] = await (await fetch(`../night/accessories/${kind}.svg`)).text();
+  }
+  log(`Ready: ${book.story.title} (${Object.keys(sources).join(", ")})`);
+
+  const launch = (recolours, accessories) => {
+    const state = { story: book.story, sources, recolours, accessories, cards: [] };
+    window.__lastCast = castFromBook(state);
+    window.__thHandle = openTakeHome(state);
+  };
+
+  document.getElementById("run-crown").onclick = () => launch(
+    [["pip", "scarf", "#a3412c"]],
+    [{ asset: "pip", anchor: "head", kind: "crown", svg: accSvgs.crown }]
+  );
+  document.getElementById("run-hat").onclick = () => launch(
+    [["pip", "scarf", "#41687a"]],
+    [{ asset: "pip", anchor: "head", kind: "hat", svg: accSvgs.hat }]
+  );
+  document.getElementById("run-flower").onclick = () => launch(
+    [["pip", "scarf", "#6f8f4e"]],
+    [{ asset: "pip", anchor: "head", kind: "flower", svg: accSvgs.flower }]
+  );
+</script>
+</body>
+</html>

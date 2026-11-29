@@ -1,0 +1,650 @@
+/* Paper Tales cover + "The End" back spread. Drop-in companion for src/paper.css & book/. */
+
+@property --pt-shift-x { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --pt-shift-y { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --pt-rx-off  { syntax: "<angle>";  inherits: true; initial-value: 0deg; }
+
+.book.pt-has-cover {
+  transform:
+    scale(var(--fit, 1))
+    translate(var(--pt-shift-x, 0px), var(--pt-shift-y, 0px))
+    rotateX(calc(var(--rx, 56deg) + var(--pt-rx-off, 0deg)))
+    rotateZ(var(--rz, 0deg));
+  transition:
+    --pt-shift-x 1.25s cubic-bezier(.36, .04, .22, 1),
+    --pt-shift-y 1.25s cubic-bezier(.36, .04, .22, 1),
+    --pt-rx-off  1.25s cubic-bezier(.36, .04, .22, 1);
+}
+
+/* Hide prev/next arrows while the book cover is closed */
+body:has(.book.pt-closed) .nav {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Closed posture: center the right-hand closed book on the table at a warm reading angle */
+.book.pt-closed {
+  --pt-shift-x: -310px;
+  --pt-shift-y: -70px;
+  --pt-rx-off: -16deg;
+}
+
+/* While closed (and during the first half of the cover swing), hide the left open spread cleanly */
+.book.pt-closed .cover,
+.book.pt-opening:not(.pt-halfway) .cover {
+  left: calc(50% - 14px);
+  border-radius: 14px 10px 10px 14px;
+}
+.book.pt-closed .stack,
+.book.pt-opening:not(.pt-halfway) .stack {
+  left: 50%;
+  border-radius: 0 4px 4px 0;
+}
+.book.pt-closed .edge,
+.book.pt-opening:not(.pt-halfway) .edge {
+  left: 50%;
+  height: 22px;
+  transform: translateZ(22px) rotateX(-90deg);
+}
+.book.pt-closed .page.left,
+.book.pt-opening:not(.pt-halfway) .page.left {
+  opacity: 0;
+  visibility: hidden;
+}
+.book.pt-closed .page-content,
+.book.pt-opening:not(.pt-halfway) .page-content {
+  opacity: 0;
+  pointer-events: none;
+}
+.book.pt-closed .slot,
+.book.pt-opening:not(.pt-halfway) .slot {
+  opacity: 0;
+  pointer-events: none;
+}
+.book.pt-closed .card,
+.book.pt-opening .card {
+  --lean: 0deg;
+}
+.book.pt-closed .shadow,
+.book.pt-opening .shadow,
+.book.pt-closed .contact,
+.book.pt-opening .contact {
+  opacity: 0;
+}
+.book.pt-opening.pt-halfway .page-content,
+.book.pt-opening.pt-halfway .slot {
+  transition: opacity .45s ease;
+}
+
+/* Right-hand page block fore-edge thickness (visible on the closed book) */
+.pt-fore-edge {
+  position: absolute;
+  top: 0;
+  right: -6px;
+  width: 22px;
+  height: 100%;
+  transform-origin: 100% 50%;
+  transform: translateZ(22px) rotateY(-90deg);
+  background: repeating-linear-gradient(to right, #efe3c8 0 1px, #cdb990 1px 2.5px);
+  box-shadow: inset 0 0 12px rgba(59, 42, 34, .22);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.book.pt-closed .pt-fore-edge,
+.book.pt-opening:not(.pt-halfway) .pt-fore-edge {
+  opacity: 1;
+}
+
+/* Rounded spine cap on the closed book */
+.pt-spine-edge {
+  position: absolute;
+  top: -20px;
+  bottom: -20px;
+  left: calc(50% - 14px);
+  width: 24px;
+  transform-origin: 0% 50%;
+  transform: translateZ(22px) rotateY(90deg);
+  background: linear-gradient(to right, #421715, var(--cloth) 45%, #8a3a35 72%, #4e1c1a);
+  border-radius: 3px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.book.pt-closed .pt-spine-edge,
+.book.pt-opening:not(.pt-halfway) .pt-spine-edge {
+  opacity: 1;
+}
+
+/* Dynamic cast shadow on the right page while the front cover lifts */
+.pt-cover-cast {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform: translateZ(8px);
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(35, 20, 14, .46) 0%, rgba(35, 20, 14, .18) 42%, transparent 85%);
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.book.pt-opening:not(.pt-halfway) .pt-cover-cast {
+  opacity: 1;
+}
+
+/* ---------- Front Cover Board (3D hinged along the spine at left: 50%) ---------- */
+.pt-front-cover {
+  position: absolute;
+  left: 50%;
+  top: -20px;
+  bottom: -20px;
+  width: calc(50% + 26px);
+  transform-origin: 0% 50%;
+  transform-style: preserve-3d;
+  transform: translateZ(23px) rotateY(0deg);
+  cursor: pointer;
+  z-index: 6;
+  transition: transform 1.25s cubic-bezier(.38, .05, .24, 1), opacity .4s ease;
+}
+.book.pt-opening .pt-front-cover,
+.book.pt-open .pt-front-cover {
+  transform: translateZ(10px) rotateY(-179deg);
+  cursor: default;
+}
+.book.pt-open .pt-front-cover {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Subtle hover lift invitation when closed */
+.book.pt-closed .pt-front-cover:hover {
+  transform: translateZ(24px) rotateY(-6deg);
+}
+
+.pt-cover-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 5px 12px 12px 5px;
+  overflow: hidden;
+}
+
+/* Outer cloth face */
+.pt-cover-front {
+  background:
+    radial-gradient(125% 105% at 28% 18%, rgba(255, 232, 192, .11), transparent 58%),
+    radial-gradient(90% 90% at 88% 92%, rgba(20, 4, 4, .34), transparent 65%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .026) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, .055) 0 1px, transparent 1px 4px),
+    linear-gradient(160deg, #86342f 0%, var(--cloth) 48%, var(--cloth-2) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 178, .22),
+    inset -3px -3px 10px rgba(24, 6, 4, .45),
+    0 24px 55px rgba(0, 0, 0, .42);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 52px 56px 46px 74px;
+  color: #ebd09b;
+  user-select: none;
+}
+
+/* Bookbinder's cloth spine groove & raised bands along the left edge */
+.pt-cover-front::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 34px;
+  background: linear-gradient(
+    to right,
+    rgba(255, 235, 200, .14) 0px,
+    rgba(255, 235, 200, .03) 6px,
+    rgba(0, 0, 0, .28) 22px,
+    rgba(255, 230, 185, .14) 26px,
+    transparent 34px
+  );
+  pointer-events: none;
+}
+
+/* Double gold-foil embossed decorative border */
+.pt-cover-frame {
+  position: absolute;
+  inset: 26px 26px 26px 48px;
+  border: 1.5px solid rgba(226, 189, 114, .62);
+  border-radius: 5px;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 5px transparent,
+    inset 0 0 0 6px rgba(226, 189, 114, .28),
+    0 1px 0 rgba(36, 10, 8, .65);
+}
+
+.pt-cover-corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  color: rgba(226, 189, 114, .72);
+  pointer-events: none;
+}
+.pt-cover-corner.tl { top: 34px; left: 56px; }
+.pt-cover-corner.tr { top: 34px; right: 34px; transform: scaleX(-1); }
+.pt-cover-corner.bl { bottom: 34px; left: 56px; transform: scaleY(-1); }
+.pt-cover-corner.br { bottom: 34px; right: 34px; transform: scale(-1); }
+
+/* Top imprint */
+.pt-cover-imprint {
+  position: relative;
+  z-index: 1;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 16px;
+  letter-spacing: .34em;
+  font-variant-caps: all-small-caps;
+  color: #e4c07a;
+  text-shadow: 0 1px 0 rgba(32, 9, 6, .72), 0 -1px 0 rgba(255, 236, 192, .2);
+}
+
+/* Pasted paper bookplate label with Pip the fox */
+.pt-cover-label {
+  position: relative;
+  z-index: 1;
+  width: 390px;
+  height: 310px;
+  padding: 18px 22px 16px;
+  border-radius: 6px;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(255, 251, 240, .48), rgba(255, 251, 240, .48)),
+    var(--grain),
+    radial-gradient(circle at 50% 42%, #fdf7e9 0%, #efe0be 100%);
+  background-blend-mode: normal, multiply, normal;
+  background-size: auto, 256px 256px, auto;
+  transform: rotate(-1.1deg);
+  box-shadow:
+    0 0 0 4px rgba(56, 18, 15, .42),
+    0 10px 24px rgba(24, 6, 4, .45),
+    inset 0 0 0 1px rgba(176, 125, 82, .55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.pt-cover-label::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(163, 65, 44, .34);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.pt-cover-art {
+  width: 310px;
+  height: 228px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.pt-cover-art svg {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 10px rgba(59, 42, 34, .18));
+}
+
+.pt-cover-label-cap {
+  margin-top: 6px;
+  font-size: 13px;
+  letter-spacing: .26em;
+  font-variant-caps: all-small-caps;
+  color: #8d6e50;
+}
+
+/* Embossed gold story title */
+.pt-cover-title-wrap {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 470px;
+}
+.pt-cover-title {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 46px;
+  line-height: 1.08;
+  letter-spacing: .01em;
+  color: #f0d394;
+  text-shadow:
+    0 2px 0 rgba(36, 10, 8, .78),
+    0 -1px 0 rgba(255, 240, 200, .35),
+    0 6px 16px rgba(24, 6, 4, .35);
+  text-wrap: balance;
+}
+.pt-cover-rule {
+  width: 112px;
+  height: 1px;
+  margin: 16px auto 12px;
+  background: linear-gradient(to right, transparent, rgba(232, 198, 128, .75), transparent);
+}
+.pt-cover-subtitle {
+  margin: 0;
+  font-size: 17px;
+  font-style: italic;
+  color: rgba(242, 217, 166, .85);
+  letter-spacing: .03em;
+  text-shadow: 0 1px 0 rgba(32, 9, 6, .65);
+}
+
+/* Bottom tactile "Click to open" pill */
+.pt-cover-cta {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px;
+  border-radius: 99px;
+  border: 1px solid rgba(235, 200, 128, .48);
+  background: rgba(48, 15, 13, .45);
+  color: #f3dba4;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 16px;
+  letter-spacing: .06em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+  animation: pt-cta-breathe 2.6s ease-in-out infinite;
+}
+@keyframes pt-cta-breathe {
+  0%, 100% { transform: translateY(0); opacity: .88; }
+  50% { transform: translateY(-2px); opacity: 1; }
+}
+
+/* Inner endpaper face (seen as the front cover swings past 90deg onto the left) */
+.pt-cover-back {
+  transform: rotateY(180deg);
+  border-radius: 12px 5px 5px 12px;
+  background-color: #f3e4c3;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(163, 65, 44, .06) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 75% 65%, rgba(111, 143, 78, .08) 0 2px, transparent 2.5px),
+    var(--grain),
+    linear-gradient(to left, #d6c198 0%, #f1e3c4 12%, #f7ecd2 90%, #e5d2ab 100%);
+  background-size: 36px 36px, 44px 44px, 256px 256px, auto;
+  background-blend-mode: normal, normal, multiply, normal;
+  box-shadow: inset 0 0 0 18px var(--cloth-2), inset 0 0 28px rgba(59, 42, 34, .22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pt-exlibris {
+  width: 240px;
+  padding: 22px 18px;
+  text-align: center;
+  border: 1.5px solid rgba(141, 110, 80, .48);
+  border-radius: 4px;
+  background: rgba(250, 242, 224, .75);
+  color: #8d6e50;
+  font-family: "Fraunces", Georgia, serif;
+}
+.pt-exlibris small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: .28em;
+  font-variant-caps: all-small-caps;
+  margin-bottom: 6px;
+}
+.pt-exlibris strong {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 20px;
+  color: #5c4331;
+}
+
+/* ---------- "The End" Spread (after the last page) ---------- */
+.pt-end-spread {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(13px);
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  z-index: 5;
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+.pt-end-spread.visible {
+  display: grid;
+}
+.pt-end-spread.shown {
+  opacity: 1;
+}
+
+.pt-end-page {
+  position: relative;
+  height: 100%;
+  padding: 58px 66px 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-blend-mode: normal, multiply, normal;
+  background-size: auto, 256px 256px, auto;
+}
+.pt-end-left {
+  border-radius: 3px 0 0 3px;
+  background-image:
+    linear-gradient(var(--paper-veil, rgba(255, 251, 240, .5)), var(--paper-veil, rgba(255, 251, 240, .5))),
+    var(--grain),
+    linear-gradient(to right, var(--paper-edge, #efe2c6) 0%, var(--paper) 8%, var(--paper-2) 82%, var(--gutter) 100%);
+}
+.pt-end-right {
+  border-radius: 0 3px 3px 0;
+  background-image:
+    linear-gradient(var(--paper-veil, rgba(255, 251, 240, .5)), var(--paper-veil, rgba(255, 251, 240, .5))),
+    var(--grain),
+    linear-gradient(to left, var(--paper-edge, #efe2c6) 0%, var(--paper) 8%, var(--paper-2) 82%, var(--gutter) 100%);
+}
+
+/* Hide underlying story spread content & cards cleanly while The End is shown */
+.book.pt-at-end .page-content,
+.book.pt-at-end .slot {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+
+.pt-end-kicker {
+  font-size: 15px;
+  letter-spacing: .34em;
+  font-variant-caps: all-small-caps;
+  color: var(--meta-ink-2, #a88c6c);
+}
+.pt-end-heading {
+  margin: 8px 0 6px;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-style: italic;
+  font-size: 62px;
+  line-height: 1.05;
+  color: var(--drop-cap, #a3412c);
+}
+.pt-end-story-title {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: .04em;
+  color: var(--meta-ink, #8d6e50);
+}
+
+.pt-end-medallion {
+  width: 280px;
+  height: 224px;
+  border-radius: 50%;
+  border: 2px dashed rgba(176, 125, 82, .52);
+  background: radial-gradient(circle at 50% 50%, rgba(255, 251, 240, .75), rgba(220, 202, 163, .22));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+}
+.book.night .pt-end-medallion {
+  background: radial-gradient(circle at 50% 50%, rgba(49, 77, 115, .45), rgba(15, 22, 38, .25));
+  border-color: rgba(158, 179, 209, .45);
+}
+.pt-end-medallion svg {
+  max-width: 92%;
+  max-height: 92%;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 12px rgba(40, 24, 16, .18));
+}
+
+.pt-end-note {
+  margin: 0;
+  max-width: 390px;
+  font-size: 21px;
+  line-height: 1.42;
+  color: var(--ink);
+  opacity: .88;
+}
+
+.pt-end-links {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.pt-end-ghost {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 17px;
+  color: var(--meta-ink, #8d6e50);
+  background: transparent;
+  border: 1.5px solid rgba(141, 110, 80, .42);
+  border-radius: 99px;
+  padding: 9px 20px;
+  cursor: pointer;
+  transition: transform .18s ease, background .18s ease, color .18s ease;
+}
+.pt-end-ghost:hover {
+  background: rgba(163, 65, 44, .1);
+  color: var(--drop-cap, #a3412c);
+  transform: translateY(-2px);
+}
+
+/* Right page: Cut-out workshop ticket card */
+.pt-cut-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 2.5px dashed rgba(163, 65, 44, .52);
+  border-radius: 14px;
+  padding: 48px 38px 40px;
+  background: rgba(255, 251, 242, .45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: inset 0 0 0 10px rgba(220, 202, 163, .14);
+}
+.book.night .pt-cut-card {
+  background: rgba(23, 38, 64, .52);
+  border-color: rgba(242, 190, 99, .55);
+  box-shadow: inset 0 0 0 10px rgba(158, 179, 209, .08);
+}
+
+.pt-cut-scissors {
+  position: absolute;
+  top: -19px;
+  left: 38px;
+  padding: 0 10px;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--drop-cap, #a3412c);
+  background: var(--paper);
+}
+
+.pt-cut-eyebrow {
+  font-size: 14px;
+  letter-spacing: .3em;
+  font-variant-caps: all-small-caps;
+  color: var(--meta-ink, #8d6e50);
+}
+.pt-cut-title {
+  margin: 10px 0 10px;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 38px;
+  line-height: 1.12;
+  color: var(--ink);
+}
+.pt-cut-desc {
+  margin: 0;
+  max-width: 390px;
+  font-size: 20px;
+  line-height: 1.44;
+  color: var(--ink);
+  opacity: .84;
+}
+
+.pt-cut-steps {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0;
+}
+.pt-cut-step {
+  padding: 9px 15px;
+  border-radius: 8px;
+  background: rgba(220, 202, 163, .36);
+  border: 1px solid rgba(141, 110, 80, .28);
+  font-size: 15px;
+  font-variant-caps: all-small-caps;
+  letter-spacing: .12em;
+  color: var(--ink);
+}
+.book.night .pt-cut-step {
+  background: rgba(49, 77, 115, .42);
+  border-color: rgba(158, 179, 209, .3);
+}
+
+.pt-take-home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 18px 34px;
+  border-radius: 99px;
+  border: 2px solid #e6c27a;
+  background: linear-gradient(180deg, #983b34 0%, var(--cloth) 55%, var(--cloth-2) 100%);
+  color: #fbf4e2;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 23px;
+  letter-spacing: .02em;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(59, 22, 18, .35), inset 0 1px 0 rgba(255, 232, 185, .35);
+  transition: transform .22s cubic-bezier(.25, 1.5, .5, 1), box-shadow .22s ease, filter .2s ease;
+}
+.pt-take-home-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 28px rgba(59, 22, 18, .42), inset 0 1px 0 rgba(255, 232, 185, .48);
+  filter: brightness(1.06);
+}
+.pt-take-home-btn:active {
+  transform: translateY(0) scale(.98);
+}
+
+.pt-cut-footnote {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--meta-ink-2, #a88c6c);
+}

@@ -1,0 +1,281 @@
+// Paper Tales book renderer: story.json from the pipeline → a pop-up book with page turns.
+// Serve via the pipeline server (node pipeline/server.mjs → http://localhost:5190/book/).
+// Query params: starter=pip | twist=…  page=N (1-based)  ui=0  tilt=x,y  recolor=asset.part:#hex
+import { paperize, hexToLab, labToHex, grain, PALETTES } from "../src/paperize.js";
+import { pose, wiggle as partReact } from "../poses/poses.js";
+import { setNightMode, nightify } from "../night/night.js";
+import { attach } from "../night/attach.js";
+import { playNarration, stopNarration, startListening, requestVoiceEdit, applyOps } from "../voice/client.js";
+
+const q = new URLSearchParams(location.search);
+const palette = PALETTES.forest;
+const $ = id => document.getElementById(id);
+const book = $("book");
+document.documentElement.style.setProperty("--grain", `url(${grain()})`);
+if (q.get("ui") === "0") document.body.classList.add("hide-ui");
+
+// ---------- set dressing (same on every page): hills behind, a pasted meadow, firs at the edges, grass in front ----------
+const HILLS = `<svg viewBox="0 0 1200 330">
+<g><!--sun--><circle cx="905" cy="92" r="58" fill="#e7b552"/></g>
+<g><!--far hill--><path d="M0 330 L0 200 C120 140 230 120 360 160 C470 194 560 120 690 96 C820 74 930 150 1040 140 C1110 134 1160 120 1200 112 L1200 330Z" fill="#a8b87a"/></g>
+<g><!--near hill--><path d="M0 330 L0 252 C140 214 300 246 430 226 C560 206 640 236 780 228 C930 220 1060 186 1200 214 L1200 330Z" fill="#7f9a5c"/></g>
+</svg>`;
+const ground = riverX => `<svg viewBox="0 0 1240 820">
+<g><!--meadow--><path d="M34 40 C300 30 900 26 1206 40 L1206 470 C1150 492 1090 470 1030 488 C960 510 900 486 840 500 C760 520 700 496 620 512 C560 524 520 500 460 500 C380 500 330 520 250 506 C170 494 100 512 34 498Z" fill="#c9d49c"/></g>
+${riverX == null ? "" : `<g><!--river--><path transform="translate(${riverX - 790} 0)" d="M712 40 C700 110 742 150 730 220 C720 290 760 330 752 400 C746 450 770 480 790 504 L896 498 C870 470 850 440 852 396 C856 330 818 290 822 222 C828 150 790 104 790 40Z" fill="#7fb0be"/></g>
+<g><!--ripple--><path transform="translate(${riverX - 790} 0)" d="M748 300 C770 296 790 304 806 300 L807 305 C790 309 770 301 749 305Z" fill="#cfe3e4"/></g>
+<g><!--ripple--><path transform="translate(${riverX - 790} 0)" d="M790 440 C812 436 834 444 852 440 L853 445 C834 449 812 441 791 445Z" fill="#cfe3e4"/></g>`}
+</svg>`;
+const SIZE = { tiny: 95, small: 235, medium: 275, large: 360, huge: 330 }; // side of an equal-area square (sizeBy "area")
+const OPTS = { hills: { blend: 0 }, ground: { blend: 0, simplify: false, borderPx: 4, fixedScale: 1 } };
+const place = (x, depth) => [100 + x * 1040, 150 + depth * 360]; // story coords → spread px
+
+// ---------- state ----------
+let story = null, assetURL = {}, kind = {}, page = 0, busy = false;
+const sources = {};      // asset id → svg text (once drawn)
+const recolours = [];    // [asset, part, hex], applied on every page
+let cards = [];          // live cards on the current spread
+
+async function getText(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); return r.text(); }
+const decor = { fir: getText("../style-test/assets/pine-2.svg"), grass: getText("../style-test/assets/grass.svg") };
+
+async function fetchAsset(id) { // poll until F13 has drawn it (the server answers 202 while drawing)
+  for (let i = 0; i < 200; i++) {
+    const r = await fetch(assetURL[id] + "?clean=1");
+    if (r.status === 200) { sources[id] = await r.text(); onAssetReady(id); return; }
+    await new Promise(res => setTimeout(res, 1500));
+  }
+}
+function onAssetReady(id) {
+  updateStatus();
+  if (busy || !story) return;
+  const want = story.pages[page].cards.filter(c => c.asset === id);
+  if (want.length && !cards.some(c => c.asset === id)) addCards(want.map(c => storyCard(c)), true);
+}
+function updateStatus() {
+  const ids = Object.keys(assetURL), done = ids.filter(i => sources[i]).length;
+  $("status").textContent = done < ids.length ? `drawing ${done}/${ids.length}…` : "";
+}
+
+// ---------- cards ----------
+function storyCard(c) {
+  const [x, y] = place(c.x, c.depth);
+  const meta = [...story.cast, ...story.props].find(a => a.id === c.asset);
+  const isCast = story.cast.some(a => a.id === c.asset);
+  return { asset: c.asset, src: () => sources[c.asset], x, y, size: SIZE[meta?.size] || 260, sizeBy: "area", flip: isCast && c.x > 0.62 };
+}
+async function sceneFor(p) {
+  const pg = story.pages[p];
+  const bridge = pg.cards.find(c => /bridge/.test(c.asset));
+  const hasFir = pg.cards.some(c => /fir|pine|tree/.test(c.asset));
+  const firSrc = sources.fir || await decor.fir, grassSrc = await decor.grass;
+  const items = [
+    { asset: "ground", flat: true, src: () => ground(bridge ? place(bridge.x, 0)[0] : null), size: 1240 },
+    { asset: "hills", src: () => HILLS, x: 620, y: 120, size: 1170 },
+  ];
+  if (!hasFir) items.push({ asset: "fir", src: () => firSrc, x: 120, y: 200, size: 380 }, { asset: "fir", src: () => firSrc, x: 1120, y: 215, size: 360, flip: true });
+  items.push({ asset: "grass", src: () => grassSrc, x: 1090, y: 560, size: 210, flip: true }, { asset: "grass", src: () => grassSrc, x: 150, y: 470, size: 150 });
+  return items.concat(pg.cards.map(storyCard));
+}
+
+function build(item, i) {
+  const card = paperize(item.src(), { displaySize: item.size, sizeBy: item.sizeBy, palette, blend: 0.5, ...OPTS[item.asset] });
+  const slot = document.createElement("div");
+  slot.className = "slot";
+  if (item.flat) {
+    slot.classList.add("flat");
+    Object.assign(slot.style, { left: card.viewBox[0] * card.scale + "px", top: card.viewBox[1] * card.scale + "px", width: card.width + "px", height: card.height + "px" });
+    slot.append(card.svg);
+    return { ...item, card, slot };
+  }
+  slot.style.left = item.x + "px"; slot.style.top = item.y + "px";
+  slot.style.setProperty("--delay", `${0.07 * i}s`);
+  const w = card.width, h = card.height;
+  slot.innerHTML = `<img class="shadow" src="${card.silhouetteURL}" style="width:${w}px;height:${h}px;left:${-w / 2}px">
+    <div class="contact" style="width:${w * 0.7}px;left:${-w * 0.35}px"></div>
+    <div class="card" style="width:${w}px;height:${h}px;left:${-w / 2}px;--jit:${((i * 37) % 7 - 3) * 0.45}deg"></div>`;
+  slot.querySelector(".card").append(card.svg);
+  if (item.flip) { card.svg.style.transform = "scaleX(-1)"; slot.querySelector(".shadow").style.scale = "-1 1"; }
+  return { ...item, card, slot };
+}
+function addCards(items, rise) {
+  const start = cards.length;
+  items.forEach((item, k) => {
+    if (!item.src()) return; // not drawn yet: it rises when it arrives
+    const c = build(item, start + k);
+    if (rise) c.slot.classList.add("pending"); // rises on its own (the book is already up)
+    cards.push(c); book.append(c.slot);
+    for (const [a, n, hex] of recolours) if (a === c.asset) applyColour(a, n, hex, [c]);
+    if (rise) attachAll(c); // a late card gets no pose, so it can wear its accessories at once; page cards get them after posing
+    if (night) nightify(c.card, { duration: 0 });
+    if (rise) requestAnimationFrame(() => requestAnimationFrame(() => c.slot.classList.remove("pending")));
+  });
+}
+async function renderPage(p) {
+  cards.forEach(c => c.slot.remove()); cards = [];
+  const pg = story.pages[p];
+  $("text").textContent = textOverride[p] || pg.text;
+  $("bookTitle").textContent = p === 0 ? story.title : "";
+  $("plate").innerHTML = `<b>Plate ${roman(p + 1)}</b>${story.title}`;
+  $("folioL").textContent = 2 * p + 2; $("folioR").textContent = 2 * p + 3;
+  $("prev").disabled = p === 0; $("next").disabled = p === story.pages.length - 1;
+  $("dots").innerHTML = story.pages.map((_, i) => `<i class="${i === p ? "on" : ""}"></i>`).join("");
+  addCards(await sceneFor(p), false);
+  const mood = pg.mood, castIds = new Set(story.cast.map(a => a.id));
+  setTimeout(() => {
+    const cast = cards.filter(c => castIds.has(c.asset));
+    cast.forEach(c => pose(c.card, mood, { animate: true }));
+    // accessories go on once the pose has settled: attach.js tracks a head that is already turned, not one turning later
+    setTimeout(() => cast.forEach(attachAll), 1100);
+  }, 1500 * SLOW);
+  cards.filter(c => !castIds.has(c.asset)).forEach(attachAll);
+  if (reading) playNarration(textOverride[p] || pg.text, pg.mood).catch(() => {});
+}
+const roman = n => ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][n - 1] || n;
+const SLOW = +q.get("slow") || 1; // stretch page turns (for screenshots / debugging)
+if (SLOW !== 1) document.documentElement.style.setProperty("--slow", SLOW);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+async function turn(dir) {
+  const to = page + dir;
+  if (busy || !story || to < 0 || to >= story.pages.length) return;
+  busy = true;
+  book.classList.add("folding"); book.classList.remove("up");          // 1. cards fold down
+  await wait(380 * SLOW);
+  const leaf = dir > 0 ? $("leafNext") : $("leafPrev");
+  book.classList.add("swapping"); leaf.classList.add("go");             // 2. the leaf flips over the spine
+  await wait(400 * SLOW);
+  page = to; await renderPage(page);                                     //    swap under it at mid-flip
+  book.classList.remove("swapping");
+  await wait(420 * SLOW);
+  leaf.classList.remove("go"); book.classList.remove("folding");
+  requestAnimationFrame(() => book.classList.add("up"));                 // 3. the new cards rise
+  busy = false;
+}
+
+// ---------- tap a part: wiggle + swatch picker; recolours follow the asset onto every page ----------
+const SWATCHES = ["#a3412c", "#c8632f", "#e0893f", "#dcaa45", "#e3a49a", "#9b6fb0", "#6f9fb0", "#41687a", "#6f8f4e", "#2f4b3c", "#835a3c", "#fbf4e2"];
+const sameThing = (part, name) => part === name || part.startsWith(name + " "); // "scarf" also hits "scarf fringe"
+function applyColour(asset, name, hex, among = cards) {
+  const els = among.filter(c => c.asset === asset).flatMap(c => [...c.card.svg.querySelectorAll(".part")].filter(g => sameThing(g.dataset.part, name)));
+  const shapes = els.flatMap(g => [...g.children]);
+  if (!shapes.length) return;
+  const Ls = shapes.map(s => hexToLab(s.getAttribute("fill")));
+  const meanL = Ls.reduce((a, l) => a + l[0], 0) / Ls.length, t = hexToLab(hex);
+  shapes.forEach((s, k) => s.setAttribute("fill", labToHex([t[0] + (Ls[k][0] - meanL) * 0.8, t[1], t[2]])));
+}
+function wiggle(g) { const c = cards.find(c => c.card.svg.contains(g)); if (c) partReact(c.card, g); } // tail swish, ear flick, head tilt… (poses/)
+const picker = $("picker");
+book.addEventListener("click", e => {
+  const g = e.target.closest(".part");
+  if (!g) { // bare paper (not a card): left half turns back, right half turns forward
+    if (!e.target.closest(".slot:not(.flat)") && !picker.classList.contains("open")) turn(e.clientX < innerWidth / 2 ? -1 : 1);
+    return;
+  }
+  e.stopPropagation();
+  const c = cards.find(c => c.card.svg.contains(g));
+  wiggle(g);
+  picker.innerHTML = `<h4>${g.dataset.part}</h4>` + SWATCHES.map(s => `<span class="sw" data-c="${s}" style="background:${s}"></span>`).join("");
+  const r = c.card.svg.getBoundingClientRect(), right = r.right + 266 < innerWidth;
+  picker.style.left = (right ? r.right + 16 : Math.max(8, r.left - 266)) + "px";
+  picker.style.top = Math.max(8, Math.min(r.top - 40, innerHeight - 190)) + "px";
+  picker.classList.remove("open"); void picker.offsetWidth; picker.classList.add("open");
+  picker.onclick = ev => {
+    const hex = ev.target.dataset.c; if (!hex) return;
+    recolours.push([c.asset, g.dataset.part, hex]);
+    applyColour(c.asset, g.dataset.part, hex);
+    cards.filter(x => x.asset === c.asset).forEach(x => x.card.svg.querySelectorAll(".part").forEach(p => sameThing(p.dataset.part, g.dataset.part) && wiggle(p)));
+    picker.classList.remove("open");
+  };
+});
+document.addEventListener("click", e => { if (!picker.contains(e.target) && !e.target.closest(".part")) picker.classList.remove("open"); });
+addEventListener("keydown", e => { if (e.target.tagName === "INPUT") return; if (e.key === "ArrowRight") turn(1); if (e.key === "ArrowLeft") turn(-1); });
+$("next").onclick = () => turn(1); $("prev").onclick = () => turn(-1);
+
+// ---------- mouse tilt ----------
+let target = [0, 0], cur = [0, 0];
+if (q.has("tilt")) target = cur = q.get("tilt").split(",").map(Number);
+addEventListener("mousemove", e => { target = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; });
+(function tick() {
+  cur = cur.map((v, i) => v + (target[i] - v) * 0.07);
+  book.style.setProperty("--rz", `${cur[0] * -9}deg`);
+  book.style.setProperty("--rx", `${56 + cur[1] * 6}deg`);
+  requestAnimationFrame(tick);
+})();
+const fit = () => book.style.setProperty("--fit", Math.min(innerWidth / 1640, innerHeight / 1080, 1.1));
+addEventListener("resize", fit); fit();
+
+// ---------- open a book ----------
+async function open(req) {
+  $("status").textContent = req.twist ? "planning the story…" : "opening…";
+  const r = await fetch("/api/book", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(req) });
+  const b = await r.json();
+  if (!r.ok) { $("status").textContent = b.error || "failed"; return; }
+  story = b.story; assetURL = b.assets; page = Math.min(Math.max(0, (+q.get("page") || 1) - 1), story.pages.length - 1);
+  for (const k of Object.keys(sources)) delete sources[k];
+  recolours.length = 0; accessories.length = 0; for (const k in textOverride) delete textOverride[k];
+  if (night) await setNight(false);
+  for (const r of q.getAll("recolor")) { const [ap, hex] = r.split(":"); const [a, ...n] = ap.split("."); recolours.push([a, n.join("."), hex]); }
+  book.classList.remove("up");
+  await Promise.all(Object.keys(assetURL).map(id => fetchAsset(id).catch(() => {})).map(p => Promise.race([p, wait(800)]))); // cached ones land at once
+  await renderPage(page);
+  requestAnimationFrame(() => requestAnimationFrame(() => book.classList.add("up")));
+  updateStatus();
+  window.__ready = true;
+}
+const starters = await (await fetch("/api/starters")).json();
+$("starter").innerHTML = starters.map(s => `<option value="${s.id}">${s.title}</option>`).join("");
+$("starter").value = q.get("starter") || "pip";
+$("starter").onchange = () => open({ starter: $("starter").value });
+$("go").onclick = () => $("twist").value.trim() ? open({ twist: $("twist").value.trim(), starter: $("starter").value }) : open({ starter: $("starter").value });
+$("twist").onkeydown = e => e.key === "Enter" && $("go").click();
+window.turn = turn;
+
+// ---------- night mode + accessories (night/): both follow the book onto every page ----------
+let night = false;
+function attachAll(c) { for (const acc of accessories) if (acc.asset === c.asset && !c.card.svg.querySelector(`[data-accessory="${acc.kind}"]`)) attach(c.card, acc.anchor, acc.svg, { kind: acc.kind, scale: ACC_SCALE }); }
+const ACC_SCALE = 1.7; // readable from across the room (attach.js default is sized for a close-up)
+const accessories = []; // {asset, anchor, kind, svg}
+const textOverride = {}; // page index → text that mentions an accessory
+async function setNight(on) { if (on === night) return; night = on; await setNightMode(book, cards, on); }
+async function giveAccessory(asset, anchor = "head", kind = "crown") {
+  if (!["crown", "hat", "flower"].includes(kind) || accessories.some(a => a.asset === asset && a.kind === kind)) return;
+  const svg = await getText(`../night/accessories/${kind}.svg`);
+  accessories.push({ asset, anchor, kind, svg });
+  cards.filter(c => c.asset === asset).forEach(c => { attach(c.card, anchor, svg, { kind, scale: ACC_SCALE }); c.card.svg.querySelectorAll(`[data-part^="${kind}"]`).forEach(g => partReact(c.card, g)); });
+  const who = [...story.cast].find(a => a.id === asset);
+  const r = await fetch("/api/mention", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text: $("text").textContent, character: who ? who.id[0].toUpperCase() + who.id.slice(1) : "Pip", accessory: kind, pronoun: "her" }) });
+  if (r.ok) { const { text } = await r.json(); textOverride[page] = text; $("text").textContent = text; }
+}
+window.setNight = setNight; window.giveAccessory = giveAccessory;
+window.bookState = () => ({ story, sources, recolours, accessories, night, page, cards }); // read-only view for take-home/, events/ and tests
+
+// ---------- voice: read aloud (Gradium) + hold-to-talk edits (ASR → Gemini → edit ops on the REAL part names) ----------
+let reading = false;
+$("read").onclick = () => {
+  reading = !reading; $("read").classList.toggle("on", reading);
+  if (reading && story) playNarration(story.pages[page].text, story.pages[page].mood).catch(() => {}); else stopNarration();
+};
+const partsByAsset = () => Object.fromEntries(Object.entries(sources).map(([id, svg]) => [id, [...new Set([...svg.matchAll(/<!--(.*?)-->/g)].map(m => m[1].trim()))]]));
+const hooks = {
+  recolor: (asset, part, color) => {
+    recolours.push([asset, part, color]); applyColour(asset, part, color);
+    cards.filter(c => c.asset === asset).forEach(c => c.card.svg.querySelectorAll(".part").forEach(g => sameThing(g.dataset.part, part) && wiggle(g)));
+  },
+  attach: (asset, anchor, accessory) => giveAccessory(asset, anchor, accessory),
+  mood: palette => setNight(palette === "night"),
+};
+
+async function voiceEdit(utterance) {
+  $("status").textContent = `“${utterance}”…`;
+  const ops = await requestVoiceEdit(utterance, { story, parts: partsByAsset() });
+  applyOps(ops, hooks);
+  $("status").textContent = ops.length ? ops.map(o => o.op === "recolor" ? `${o.part} → ${o.color}` : o.op === "attach" ? `+ ${o.accessory}` : o.palette).join(", ") : "didn't catch that";
+  return ops;
+}
+window.voiceEdit = voiceEdit;
+let mic = null;
+$("mic").onpointerdown = () => { $("mic").classList.add("on"); mic = startListening(t => voiceEdit(t), { onState: st => st === "transcribing" && ($("status").textContent = "listening…") }); };
+for (const ev of ["pointerup", "pointerleave"]) $("mic").addEventListener(ev, () => { if (!mic) return; $("mic").classList.remove("on"); mic.stop?.(); mic = null; });
+open(q.has("twist") ? { twist: q.get("twist") } : { starter: $("starter").value });

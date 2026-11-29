@@ -1,0 +1,53 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Asset Inspector</title>
+<style>
+  body { margin: 0; padding: 24px; background: #f4ead5; font: 13px/1.35 system-ui, sans-serif; color: #2a211d; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .cell { background: #fbf4e2; border: 1px solid #d6c5a3; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .head b { font-size: 16px; }
+  .meta { color: #6e5a42; font-size: 11px; }
+  .views { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
+  .box { background: #efe4ca; border-radius: 8px; height: 240px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; padding: 10px; box-sizing: border-box; }
+  .box.full svg { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+  .box.zoom svg { max-width: 100%; max-height: 100%; width: auto; height: auto; transform: scale(2.1); transform-origin: 65% 28%; }
+  .box.zoom.center svg { transform: scale(1.8); transform-origin: 50% 50%; }
+  .box .tag { position: absolute; top: 5px; left: 7px; font-size: 10px; background: rgba(42,33,29,.7); color: #fbf4e2; padding: 1px 5px; border-radius: 4px; }
+  .parts { font-size: 10px; color: #5a4634; word-break: break-word; max-height: 46px; overflow: hidden; }
+  .prompt { font-size: 10.5px; color: #4a3a2a; font-style: italic; }
+</style>
+<div id="grid" class="grid"></div>
+<script type="module">
+  import { paperize, PALETTES } from "../src/paperize.js";
+  import { pivots } from "../poses/poses.js";
+
+  window.renderAssets = async (items) => {
+    const grid = document.getElementById("grid");
+    grid.innerHTML = "";
+    if (items.length <= 2) grid.style.gridTemplateColumns = `repeat(${items.length}, 1fr)`;
+    for (const item of items) {
+      const res = await fetch(`/api/asset/${item.hash}?clean=1`);
+      const svgText = await res.text();
+      const card = paperize(svgText, { displaySize: 200, sizeBy: "long", palette: PALETTES.forest, blend: 0.5 });
+      const cardZoom = paperize(svgText, { displaySize: 200, sizeBy: "long", palette: PALETTES.forest, blend: 0.5 });
+      const rig = item.isCast ? pivots(card) : null;
+      const facingStr = rig ? (rig.facing > 0 ? "faces RIGHT →" : "faces LEFT ←") : "prop";
+      const cell = document.createElement("div");
+      cell.className = "cell";
+      cell.innerHTML = `
+        <div class="head"><b>${item.label}</b><span class="meta">${item.size || ""} · ${facingStr} · ${card.parts.length} parts</span></div>
+        <div class="views">
+          <div class="box full"><span class="tag">1× card</span></div>
+          <div class="box zoom ${item.isCast ? "" : "center"}"><span class="tag">2× zoom</span></div>
+        </div>
+        <div class="prompt">"${item.prompt}"</div>
+        <div class="parts">parts: ${card.parts.map(p => p.name).join(", ")}</div>`;
+      cell.querySelector(".full").append(card.svg);
+      cell.querySelector(".zoom").append(cardZoom.svg);
+      grid.append(cell);
+    }
+    await new Promise(r => setTimeout(r, 200));
+    return true;
+  };
+</script>

@@ -1,0 +1,41 @@
+{
+  "title": "Lulu's Little Boat",
+  "palette": "forest",
+  "cast": [
+    { "id": "lulu", "prompt": "a small fluffy bunny with long floppy ears and big shiny eyes, wearing a yellow raincoat, cute and charming, side view", "size": "small" },
+    { "id": "frog", "prompt": "a small round green frog with big shiny eyes and a wide smile, sitting, cute and charming, side view", "size": "tiny" }
+  ],
+  "props": [
+    { "id": "boat", "prompt": "a small wooden rowing boat, storybook style, side view, isolated object", "size": "medium" },
+    { "id": "lilypad", "prompt": "a round green lily pad with one pink water lily flower, isolated object", "size": "small" },
+    { "id": "reeds", "prompt": "a clump of tall cattail reeds, storybook style, isolated object", "size": "medium" },
+    { "id": "lighthouse", "prompt": "a little red and white striped lighthouse, storybook style, isolated object", "size": "huge" }
+  ],
+  "pages": [
+    {
+      "text": "Lulu the bunny had a little wooden boat. Every morning she rowed it gently around the lily pond.",
+      "mood": "calm",
+      "cards": [{ "asset": "reeds", "x": 0.15, "depth": 0.3 }, { "asset": "boat", "x": 0.55, "depth": 0.6 }, { "asset": "lulu", "x": 0.5, "depth": 0.85 }]
+    },
+    {
+      "text": "\"Come and see the lighthouse on the far shore!\" croaked Frog from his lily pad. Lulu clapped her paws and grabbed her oars.",
+      "mood": "happy",
+      "cards": [{ "asset": "reeds", "x": 0.9, "depth": 0.3 }, { "asset": "lilypad", "x": 0.65, "depth": 0.6 }, { "asset": "frog", "x": 0.65, "depth": 0.75 }, { "asset": "lulu", "x": 0.3, "depth": 0.85 }]
+    },
+    {
+      "text": "Halfway across, a grey fog rolled in and Lulu could not see the shore. The water went splish-splash against her little boat.",
+      "mood": "scared",
+      "cards": [{ "asset": "reeds", "x": 0.1, "depth": 0.3 }, { "asset": "boat", "x": 0.52, "depth": 0.6 }, { "asset": "lulu", "x": 0.46, "depth": 0.85 }]
+    },
+    {
+      "text": "Then she saw a tiny light, blinking through the fog. Lulu held her oars tight and rowed straight towards it.",
+      "mood": "brave",
+      "cards": [{ "asset": "lighthouse", "x": 0.78, "depth": 0.2 }, { "asset": "boat", "x": 0.4, "depth": 0.6 }, { "asset": "lulu", "x": 0.36, "depth": 0.85 }]
+    },
+    {
+      "text": "The lighthouse glowed warm and golden while Lulu and Frog watched the stars. Then she rowed home, yawning, to her cosy bed.",
+      "mood": "sleepy",
+      "cards": [{ "asset": "lighthouse", "x": 0.8, "depth": 0.2 }, { "asset": "lilypad", "x": 0.3, "depth": 0.55 }, { "asset": "frog", "x": 0.3, "depth": 0.7 }, { "asset": "lulu", "x": 0.55, "depth": 0.85 }]
+    }
+  ]
+}

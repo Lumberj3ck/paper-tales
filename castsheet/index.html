@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Tales · cut-out cast sheet</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c8632f'/><text x='16' y='23' text-anchor='middle' font-size='20' fill='%23faf2e0' font-family='Georgia,serif'>P</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  :root {
+    --ink: #3b2a22;
+    --paper: #faf2e0;
+    --accent: #c8632f;
+    --table-1: #34494a;
+    --table-2: #172120;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: radial-gradient(120% 90% at 50% 25%, var(--table-1), var(--table-2));
+    color: #efe2c8;
+    font-family: "Fraunces", Georgia, serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 20px 44px;
+    gap: 18px;
+  }
+
+  .toolbar {
+    width: 100%;
+    max-width: 920px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: rgba(16, 24, 23, 0.72);
+    border: 1px solid rgba(235, 218, 185, 0.16);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #fbf4e2;
+  }
+
+  .brand span {
+    font-size: 13px;
+    color: #b7a487;
+    font-style: italic;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid rgba(235, 218, 185, 0.25);
+    background: #273534;
+    color: #f6ecd6;
+    font: 500 13px/1.2 ui-sans-serif, system-ui, -apple-system, sans-serif;
+    padding: 8px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+  }
+
+  .btn:hover {
+    background: #334644;
+    border-color: rgba(235, 218, 185, 0.45);
+  }
+
+  .btn:active { transform: translateY(1px); }
+
+  .btn.primary {
+    background: var(--accent);
+    border-color: #d97744;
+    color: #fffdf8;
+    font-weight: 600;
+  }
+
+  .btn.primary:hover {
+    background: #d9703a;
+  }
+
+  .controls {
+    width: 100%;
+    max-width: 920px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 18px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: rgba(16, 24, 23, 0.48);
+    border: 1px solid rgba(235, 218, 185, 0.12);
+    font: 13px/1.4 ui-sans-serif, system-ui, -apple-system, sans-serif;
+    color: #d8c8ae;
+  }
+
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .ctrl-label {
+    font-size: 12px;
+    color: #a9987c;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-right: 2px;
+  }
+
+  .swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 252, 240, 0.45);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .swatch:hover { transform: scale(1.12); }
+  .swatch.active {
+    border-color: #fffdf6;
+    box-shadow: 0 0 0 2px #c8632f;
+    transform: scale(1.1);
+  }
+
+  .chip {
+    appearance: none;
+    border: 1px solid rgba(235, 218, 185, 0.2);
+    background: rgba(39, 53, 52, 0.7);
+    color: #e6d8be;
+    font: 12px/1.2 ui-sans-serif, system-ui, sans-serif;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .chip.active {
+    background: #c8632f;
+    border-color: #df7d49;
+    color: #fff;
+  }
+
+  .stage {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .sheet-wrap {
+    width: min(740px, 94vw);
+    aspect-ratio: 210 / 297;
+    background: #faf2e0;
+    border-radius: 3px;
+    box-shadow:
+      0 30px 70px rgba(0, 0, 0, 0.55),
+      0 6px 18px rgba(0, 0, 0, 0.35),
+      0 0 0 1px rgba(255, 250, 236, 0.25);
+    overflow: hidden;
+  }
+
+  .sheet-wrap.cut-mode {
+    background: #ffffff;
+  }
+
+  .sheet-wrap > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .status {
+    font: 12px/1.4 ui-sans-serif, system-ui, sans-serif;
+    color: #a9987c;
+  }
+
+  /* Print styles: exact 1:1 single A4 page, no UI chrome */
+  @media print {
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 210mm !important;
+      height: 297mm !important;
+      overflow: hidden !important;
+      background: #faf2e0 !important;
+    }
+
+    .toolbar, .controls, .status {
+      display: none !important;
+    }
+
+    .app, .stage {
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 210mm !important;
+      height: 297mm !important;
+      overflow: hidden !important;
+    }
+
+    .sheet-wrap {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 210mm !important;
+      height: 297mm !important;
+      max-width: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      overflow: hidden !important;
+      page-break-after: avoid !important;
+      break-after: avoid !important;
+    }
+
+    .sheet-wrap > svg {
+      display: block !important;
+      width: 210mm !important;
+      height: 297mm !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="toolbar">
+    <div class="brand">
+      <h1>Paper Tales · Cut-Out Cast Sheet</h1>
+      <span>A4 1:1 print &amp; cutting machine</span>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="btn-print" type="button">Print (A4 1:1)</button>
+      <button class="btn" id="btn-svg" type="button">Download PDF-ready SVG</button>
+      <button class="btn" id="btn-cut" type="button">Download cut file</button>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Sheet options">
+    <div class="ctrl-group">
+      <span class="ctrl-label">Scarf</span>
+      <button class="swatch active" data-scarf="#2f6fb0" style="background:#2f6fb0" title="Cobalt blue (#2f6fb0)"></button>
+      <button class="swatch" data-scarf="#bd0429" style="background:#bd0429" title="Original crimson (#bd0429)"></button>
+      <button class="swatch" data-scarf="#44694c" style="background:#44694c" title="Forest pine (#44694c)"></button>
+      <button class="swatch" data-scarf="#dcaa45" style="background:#dcaa45" title="Mustard gold (#dcaa45)"></button>
+      <button class="swatch" data-scarf="#7d4b8c" style="background:#7d4b8c" title="Storybook plum (#7d4b8c)"></button>
+    </div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">Accessory</span>
+      <button class="chip" id="btn-crown" type="button">Attach Crown</button>
+    </div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">Cast</span>
+      <button class="chip" data-chars="1" type="button">1</button>
+      <button class="chip active" data-chars="2" type="button">2 (Fox + Mushrooms)</button>
+      <button class="chip" data-chars="3" type="button">3</button>
+      <button class="chip" data-chars="4" type="button">4</button>
+    </div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">Preview</span>
+      <button class="chip active" data-view="sheet" type="button">Cast Sheet</button>
+      <button class="chip" data-view="cut" type="button">Cut File</button>
+    </div>
+  </section>
+
+  <main class="stage">
+    <div class="sheet-wrap" id="sheet-wrap"></div>
+  </main>
+
+  <div class="status" id="status">Loading F13 vector cast…</div>
+</div>
+
+<script type="module">
+  import { cutPath, castSheet, cutFile } from "./castsheet.js";
+
+  // Storybook crown accessory SVG (in F13 flat-filled part format)
+  const CROWN_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 128">
+    <g><!--crown band--><path fill="#d89b28" d="M22 108 L12 36 L58 68 L100 16 L142 68 L188 36 L178 108 Q100 122 22 108 Z"/></g>
+    <g><!--crown highlight--><path fill="#f0c34c" d="M28 96 L22 46 L62 74 L100 26 L138 74 L178 46 L172 96 Q100 108 28 96 Z"/></g>
+    <g><!--crown rim--><path fill="#b77b18" d="M22 98 Q100 112 178 98 L178 110 Q100 124 22 110 Z"/></g>
+    <g><!--crown jewels--><circle cx="100" cy="84" r="9" fill="#a3412c"/><circle cx="62" cy="88" r="6.5" fill="#2f6fb0"/><circle cx="138" cy="88" r="6.5" fill="#44694c"/></g>
+    <g><!--crown tips--><circle cx="100" cy="14" r="7" fill="#f3d26b"/><circle cx="13" cy="34" r="6" fill="#f3d26b"/><circle cx="187" cy="34" r="6" fill="#f3d26b"/></g>
+  </svg>`;
+
+  const q = new URLSearchParams(location.search);
+  const state = {
+    scarf: q.get("scarf") || "#2f6fb0",
+    crown: q.get("crown") === "1",
+    chars: Math.max(1, Math.min(4, parseInt(q.get("chars") || "2", 10) || 2)),
+    view: q.get("view") === "cut" ? "cut" : "sheet",
+  };
+
+  const assets = {};
+  async function loadAssets() {
+    const names = ["fox-a", "mushrooms", "arch-bridge", "pine-2"];
+    await Promise.all(names.map(async n => {
+      const res = await fetch(`../style-test/assets/${n}.svg`);
+      if (!res.ok) throw new Error(`Failed to load ${n}.svg (${res.status})`);
+      assets[n] = await res.text();
+    }));
+  }
+
+  function buildCharacters() {
+    const fox = {
+      name: "Pip the Fox",
+      svg: assets["fox-a"],
+      recolors: { scarf: state.scarf },
+      ...(state.crown ? { accessory: { svg: CROWN_SVG, anchor: "head", scale: 0.44, offsetX: -0.08, offsetY: 0.22 } } : {}),
+    };
+    const mushrooms = {
+      name: "Forest Toadstools",
+      svg: assets["mushrooms"],
+    };
+    const bridge = {
+      name: "The Wobbly Bridge",
+      svg: assets["arch-bridge"],
+    };
+    const pine = {
+      name: "Tall Pine",
+      svg: assets["pine-2"],
+    };
+    return [fox, mushrooms, bridge, pine].slice(0, state.chars);
+  }
+
+  const wrap = document.getElementById("sheet-wrap");
+  const statusEl = document.getElementById("status");
+  let lastSheetSvg = "";
+  let lastCutSvg = "";
+
+  function syncButtons() {
+    document.querySelectorAll(".swatch[data-scarf]").forEach(el => {
+      el.classList.toggle("active", el.dataset.scarf.toLowerCase() === state.scarf.toLowerCase());
+    });
+    document.getElementById("btn-crown").classList.toggle("active", state.crown);
+    document.querySelectorAll("[data-chars]").forEach(el => {
+      el.classList.toggle("active", Number(el.dataset.chars) === state.chars);
+    });
+    document.querySelectorAll("[data-view]").forEach(el => {
+      el.classList.toggle("active", el.dataset.view === state.view);
+    });
+  }
+
+  function render() {
+    const t0 = performance.now();
+    const characters = buildCharacters();
+    lastSheetSvg = castSheet(characters, { paper: "A4" });
+    lastCutSvg = cutFile(characters, { paper: "A4" });
+    const ms = Math.round(performance.now() - t0);
+
+    wrap.classList.toggle("cut-mode", state.view === "cut");
+    wrap.innerHTML = state.view === "cut" ? lastCutSvg : lastSheetSvg;
+    statusEl.textContent = `A4 (210 × 297 mm) · ${characters.length} figure${characters.length > 1 ? "s" : ""} · 3 mm offset cut path · generated in ${ms} ms`;
+    syncButtons();
+
+    window.__castsheetDebug = {
+      cutPath,
+      castSheet,
+      cutFile,
+      assets,
+      CROWN_SVG,
+      characters,
+      lastSheetSvg,
+      lastCutSvg,
+      state,
+    };
+  }
+
+  function downloadSvg(content, filename) {
+    const blob = new Blob([content], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  // Wire buttons
+  document.getElementById("btn-print").addEventListener("click", () => {
+    if (state.view !== "sheet") {
+      state.view = "sheet";
+      render();
+    }
+    window.print();
+  });
+  document.getElementById("btn-svg").addEventListener("click", () => {
+    downloadSvg(lastSheetSvg, "paper-tales-cast-sheet-A4.svg");
+  });
+  document.getElementById("btn-cut").addEventListener("click", () => {
+    downloadSvg(lastCutSvg, "paper-tales-cut-file-A4.svg");
+  });
+
+  document.querySelectorAll(".swatch[data-scarf]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.scarf = btn.dataset.scarf;
+      render();
+    });
+  });
+
+  document.getElementById("btn-crown").addEventListener("click", () => {
+    state.crown = !state.crown;
+    render();
+  });
+
+  document.querySelectorAll("[data-chars]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.chars = Number(btn.dataset.chars);
+      render();
+    });
+  });
+
+  document.querySelectorAll("[data-view]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.view = btn.dataset.view;
+      render();
+    });
+  });
+
+  try {
+    await loadAssets();
+    render();
+    window.__ready = true;
+  } catch (err) {
+    console.error(err);
+    statusEl.textContent = `Error: ${err.message}`;
+  }
+</script>
+</body>
+</html>

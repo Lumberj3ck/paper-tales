@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Paper Tales — Character Poses &amp; Wiggles</title>
+<style>
+  :root {
+    --ink: #3b2a22;
+    --muted: #7a5c42;
+    --paper: #faf2e0;
+    --paper-2: #f1e3c4;
+    --accent: #a3412c;
+    --table-1: #34494a;
+    --table-2: #172120;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 34px 44px;
+    background: radial-gradient(120% 90% at 50% 20%, var(--table-1), var(--table-2));
+    font-family: "Fraunces", Georgia, serif;
+    color: var(--ink);
+  }
+  .sheet {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 28px 32px 34px;
+    border-radius: 10px;
+    background: var(--paper) var(--grain);
+    background-blend-mode: multiply;
+    box-shadow: 0 28px 70px rgba(0,0,0,.45), inset 0 0 0 1px rgba(130, 96, 62, .22);
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid rgba(122, 92, 66, .25);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: .01em;
+  }
+  .sub {
+    color: var(--muted);
+    font-size: 15px;
+    font-style: italic;
+  }
+  .controls { display: flex; gap: 8px; align-items: center; }
+  button {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 6px 13px;
+    border-radius: 5px;
+    border: 1px solid rgba(122, 92, 66, .4);
+    background: #fbf4e2;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+  }
+  button:hover { background: #f2e2be; }
+  button.active { background: var(--accent); color: #fbf4e2; border-color: var(--accent); }
+
+  h2 {
+    margin: 22px 0 12px;
+    font-size: 16px;
+    font-variant-caps: all-small-caps;
+    letter-spacing: .16em;
+    color: var(--muted);
+  }
+  h2:first-of-type { margin-top: 0; }
+
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+  .plate {
+    position: relative;
+    background: linear-gradient(180deg, #fffaf0 0%, #f4e8cd 100%);
+    border: 1px solid rgba(130, 96, 62, .25);
+    border-radius: 8px;
+    padding: 14px 10px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(59, 42, 34, .08);
+  }
+  .stage-box {
+    width: 100%;
+    height: 215px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+    padding-bottom: 6px;
+  }
+  .stage-box::after {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    width: 62%;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(60, 35, 20, .24), transparent);
+    pointer-events: none;
+  }
+  .stage-box svg.paper-card {
+    position: relative;
+    z-index: 1;
+    max-width: 100%;
+    max-height: 205px;
+    overflow: visible;
+  }
+  .mood-label {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    font-variant-caps: all-small-caps;
+    letter-spacing: .14em;
+    color: var(--accent);
+  }
+  .mood-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 2px;
+  }
+
+  .part { cursor: pointer; }
+  .part:hover { filter: brightness(1.1) saturate(1.06); }
+
+  /* Interactive tap-to-wiggle & live mood playground */
+  .play-area {
+    margin-top: 26px;
+    padding: 18px 22px 20px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #f7ecd4, #eedcb8);
+    border: 1px solid rgba(130, 96, 62, .28);
+  }
+  .play-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .play-title {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .play-hint {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .play-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: end;
+  }
+  .play-card {
+    background: #fffaf0;
+    border: 1px dashed rgba(130, 96, 62, .35);
+    border-radius: 8px;
+    height: 265px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 14px;
+    position: relative;
+  }
+  .play-card svg.paper-card {
+    max-width: 92%;
+    max-height: 245px;
+    overflow: visible;
+  }
+  .tap-log {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-size: 13px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: rgba(59, 42, 34, .08);
+    color: var(--ink);
+    pointer-events: none;
+  }
+  .pivot-overlay { pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <div>
+      <h1>Paper Tales · Character Poses</h1>
+      <div class="sub">Same F13 vector character, posed by geometric part rotations (±15° max) — no redrawing, zero drift.</div>
+    </div>
+    <div class="controls">
+      <button id="togglePivots">Show Pivots</button>
+    </div>
+  </header>
+
+  <h2>Pip the Fox — Five Moods</h2>
+  <div class="mood-grid" id="foxGrid"></div>
+
+  <h2>Old Owl — Five Moods</h2>
+  <div class="mood-grid" id="owlGrid"></div>
+
+  <div class="play-area" id="playArea">
+    <div class="play-top">
+      <div>
+        <div class="play-title">Tap to Wiggle &amp; Live Mood Transitions</div>
+        <div class="play-hint">Tap any part (tail, ear, head, wing, scarf, leg…) for a part-specific reaction.</div>
+      </div>
+      <div class="controls" id="moodBtns"></div>
+    </div>
+    <div class="play-row">
+      <div class="play-card" id="playFox"><div class="tap-log" id="foxLog">Tap Pip's tail, ear, head, or scarf…</div></div>
+      <div class="play-card" id="playOwl"><div class="tap-log" id="owlLog">Tap Owl's wing, head, tail, or foot…</div></div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { paperize, grain, PALETTES } from "../src/paperize.js";
+import { pivots, pose, wiggleFor, wiggle } from "./poses.js";
+
+document.documentElement.style.setProperty("--grain", `url(${grain()})`);
+const q = new URLSearchParams(location.search);
+const showPivotsInit = q.get("pivots") === "1";
+const animateInit = q.get("animate") !== "0";
+
+const MOOD_LIST = [
+  { id: "calm",   label: "Calm",   foxNote: "relaxed & still",       owlNote: "perched & serene" },
+  { id: "happy",  label: "Happy",  foxNote: "tail up, ears perked",  owlNote: "wing lifted, bright" },
+  { id: "scared", label: "Scared", foxNote: "ears back, head low",   owlNote: "hunched & ducked" },
+  { id: "brave",  label: "Brave",  foxNote: "proud head, tail high", owlNote: "tall & watchful" },
+  { id: "sleepy", label: "Sleepy", foxNote: "head drooped, soft",    owlNote: "drowsy head droop" },
+];
+
+async function sha256Hex(text) {
+  if (crypto?.subtle) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text.trim()));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  return "c3a4d49b422f6cea9657d6ae47b09b748bf9a07d96e9a7904a7529e8a74fa091";
+}
+
+async function loadAssets() {
+  const [foxSvg, pipStory] = await Promise.all([
+    fetch("../style-test/assets/fox-a.svg").then(r => r.text()),
+    fetch("../pipeline/starters/pip.json").then(r => r.json()),
+  ]);
+  const owlPrompt = pipStory.cast.find(c => c.id === "owl").prompt;
+  const owlHash = await sha256Hex(owlPrompt);
+  const owlSvg = await fetch(`../pipeline/cache/${owlHash}.svg`).then(r => r.text());
+  return { foxSvg, owlSvg };
+}
+
+const SVGNS = "http://www.w3.org/2000/svg";
+const allCards = [];
+let pivotsVisible = showPivotsInit;
+
+function drawPivots(card, rig) {
+  card.svg.querySelector(".pivot-overlay")?.remove();
+  if (!pivotsVisible) return;
+  const g = document.createElementNS(SVGNS, "g");
+  g.classList.add("pivot-overlay");
+  const dot = (p, color, label) => {
+    if (!p) return;
+    const c = document.createElementNS(SVGNS, "circle");
+    c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); c.setAttribute("r", 9);
+    c.setAttribute("fill", color); c.setAttribute("stroke", "#fff"); c.setAttribute("stroke-width", 2.5);
+    g.append(c);
+    if (label) {
+      const t = document.createElementNS(SVGNS, "text");
+      t.setAttribute("x", p.x + 12); t.setAttribute("y", p.y + 4);
+      t.setAttribute("fill", color); t.setAttribute("font-size", "22"); t.setAttribute("font-weight", "700");
+      t.setAttribute("paint-order", "stroke"); t.setAttribute("stroke", "#fff"); t.setAttribute("stroke-width", "5");
+      t.textContent = label;
+      g.append(t);
+    }
+  };
+  if (rig.groups.head) dot(rig.groups.head.pivot, "#d1322a", "H");
+  rig.groups.ears.forEach((e, i) => dot(e.pivot, "#2b6cb0", `E${i}`));
+  if (rig.groups.tail) dot(rig.groups.tail.pivot, "#2f855a", "T");
+  rig.groups.wings.forEach((w, i) => dot(w.pivot, "#805ad5", `W${i}`));
+  card.svg.append(g);
+}
+
+function wireTap(card, logEl) {
+  card.svg.addEventListener("click", e => {
+    const partEl = e.target.closest(".part");
+    if (!partEl) return;
+    const name = partEl.dataset.part || "part";
+    const spec = wiggleFor(name);
+    wiggle(card, partEl);
+    if (logEl) logEl.textContent = `${name} → ${spec.kind} (${spec.options.duration}ms)`;
+  });
+}
+
+function mountCard(svgText, displaySize, mood, container, logEl) {
+  const card = paperize(svgText, { displaySize, sizeBy: "area", palette: PALETTES.forest, blend: 0.5 });
+  card.svg.style.width = card.width + "px";
+  card.svg.style.height = card.height + "px";
+  container.append(card.svg);
+  const rig = pose(card, mood, { animate: animateInit });
+  wireTap(card, logEl);
+  allCards.push({ card, rig });
+  drawPivots(card, rig);
+  return { card, rig };
+}
+
+const { foxSvg, owlSvg } = await loadAssets();
+
+const foxGrid = document.getElementById("foxGrid");
+const owlGrid = document.getElementById("owlGrid");
+
+for (const m of MOOD_LIST) {
+  const fp = document.createElement("div");
+  fp.className = "plate";
+  fp.dataset.char = "fox";
+  fp.dataset.mood = m.id;
+  fp.innerHTML = `<div class="stage-box"></div><div class="mood-label">${m.label}</div><div class="mood-note">${m.foxNote}</div>`;
+  foxGrid.append(fp);
+  mountCard(foxSvg, 185, m.id, fp.querySelector(".stage-box"));
+
+  const op = document.createElement("div");
+  op.className = "plate";
+  op.dataset.char = "owl";
+  op.dataset.mood = m.id;
+  op.innerHTML = `<div class="stage-box"></div><div class="mood-label">${m.label}</div><div class="mood-note">${m.owlNote}</div>`;
+  owlGrid.append(op);
+  mountCard(owlSvg, 175, m.id, op.querySelector(".stage-box"));
+}
+
+const liveFox = mountCard(foxSvg, 235, "calm", document.getElementById("playFox"), document.getElementById("foxLog"));
+const liveOwl = mountCard(owlSvg, 215, "calm", document.getElementById("playOwl"), document.getElementById("owlLog"));
+
+const moodBtns = document.getElementById("moodBtns");
+for (const m of [...MOOD_LIST, { id: null, label: "Reset" }]) {
+  const b = document.createElement("button");
+  b.textContent = m.label;
+  if (m.id === "calm") b.classList.add("active");
+  b.onclick = () => {
+    moodBtns.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    pose(liveFox.card, m.id, { animate: true });
+    pose(liveOwl.card, m.id, { animate: true });
+  };
+  moodBtns.append(b);
+}
+
+const toggleBtn = document.getElementById("togglePivots");
+toggleBtn.classList.toggle("active", pivotsVisible);
+toggleBtn.textContent = pivotsVisible ? "Hide Pivots" : "Show Pivots";
+toggleBtn.onclick = () => {
+  pivotsVisible = !pivotsVisible;
+  toggleBtn.classList.toggle("active", pivotsVisible);
+  toggleBtn.textContent = pivotsVisible ? "Hide Pivots" : "Show Pivots";
+  for (const { card, rig } of allCards) drawPivots(card, rig);
+};
+
+// Expose diagnostics for automated verification
+window.__poseDemo = {
+  liveFox, liveOwl, allCards,
+  pivots, pose, wiggleFor, wiggle,
+};
+window.__ready = true;
+</script>
+</body>
+</html>

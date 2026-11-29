@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Tales — Polish Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #172120; font-family: ui-sans-serif, system-ui, sans-serif; color: #e9dcc0; }
+  #bookFrame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  #fallbackRoot { position: fixed; inset: 0; display: none; }
+  .toolbar {
+    position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 40;
+    display: flex; flex-wrap: wrap; gap: 7px; align-items: center; justify-content: center;
+    background: rgba(12, 19, 18, .74); border: 1px solid rgba(233, 220, 192, .16);
+    padding: 8px 12px; border-radius: 99px; backdrop-filter: blur(8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .42); white-space: nowrap;
+  }
+  .toolbar .sep { width: 1px; height: 18px; background: rgba(233, 220, 192, .2); margin: 0 2px; }
+  .toolbar button {
+    font: 12.5px/1 ui-sans-serif, system-ui, sans-serif;
+    background: #2b3836; color: #f0e4ca; border: 1px solid #4d5f5b;
+    border-radius: 99px; padding: 6px 11px; cursor: pointer;
+    transition: background .16s ease, border-color .16s ease, transform .14s ease;
+  }
+  .toolbar button:hover { background: #c8632f; border-color: #c8632f; color: #fff; }
+  .toolbar button:active { transform: scale(.96); }
+  .toolbar button.on { background: #7b2f2b; border-color: #d8b36a; color: #fbf4e2; }
+  .toast {
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-16px); z-index: 50;
+    padding: 10px 18px; border-radius: 99px; background: #fbf4e2; color: #3b2a22;
+    font: 600 14px/1.2 "Fraunces", Georgia, serif; box-shadow: 0 10px 26px rgba(0,0,0,.42);
+    border: 1.5px solid #c8632f; opacity: 0; pointer-events: none;
+    transition: opacity .25s ease, transform .28s cubic-bezier(.25, 1.4, .5, 1);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  body.hide-ui .toolbar { display: none; }
+</style>
+</head>
+<body>
+<iframe id="bookFrame" title="Paper Tales Book"></iframe>
+<div id="fallbackRoot"></div>
+
+<div class="toolbar" id="toolbar">
+  <button id="btnClosed">Closed Cover</button>
+  <button id="btnOpen">Open Book</button>
+  <button id="btnTurn">Turn Page</button>
+  <button id="btnEnd">The End</button>
+  <span class="sep"></span>
+  <button id="btnFold">Folding Loader</button>
+  <button id="btnNight">Night</button>
+  <span class="sep"></span>
+  <button id="sfxFlip" title="Test page flip SFX">flip</button>
+  <button id="sfxPop" title="Test card pop SFX">pop</button>
+  <button id="sfxTap" title="Test part tap SFX">tap</button>
+  <button id="sfxPaint" title="Test paint SFX">paint</button>
+  <button id="sfxTwinkle" title="Test crown twinkle SFX">twinkle</button>
+  <span class="sep"></span>
+  <span id="muteSlot"></span>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initSound, sfx, createMuteButton, isMuted, setMuted, toggleMute } from "./sound.js";
+import { attachCover } from "./cover.js";
+import { showFolding, updateFolding, hideFolding } from "./loading.js";
+
+const q = new URLSearchParams(location.search);
+if (q.get("ui") === "0") document.body.classList.add("hide-ui");
+
+const toastEl = document.getElementById("toast");
+let toastTimer = null;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+}
+
+// Mount mute button in toolbar
+document.getElementById("muteSlot").append(createMuteButton());
+
+// Motion polish CSS (matching polish/paper-css.patch) injected into the live book for testing
+const MOTION_CSS = `
+  .slot { --rise-delay: calc(var(--delay, 0s) * 1.15); }
+  .card { transition: transform .96s cubic-bezier(.22, 1.32, .38, 1) var(--rise-delay) !important; }
+  .shadow { transform: skewX(-6deg) scaleY(.14); transition: transform .96s cubic-bezier(.22, 1.22, .38, 1) var(--rise-delay), opacity .72s ease var(--rise-delay) !important; }
+  .up .shadow { opacity: .22; transform: skewX(-24deg) scaleY(.48); }
+  .contact { transform: scaleX(.72); transition: opacity .5s ease calc(var(--rise-delay) + .24s), transform .6s cubic-bezier(.22, 1.2, .38, 1) calc(var(--rise-delay) + .24s) !important; }
+  .up .contact { opacity: 1; transform: scaleX(1); }
+  .part { transition: filter .18s ease, translate .22s cubic-bezier(.25, 1.45, .5, 1); }
+  .part:hover { filter: brightness(1.11) saturate(1.06) drop-shadow(0 2px 3px rgba(59, 42, 34, .28)); translate: 0 -2px; }
+  .part:active { translate: 0 0; filter: brightness(1.04); }
+  .book.folding .card { transition: transform calc(.36s * var(--slow, 1)) cubic-bezier(.55, .04, .78, .26) 0s !important; }
+  .book.folding .shadow, .book.folding .contact { transition: opacity .26s ease 0s, transform .36s cubic-bezier(.55, .04, .78, .26) 0s !important; }
+  .page-content > * { transition: opacity .28s ease, transform .38s cubic-bezier(.22, 1, .36, 1); }
+  .book.swapping .page-content > * { opacity: 0; transform: translateZ(8px) translateY(6px); }
+`;
+
+let targetWin = null;
+let targetDoc = null;
+let bookEl = null;
+let cover = null;
+let takeHomeCalls = 0;
+let foldTimer = null;
+
+function popAllCards(doc) {
+  const slots = doc.querySelectorAll(".slot:not(.flat)");
+  slots.forEach((_, i) => setTimeout(() => sfx.pop(i), Math.round(i * 80 + 120)));
+}
+
+function wireBookSounds(doc, win) {
+  const unlock = () => initSound();
+  doc.addEventListener("pointerdown", unlock, { passive: true });
+  doc.addEventListener("keydown", unlock, { passive: true });
+
+  // Part tap crinkle + swatch paint sound
+  doc.addEventListener("click", e => {
+    if (e.target.closest(".part")) {
+      const part = e.target.closest(".part").dataset.part || "";
+      sfx.tap(part);
+    } else if (e.target.closest(".picker .sw")) {
+      sfx.paint();
+    }
+  }, true);
+
+  // Wrap window.turn to trigger paper flip + rising card pops, and show "The End" past last page
+  if (typeof win.turn === "function") {
+    const origTurn = win.turn;
+    win.turn = async dir => {
+      initSound();
+      const st = win.bookState?.();
+      if (st && cover) {
+        if (cover.isAtEnd()) {
+          if (dir < 0) { cover.hideEnd(); sfx.flip(); }
+          return;
+        }
+        if (dir > 0 && st.page >= st.story.pages.length - 1) {
+          sfx.flip();
+          showEndSpread();
+          return;
+        }
+      }
+      sfx.flip();
+      await origTurn(dir);
+      popAllCards(doc);
+    };
+  }
+}
+
+function showEndSpread() {
+  if (!cover || !targetWin) return;
+  const st = targetWin.bookState?.();
+  const pipCard = st?.cards?.find(c => c.asset === "pip" || (st.story?.cast?.[0] && c.asset === st.story.cast[0].id));
+  cover.showEnd({
+    title: st?.story?.title || "Pip and the Wobbly Bridge",
+    heroEl: pipCard?.card?.svg || null,
+    onTakeHome: () => {
+      initSound();
+      sfx.twinkle();
+      takeHomeCalls++;
+      toast(`✂ Take the cast home triggered! (#${takeHomeCalls})`);
+    },
+    onReadAgain: async () => {
+      initSound();
+      sfx.flip();
+      const cur = targetWin.bookState?.()?.page || 0;
+      if (cur > 0 && typeof targetWin.turn === "function") {
+        // Jump back to page 0 smoothly
+        await targetWin.turn(-cur);
+      }
+    },
+    onBack: () => {
+      initSound();
+      sfx.flip();
+    },
+  });
+}
+
+async function initViaIframe() {
+  const frame = document.getElementById("bookFrame");
+  const starter = q.get("starter") || "pip";
+  const tilt = q.has("tilt") ? `&tilt=${encodeURIComponent(q.get("tilt"))}` : "&tilt=0,0";
+  frame.src = `../book/?starter=${encodeURIComponent(starter)}&ui=0${tilt}`;
+
+  await new Promise((resolve, reject) => {
+    frame.onload = resolve;
+    frame.onerror = reject;
+  });
+
+  targetWin = frame.contentWindow;
+  targetDoc = frame.contentDocument;
+
+  // Wait until book.js finishes loading pip and rendering page 0
+  const t0 = performance.now();
+  while (!targetWin.__ready && performance.now() - t0 < 15000) {
+    await new Promise(r => setTimeout(r, 60));
+  }
+
+  bookEl = targetDoc.getElementById("book");
+
+  // Inject proposed motion polish CSS into the book iframe
+  const st = targetDoc.createElement("style");
+  st.id = "pt-motion-preview";
+  st.textContent = MOTION_CSS;
+  targetDoc.head.append(st);
+
+  // Attach cloth cover starting CLOSED
+  const state = targetWin.bookState?.();
+  cover = attachCover(bookEl, {
+    title: state?.story?.title || "Pip and the Wobbly Bridge",
+    heroSvg: state?.sources?.pip || null,
+    startClosed: true,
+    onOpening: () => {
+      initSound();
+      sfx.coverOpen();
+    },
+    onOpen: () => {
+      popAllCards(targetDoc);
+    },
+    onTakeHome: () => {
+      initSound();
+      sfx.twinkle();
+      takeHomeCalls++;
+      toast(`✂ Take the cast home triggered! (#${takeHomeCalls})`);
+    },
+  });
+
+  wireBookSounds(targetDoc, targetWin);
+}
+
+// Standalone fallback if served statically on :5186 without the /api server
+async function initStandalone() {
+  document.getElementById("bookFrame").style.display = "none";
+  const root = document.getElementById("fallbackRoot");
+  root.style.display = "block";
+
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = "../src/paper.css";
+  document.head.append(link);
+
+  const { paperize, grain, PALETTES } = await import("../src/paperize.js");
+  document.documentElement.style.setProperty("--grain", `url(${grain()})`);
+  const [story, foxSvg, pineSvg, grassSvg] = await Promise.all([
+    fetch("../pipeline/starters/pip.json").then(r => r.json()),
+    fetch("../style-test/assets/fox-a.svg").then(r => r.text()),
+    fetch("../style-test/assets/pine-2.svg").then(r => r.text()),
+    fetch("../style-test/assets/grass.svg").then(r => r.text()),
+  ]);
+
+  root.innerHTML = `<div class="scene"><div class="book" id="book">
+    <div class="cover"></div><div class="stack"></div><div class="edge"></div>
+    <div class="page left"></div><div class="page right"></div>
+    <div class="page-content">
+      <div class="title-line">${story.title}</div>
+      <p class="text">${story.pages[0].text}</p>
+      <div class="folio" style="left:70px">2</div><div class="folio" style="right:70px">3</div>
+      <div class="plate"><b>Plate I</b>${story.title}</div>
+    </div>
+  </div></div>`;
+
+  bookEl = document.getElementById("book");
+  const fit = () => bookEl.style.setProperty("--fit", Math.min(innerWidth / 1640, innerHeight / 1080, 1.1));
+  addEventListener("resize", fit); fit();
+
+  const items = [
+    { svg: pineSvg, x: 140, y: 210, size: 370 },
+    { svg: pineSvg, x: 1100, y: 215, size: 350, flip: true },
+    { svg: grassSvg, x: 1080, y: 540, size: 200, flip: true },
+    { svg: foxSvg, x: 540, y: 455, size: 240 },
+  ];
+  items.forEach((it, i) => {
+    const card = paperize(it.svg, { displaySize: it.size, sizeBy: "area", palette: PALETTES.forest, blend: 0.5 });
+    const slot = document.createElement("div");
+    slot.className = "slot";
+    slot.style.left = it.x + "px"; slot.style.top = it.y + "px";
+    slot.style.setProperty("--delay", `${0.07 * i}s`);
+    slot.innerHTML = `<img class="shadow" src="${card.silhouetteURL}" style="width:${card.width}px;height:${card.height}px;left:${-card.width / 2}px">
+      <div class="contact" style="width:${card.width * 0.7}px;left:${-card.width * 0.35}px"></div>
+      <div class="card" style="width:${card.width}px;height:${card.height}px;left:${-card.width / 2}px"></div>`;
+    slot.querySelector(".card").append(card.svg);
+    if (it.flip) card.svg.style.transform = "scaleX(-1)";
+    bookEl.append(slot);
+  });
+
+  targetWin = window;
+  targetDoc = document;
+  cover = attachCover(bookEl, {
+    title: story.title,
+    heroSvg: foxSvg,
+    startClosed: true,
+    onOpening: () => { initSound(); sfx.coverOpen(); },
+    onOpen: () => popAllCards(document),
+    onTakeHome: () => {
+      initSound();
+      sfx.twinkle();
+      takeHomeCalls++;
+      toast(`✂ Take the cast home triggered! (#${takeHomeCalls})`);
+    },
+  });
+}
+
+// Probe whether we are served by the pipeline server (:5190) or static http.server (:5186)
+const hasApi = await fetch("/api/starters").then(r => r.ok).catch(() => false);
+if (hasApi) await initViaIframe();
+else await initStandalone();
+
+// ---------- Toolbar bindings ----------
+function startFoldingDemo({ autoAdvance = true } = {}) {
+  clearInterval(foldTimer);
+  const assets = [
+    { id: "pip", label: "Pip the fox", state: "done" },
+    { id: "fir", label: "fir tree", state: "done" },
+    { id: "owl", label: "owl", state: "drawing" },
+    { id: "bridge", label: "wooden bridge", state: "pending" },
+    { id: "mushrooms", label: "toadstools", state: "pending" },
+  ];
+  showFolding(targetDoc.body, assets);
+  if (!autoAdvance) return;
+  const order = ["owl", "bridge", "mushrooms"];
+  let idx = 0;
+  foldTimer = setInterval(() => {
+    if (idx >= order.length) {
+      clearInterval(foldTimer);
+      setTimeout(() => hideFolding(), 800);
+      return;
+    }
+    const id = order[idx++];
+    updateFolding(id, "done");
+    sfx.pop(idx);
+    if (idx < order.length) updateFolding(order[idx], "drawing");
+  }, 1150);
+}
+
+document.getElementById("btnClosed").onclick = () => {
+  initSound();
+  hideFolding();
+  cover?.close();
+};
+document.getElementById("btnOpen").onclick = () => {
+  initSound();
+  hideFolding();
+  cover?.hideEnd();
+  cover?.open();
+};
+document.getElementById("btnTurn").onclick = async () => {
+  initSound();
+  if (cover?.isClosed()) await cover.open();
+  if (typeof targetWin?.turn === "function") targetWin.turn(1);
+  else sfx.flip();
+};
+document.getElementById("btnEnd").onclick = () => {
+  initSound();
+  hideFolding();
+  sfx.flip();
+  showEndSpread();
+};
+document.getElementById("btnFold").onclick = () => {
+  initSound();
+  startFoldingDemo({ autoAdvance: true });
+};
+document.getElementById("btnNight").onclick = async () => {
+  initSound();
+  const st = targetWin?.bookState?.();
+  const next = !(st?.night);
+  sfx.night(next);
+  if (typeof targetWin?.setNight === "function") await targetWin.setNight(next);
+  document.getElementById("btnNight").classList.toggle("on", next);
+};
+
+// Direct SFX buttons
+document.getElementById("sfxFlip").onclick = () => { initSound(); sfx.flip(); };
+document.getElementById("sfxPop").onclick = () => { initSound(); [0, 1, 2, 3].forEach(i => setTimeout(() => sfx.pop(i), i * 85)); };
+document.getElementById("sfxTap").onclick = () => { initSound(); sfx.tap("scarf"); };
+document.getElementById("sfxPaint").onclick = () => { initSound(); sfx.paint(); };
+document.getElementById("sfxTwinkle").onclick = () => { initSound(); sfx.twinkle(); };
+
+// Expose test harness for polish/shot.mjs
+window.__polish = {
+  hasApi,
+  cover,
+  sfx,
+  initSound,
+  isMuted,
+  setMuted,
+  toggleMute,
+  showFolding: (items) => showFolding(targetDoc.body, items),
+  updateFolding,
+  hideFolding,
+  showEnd: () => showEndSpread(),
+  hideEnd: () => cover?.hideEnd(),
+  takeHomeCalls: () => takeHomeCalls,
+  targetDoc: () => targetDoc,
+  targetWin: () => targetWin,
+};
+window.__ready = true;
+</script>
+</body>
+</html>
