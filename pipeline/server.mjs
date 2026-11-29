@@ -10,7 +10,7 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { draw, hashPrompt, isCached, readCached, readMeta, jobStatus, queueStats, loadEnv } from "./f13.mjs";
+import { draw, adopt, hashPrompt, isCached, readCached, readMeta, jobStatus, queueStats, loadEnv } from "./f13.mjs";
 import { plan, starters, assetsOf } from "./planner.mjs";
 import { parts, stripScenery, summarize } from "./parts.mjs";
 import { mentionAccessory } from "../night/mention.mjs";
@@ -49,6 +49,25 @@ async function assetInfo(id, hash, prompt) {
   return info;
 }
 
+// F13 sometimes answers "generation_failed" for a detailed prompt (seen: "a shy little baby penguin wearing a soft red
+// scarf, side view"). A story must never lose its hero, so retry with simpler wordings and file the drawing under the
+// original prompt's cache key: the book, which polls that key, picks it up with no client change.
+function fallbackPrompts(prompt) {
+  const base = prompt.split(",")[0].trim();                       // drop the style tail
+  const plain = base.replace(/\s+(wearing|with|holding|in|on)\s.*$/i, "").trim(); // drop clothing / extras
+  const noun = plain.split(/\s+/).pop();
+  return [...new Set([base, plain, `a cute little ${noun}, side view`])].filter(p => p && p !== prompt.trim());
+}
+async function drawRobust(prompt) {
+  try { return await draw(prompt); }
+  catch (err) {
+    for (const alt of fallbackPrompts(prompt)) {
+      try { const r = await draw(alt); await adopt(prompt, r.svg, { fallbackFrom: alt }); return { ...r, fallback: alt }; } catch { /* next */ }
+    }
+    throw err;
+  }
+}
+
 function startBook(story, source, note) {
   const id = randomUUID().slice(0, 8), assets = {}, pending = [];
   for (const a of assetsOf(story)) {
@@ -57,7 +76,7 @@ function startBook(story, source, note) {
     if (isCached(hash)) { recordEvent({ book: story.title, kind: "f13_draw", asset: a.id, part: "cached", value: a.prompt.slice(0, 120), ms: 0 }); continue; }
     pending.push(a.id);
     const t0 = Date.now();
-    draw(a.prompt).then(() => recordEvent({ book: story.title, kind: "f13_draw", asset: a.id, part: "fresh", value: a.prompt.slice(0, 120), ms: Date.now() - t0 }))
+    drawRobust(a.prompt).then(r => recordEvent({ book: story.title, kind: "f13_draw", asset: a.id, part: r.fallback ? "fallback" : "fresh", value: (r.fallback || a.prompt).slice(0, 120), ms: Date.now() - t0 }))
       .catch(() => {}); // errors surface via /status
   }
   books.set(id, { id, story, source, assets, created: Date.now() });

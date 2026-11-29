@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 // Story planner: starter or twist → story.json (PLAN.md §5 schema), validated by hand.
 // Gemini (REST, JSON mode) when GEMINI_API_KEY is set; otherwise the cached starters in ./starters/.
 import { readFileSync, readdirSync } from "node:fs";
@@ -70,6 +72,7 @@ export function starters() {
   return starterCache;
 }
 /** Best starter for a free-text twist when there is no Gemini: most shared words with title + prompts, default pip. */
+const isCachedPrompt = p => existsSync(new URL(`./cache/${createHash("sha256").update(p.trim()).digest("hex")}.svg`, import.meta.url));
 function closestStarter(twist = "") {
   const words = new Set(twist.toLowerCase().match(/[a-z]{3,}/g) || []);
   let best = "pip", bestScore = 0;
@@ -134,9 +137,18 @@ export async function plan({ starter, twist } = {}) {
   const fallbackId = starter || closestStarter(twist);
   if (!key) return { story: all[fallbackId], source: "fallback", note: `no GEMINI_API_KEY; using starter "${fallbackId}"` };
 
-  const base = all[starter || fallbackId];
-  let ask = `Twist from the child: "${twist}"\n\nHere is an existing book to adapt or take inspiration from. ` +
-    `Keep any asset that still fits with its id and prompt copied EXACTLY (those drawings are already cached):\n${JSON.stringify(base)}`;
+  let ask;
+  if (starter) { // "change THIS book": adapt it, keeping its cached drawings
+    ask = `Twist from the child: "${twist}"\n\nHere is the book to adapt. ` +
+      `Keep any asset that still fits with its id and prompt copied EXACTLY (those drawings are already cached):\n${JSON.stringify(all[starter])}`;
+  } else {      // a brand-new story: the starters are only a format example, never a source of names or characters
+    const cached = [...new Map(Object.values(all).flatMap(assetsOf).map(a => [a.prompt, a])).values()]
+      .filter(a => isCachedPrompt(a.prompt)).map(a => `${a.id} (${a.size}): ${a.prompt}`);
+    ask = `Write a brand-new book for this idea from the child: "${twist}"\n` +
+      `Invent the characters and their names from the idea itself; do not reuse names or characters from the example unless the idea asks for them.\n` +
+      `Format example (structure only):\n${JSON.stringify(all.pip)}\n\n` +
+      `Already-drawn props you MAY reuse when they genuinely fit (copy id and prompt EXACTLY, they appear instantly):\n${cached.join("\n")}`;
+  }
   let lastErr;
   for (let attempt = 0; attempt < 2; attempt++) {
     try { return { story: validateStory(await gemini(ask, key)), source: "gemini" }; }

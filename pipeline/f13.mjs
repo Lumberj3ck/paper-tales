@@ -110,6 +110,13 @@ async function request(job) {
 }
 
 /** Draw a prompt (or return it from cache). Resolves to {hash, svg, cached, ms}. Concurrent calls share one job. */
+/** Store a drawing made from a simpler fallback prompt under the ORIGINAL prompt's cache key, and mark its job done. */
+export async function adopt(prompt, svg, meta = {}) {
+  await writeCache(prompt, svg, meta);
+  const j = jobs.get(hashPrompt(prompt.trim()));
+  if (j) Object.assign(j, { state: "done", error: null });
+}
+
 export function draw(prompt, { force = false } = {}) {
   prompt = prompt.trim();
   const hash = hashPrompt(prompt);

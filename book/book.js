@@ -268,7 +268,7 @@ const starters = await (await fetch("/api/starters")).json();
 $("starter").innerHTML = starters.map(s => `<option value="${s.id}">${s.title}</option>`).join("");
 $("starter").value = q.get("starter") || "pip";
 $("starter").onchange = () => open({ starter: $("starter").value });
-$("go").onclick = () => $("twist").value.trim() ? open({ twist: $("twist").value.trim(), starter: $("starter").value }) : open({ starter: $("starter").value });
+$("go").onclick = () => $("twist").value.trim() ? open({ twist: $("twist").value.trim() }) : open({ starter: $("starter").value }); // a twist = a brand-new story
 $("twist").onkeydown = e => e.key === "Enter" && $("go").click();
 window.turn = turn;
 
